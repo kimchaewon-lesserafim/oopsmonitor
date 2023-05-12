@@ -1,0 +1,15 @@
+%config {
+    import-dirs = [
+         ".",
+         "/usr/lib/amx/modules"
+    ];
+
+    include-dirs = [
+        ".",
+        "../../odl"
+    ];
+
+    ramoops_path = "../mocks/mock_ext"; 
+}
+
+include "../../odl/oopsmonitor_definition.odl";

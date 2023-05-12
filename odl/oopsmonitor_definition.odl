@@ -1,6 +1,8 @@
 /****************************************************************************
 **
-** Copyright (c) 2020 SoftAtHome
+** SPDX-License-Identifier: BSD-2-Clause-Patent
+**
+** SPDX-FileCopyrightText: Copyright (c) 2023 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -58,27 +60,86 @@
 **
 ****************************************************************************/
 
-#include "phonebook.h"
-#include "dm_phonebook.h"
-
-static amxd_dm_t* phonebook_dm = NULL;
-
-amxd_dm_t* phonebook_get_dm(void) {
-    return phonebook_dm;
+%define{
+    %persistent object OopsMonitor {
+        /**
+        * The maximum number of oopses stored on the filesystem.
+        *
+        * @version 1.0
+        */
+        %persistent uint32 MaxStored = 5;
+        /**
+        * Total number of Oopses from last upgrade
+        *
+        * @version 1.0
+        */
+        %persistent uint32 LastUpgradeCount=0;
+        /**
+        * The number of oopses which occurred during the previous boot cycle
+        *
+        * @version 1.0
+        */
+        %read-only uint32 PreviousBootCount = 0;
+        /**
+        * Path where ramoopses are stored.
+        *
+        * @version 1.0
+        */
+        %persistent string StorePath = "/data/oops";
+        
+        %persistent object Oops[]{
+           /**
+            * The total number of Oops registered.
+            *
+            * @version 1.0
+            */
+            counted with OopsNumberOfEntries;
+            /**
+            * Name of the file containing the ramoops log.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent string Filename;
+            /**
+            * The last instruction executed when oops occured.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent string LastInstruction;
+            /**
+            * The time when the oops was registered.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent datetime Time;
+            /**
+            * The software version that triggered the oops.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent string SoftwareVersion = "0.0.0";
+            /**
+            * Id of the process that trigerred the oops.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent string Process;
+            /**
+            * The type of the oops, determined by parsing the oops report.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent string Reason;
+        }
+        /**
+        * Remove all stored oopses from the filesystem.
+        *
+        * @version 1.0
+        */
+        void RemoveOopses();
+    }
 }
 
-int _phonebook_main(int reason,
-                    amxd_dm_t* dm,
-                    UNUSED amxo_parser_t* parser) {
-
-    switch(reason) {
-    case 0:     // START
-        phonebook_dm = dm;
-        break;
-    case 1:     // STOP
-        phonebook_dm = NULL;
-        break;
-    }
-
-    return 0;
+%populate {
+    on event "dm:instance-removed" call oops_instance_removed;
 }

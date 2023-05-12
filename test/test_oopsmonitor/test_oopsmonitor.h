@@ -1,6 +1,8 @@
 /****************************************************************************
 **
-** Copyright (c) 2020 SoftAtHome
+** SPDX-License-Identifier: BSD-2-Clause-Patent
+**
+** SPDX-FileCopyrightText: Copyright (c) 2023 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -58,28 +60,18 @@
 **
 ****************************************************************************/
 
-#include "phonebook.h"
-#include "dm_phonebook.h"
+#ifndef __TEST_OOPSMONITOR_H__
+#define __TEST_OOPSMONITOR_H__
 
-void _contact_added(UNUSED const char* const sig_name,
-                    const amxc_var_t* const data,
-                    UNUSED void* const priv) {
-    amxd_dm_t* dm = phonebook_get_dm();
-    amxd_object_t* contacts = amxd_dm_signal_get_object(dm, data);
-    amxd_object_t* contact = amxd_object_get_instance(contacts, NULL, GET_UINT32(data, "index"));
-    const char* type = GETP_CHAR(data, "parameters.Type");
+int test_setup(void** state);
+int test_teardown(void** state);
 
-    amxd_object_add_mib(contact, type);
-}
+void test_can_start_plugin(void** state);
+void test_can_stop_plugin(void** state);
+void test_removeoops(void** state);
+void test_parse_file(void** state);
+void test_add_instance(void** state);
+void test_instance_deleted(void** state);
+void test_scan_dir(void** state);
 
-void _contact_type_changed(UNUSED const char* const sig_name,
-                           const amxc_var_t* const data,
-                           UNUSED void* const priv) {
-    amxd_dm_t* dm = phonebook_get_dm();
-    amxd_object_t* contact = amxd_dm_signal_get_object(dm, data);
-    const char* old_type = GETP_CHAR(data, "parameters.Type.from");
-    const char* new_type = GETP_CHAR(data, "parameters.Type.to");
-
-    amxd_object_remove_mib(contact, old_type);
-    amxd_object_add_mib(contact, new_type);
-}
+#endif

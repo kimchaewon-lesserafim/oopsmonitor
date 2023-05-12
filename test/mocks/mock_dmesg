@@ -1,0 +1,219 @@
+Oops#1 Part1
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wl1: unable to find iovar "mbo"
+<4>wl1: wlc_iovar_op: mbo BCME -23 (Unsupported)
+<4>wl1: unable to find iovar "vhtomn"
+<4>wl1: wlc_iovar_op: vhtomn BCME -23 (Unsupported)
+<4>wl1: unable to find iovar "wet_enab"
+<4>wl1: wlc_iovar_op: wet_enab BCME -23 (Unsupported)
+<4>wl1: wlc_enable_probe_req: state down, deferring setting of host flags
+<4>wl1: unable to find iovar "pwr_degrade"
+<4>wl1: wlc_iovar_op: pwr_degrade BCME -23 (Unsupported)
+<4>wl1: wlc_iovar_op: dfs_channel_forced BCME -20 (Bad Channel)
+<6>bridge: topology change detected, propagating
+<6>bridge: port 1(wl0) entered forwarding state
+<6>IPv6: ADDRCONF(NETDEV_CHANGE): bridge: link becomes ready
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wlc_phy_rx_iq_est: sampling_in_progress
+<4>wl0: wlc_enable_probe_req: state down, deferring setting of host flags
+<4>*** Can't get optical device i2c bus number! ***
+<4>gpondef PON:SERDES:0x0 - Link Up Unknown Unknown duplex
+<4>ALP in KHz is 40000, cur PM_REG_VAL is 0, new PM_REG_VAL is 50
+<4>pciedev_crwlpciegen2_180:Reg:0x1814 ::0x5305f
+<4>wl1: wlc_enable_probe_req: state down, deferring setting of host flags
+<6>bridge: port 2(wl1) entered listening state
+<6>bridge: port 2(wl1) entered listening state
+<4>wl1: wlc_iovar_op: cur_etheraddr BCME -5 (Not down)
+<4>wl1: wl_set_mac_address: error setting MAC addr override
+<4>wl1: wlc_iovar_op: cur_etheraddr BCME -5 (Not down)
+<4>wl0: link up (wl0)
+<4>wl1: link up (wl1)
+<6>bridge: port 2(wl1) entered learning state
+<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=1, portID=2047, dsOnly=1, mcast=0, allocID=65535, encRing=0, encryption=0
+<4>                                                                                                                                    
+<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=1, portID=2047, dsOnly=1, mcast=1, allocID=65535, encRing=0, encryption=0
+<4>                                                                                                                                    
+<6>bridge: topology change detected, propagating
+<6>bridge: port 2(wl1) entered forwarding state
+<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=2, portID=459, dsOnly=0, mcast=0, allocID=306, encRing=0, encryption=0
+<4>                                                                                                                                    
+<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=3, portID=2046, dsOnly=1, mcast=0, allocID=65535, encRing=0, encryption=0
+<4>                                                                                                                                    
+<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=4, portID=466, dsOnly=0, mcast=0, allocID=306, encRing=0, encryption=0
+<4>                                                                                                                                    
+<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=5, portID=467, dsOnly=0, mcast=0, allocID=306, encRing=0, encryption=0
+<4>                                                                                                                                    
+<4>netdev path : gpon0 -> gpondef
+<4>BCMVLAN : gpondef mode was set to ONT
+<4>netdev path : gpon0.0 -> gpon0 -> gpondef
+<4>BCMVLAN : gpon0 mode was set to ONT
+<4>gpon0.0 MAC address set to 02:10:18:01:00:A0
+<4>netdev path : veip0 -> gpon0.0 -> gpon0 -> gpondef
+<4>BCMVLAN : gpon0.0 mode was set to ONT
+<4>veip0 MAC address set to 02:10:18:01:00:A0
+<6>device gpon0.0 entered promiscuous mode
+<6>device gpon0 entered promiscuous mode
+<6>device gpondef entered promiscuous mode
+<4>veip0 MAC address set to 80:3E:48:C4:E6:A0
+<4>gvlan_mgmt MAC address set to 02:10:18:01:00:A0
+<4>netdev path : gvlan_mgmt -> veip0 -> gpon0.0 -> gpon0 -> gpondef
+<4>BCMVLAN : veip0 mode was set to RG
+<6>device veip0 entered promiscuous mode
+<4>gvlan_data MAC address set to 02:10:18:01:00:A0
+<4>netdev path : gvlan_data -> veip0 -> gpon0.0 -> gpon0 -> gpondef
+<5>[DSPHAL] dsphal_init: Starting DSPHAL driver.
+<4>Configuring PCM bus mux
+<6>[DSPHAL] pcm_clk_init: starting PCM clock
+<5>[DSPHAL] pcm_nco_init: PCM clock in ZSI mode
+<7>[DSPHAL] pcm_nco_init: loading MISC FCW to PCM NCO: 0xa7c5ac47
+<6>[DSPHAL] dh_configure_channel: device 0, channel 0, id 0, devType 49, intfType 0, status 0, chanType 0, rate 16000 Hz, comp 0
+<7>[DSPHAL] pcm_config_channel: channel 0
+<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
+<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 0, 16-bit 0] assigned to PCM channel 0
+<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
+<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 1, 16-bit 0] assigned to PCM channel 0
+<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
+<7>[DSPHAL] pcm_ts_alloc: Chan 1 ts16 1 updated offset = 1
+<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 2, 16-bit 1] assigned to PCM channel 0
+<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
+<7>[DSPHAL] pcm_ts_alloc: Chan 1 ts16 1 updated offset = 1
+<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 3, 16-bit 1] assigned to PCM channel 0
+<7>[DSPHAL] dh_configure_channel: ignoring non-active device 0 channel 1
+<6>ppp_data: renamed from ppp0
+<6>IPv6: ADDRCONF(NETDEV_UP): ppp_data: link is not ready
+<7>[DSPHAL] pcm_open_channel: channel 0
+<7>[DSPHAL] pcm_dma_init: chan 0 buffer area 0xcd412400 [0x0d412400] size 640
+<7>[DSPHAL] iudma_request_chan: iudma channel 4 desc area 0xe0b02000 [0x1f601000], stram 0xe081dc40
+<7>[DSPHAL] iudma_enable_chan: enabling iudma channel 4
+<7>[DSPHAL] pcm_dma_init: chan 1 buffer area 0xcd412800 [0x0d412800] size 640
+<7>[DSPHAL] iudma_request_chan: iudma channel 5 desc area 0xe0b03000 [0x1f602000], stram 0xe081dc50
+<7>[DSPHAL] iudma_enable_chan: enabling iudma channel 5
+<6>[DSPHAL] iudma_configure: installed irq handler for interrupt 76
+<6>[DSPHAL] dh_reg_tick_source: new owner IUDMA, rate 5ms
+<7>[DSPHAL] dhio_init: opened channel 0
+<7>[DSPHAL] dhio_setvoiceidle: set interfaces to active
+<6>[SLICSLAC] ss_cmd_init: num_devs: 1, num_epts: 1!
+<7>[DSPHAL] dhio_enable: enabled channel 0
+<7>WARNING: Interrupt mode suport not available, only polling mode supported.
+<7>WARNING: Polling mode will be used for for handling events.
+<7>
+<6>ppp_data: renamed from ppp0
+<6>IPv6: ADDRCONF(NETDEV_UP): ppp_data: link is not ready
+<4>gvlan_voip MAC address set to 02:10:18:01:00:A0
+<4>netdev path : gvlan_voip -> veip0 -> gpon0.0 -> gpon0 -> gpondef
+<4>wl0: unable to find iovar "pwr_degrade"
+<4>wl0: wlc_iovar_op: pwr_degrade BCME -23 (Unsupported)
+<4>wl1: unable to find iovar "pwr_degrade"
+<4>wl1: wlc_iovar_op: pwr_degrade BCME -23 (Unsupported)
+<4>SysRq: intr handled on CPU 1
+<6>sysrq: SysRq : Trigger a crash
+<1>Reason is kernel NULL pointer dereference
+<1>pgd = cd5a0000
+<1>[00000000] *pgd=0d4d7831, *pte=00000000, *ppte=00000000
+<0>Internal error: Oops: 817 [#1] PREEMPT SMP ARM
+<4>Modules linked in: dsphal init_addr(  (null) -   (null)), core_addr(bfcdd000 - bfce4624)
+<4> fdproxy(O) init_addr(  (null) -   (null)), core_addr(bfcd9000 - bfcd9480)
+<4> bcmgpon(P) init_addr(  (null) -   (null)), core_addr(bfca4000 - bfcb2e18)
+<4> gponstack(P) init_addr(  (null) -   (null)), core_addr(bfc05000 - bfc40c18)
+<4> laser_dev(P) init_addr(  (null) -   (null)), core_addr(bfc01000 - bfc01604)
+<4> ebt_wmm_mark init_addr(  (null) -   (null)), core_addr(bfbfd000 - bfbfd0c8)
+<4> maculan_observer(O) init_addr(  (null) -   (null)), core_addr(bfbf9000 - bfbf9888)
+<4> kmcd_mrt(O) init_addr(  (null) -   (null)), core_addr(bfbf1000 - bfbf3434)
+<4> kmcd_brcm(O) init_addr(  (null) -   (null)), core_addr(bfbe9000 - bfbebdc0)
+<4> kmcd_pc(O) init_addr(  (null) -   (null)), core_addr(bfbe4000 - bfbe4f9c)
+<4> kmcd_core(O) init_addr(  (null) -   (null)), core_addr(bfbc8000 - bfbd4f98)
+<4> ebt_dhcp_relay(PO) init_addr(  (null) -   (null)), core_addr(bfbc4000 - bfbc45ec)
+<4> xt_DMOD(O) init_addr(  (null) -   (null)), core_addr(bfbc0000 - bfbc00a0)
+<4> xt_SMOD(O) init_addr(  (null) -   (null)), core_addr(bfbbc000 - bfbbc0a0)
+<4> ebt_TCPMSS(O) init_addr(  (null) -   (null)), core_addr(bfbb8000 - bfbb84c0)
+<4> softdog init_addr(  (null) -   (null)), core_addr(bfbb4000 - bfbb4108)
+<4> wl(P) init_addr(  (null) -   (null)), core_addr(bf70d000 - bf994c90)
+<4> dhd init_addr(  (null) -   (null)), core_addr(bf67a000 - bf6c0bc4)
+<4> wlemf(P) init_addr(  (null) -   (null)), core_addr(bf661000 - bf66c060)
+<4> wfd init_addr(  (null) -   (null)), core_addr(bf658000 - bf65a92c)
+<4> bcm_pcie_hcd init_addr(  (null) -   (null)), core_addr(bf64e000 - bf651cbc)
+<4> wlcsm(P) init_addr(  (null) -   (null)), core_addr(bf649000 - bf649e40)
+<4> slicslac_compat(PO) init_addr(  (null) -   (null)), core_addr(bf644000 - bf644878)
+<4> drv_dxs(O) init_addr(  (null) -   (null)), core_addr(bf62a000 - bf637584)
+<4> drv_tapi(O) init_addr(  (null) -   (null)), core_addr(bf5f7000 - bf60d108)
+<4> drv_ifxos(O) init_addr(  (null) -   (null)), core_addr(bf5ee000 - bf5ef9d0)
+<4> pwrmngtd(P) init_addr(  (null) -   (null)), core_addr(bf5ea000 - bf5ea504)
+<4> bcmvlan(P) init_addr(  (null) -   (null)), core_addr(bf5cc000 - bf5da15c)
+<4> bcmmcast init_addr(  (null) -   (null)), core_addr(bf5ba000 - bf5c2538)
+<4> pktrunner(P) init_addr(  (null) -   (null)), core_addr(bf5ac000 - bf5b18a4)
+<4> bcm_enet init_addr(  (null) -   (null)), core_addr(bf590000 - bf59cf6c)
+<4> pktflow(P) init_addr(  (null) -   (null)), core_addr(bf54d000 - bf572550)
+<4> rdpa_cmd init_addr(  (null) -   (null)), core_addr(bf52d000 - bf53cda4)
+<4> chipinfo(P) init_addr(  (null) -   (null)), core_addr(bf529000 - bf529130)
+<4> rdpa_mw init_addr(  (null) -   (null)), core_addr(bf51c000 - bf52179c)
+<4> rdpa_usr init_addr(  (null) -   (null)), core_addr(bf508000 - bf513540)
+<4> rdpa(P) init_addr(  (null) -   (null)), core_addr(bf1a0000 - bf2d8048)
+<4> rdpa_gpl_ext init_addr(  (null) -   (null)), core_addr(bf19c000 - bf19c070)
+<4> rdpa_gpl init_addr(  (null) -   (null)), core_addr(bf190000 - bf1910e0)
+<4> bcm_bpm(P) init_addr(  (null) -   (null)), core_addr(bf189000 - bf18a02c)
+<4> bcm_pondrv(P) init_addr(  (null) -   (null)), core_addr(bf14a000 - bf160cd0)
+<4> bosa_semetech init_addr(  (null) -   (null)), core_addr(bf141000 - bf1438a8)
+<4> bdmf init_addr(  (null) -   (null)), core_addr(bf009000 - bf02405c)
+<4> bcmlibs(P) init_addr(  (null) -   (null)), core_addr(bf004000 - bf004e30)
+<4> bcm96xxx_wdt init_addr(  (null) -   (null)), core_addr(bf000000 - bf0001fc)
+<4>
+<4>CPU: 1 PID: 6041 Comm: tee Tainted: P           O    4.1.52 #1
+<4>Hardware name: BCM96846
+<4>task: d361a940 ti: d37c2000 task.ti: d37c2000
+<4>PC is at sysrq_handle_crash+0x20/0x28
+<4>LR is at mock_LR.part.11+0x42/0x42
+<4>pc : [<c0278be4>]    lr : [<c0072098>]    psr: 60010013
+<4>sp : d37c3ea0  ip : c0697940  fp : bedd7d38
+<4>r10: 00000002  r9 : 0007e778  r8 : c06a7a90
+<4>r7 : 00000063  r6 : 00000004  r5 : 00000000  r4 : c06976bc
+<4>r3 : 00000000  r2 : 00000001  r1 : 40010013  r0 : c0697940
+<4>Flags: nZCv  IRQs on  FIQs on  Mode SVC_32  ISA ARM  Segment user
+<4>Control: 10c5387d  Table: 0d5a004a  DAC: 00000015
+<0>Process MOCKPROCESS (pid: 6041, stack limit = 0xd37c2190)
+<0>Stack: (0xd37c3ea0 to 0xd37c4000)
+<0>3ea0: c06976bc c0279334 00000002 00000000 00000000 df4e7580 d2267b80 c0279828
+<0>3ec0: c02797f0 c01296e0 c068b808 00000002 c0129684 d37c3f78 d2267b80 c00de144
+<0>3ee0: 00000000 0007e778 00000400 00000000 00000001 000003fe df42cc00 c068b808
+<0>3f00: 00000001 00000190 00000001 0007e778 00000002 c00e0610 00000020 00000001
+<0>3f20: d2267b80 00000002 0007e778 dc8ba334 00000002 d2267b80 00000002 0007e778
+<0>3f40: d37c3f78 d2267b80 0007e778 00000002 bedd7d38 c00de9dc c068b808 0007e778
+<0>3f60: c068b808 d2267b80 00000000 00000000 d2267b80 c00df258 00000000 00000000
+<0>3f80: 00000001 dc8ba334 00000002 0007e778 00b8c160 00000004 c001a5e8 d37c2000
+<0>3fa0: 00000000 c001a420 00000002 0007e778 00000003 0007e778 00000002 00000000
+<0>3fc0: 00000002 0007e778 00b8c160 00000004 00000002 b6faebec bedd7d34 bedd7d38
+<0>3fe0: fbad2c87 bedd7af0 b6eda530 b6f33714 60080010 00000003 00000000 00000000
+<4>[<c0278be4>] (sysrq_handle_crash) from [<c0279334>] (__handle_sysrq+0xc4/0x1b0)
+<4>[<c0279334>] (__handle_sysrq) from [<c0279828>] (write_sysrq_trigger+0x38/0x48)
+<4>[<c0279828>] (write_sysrq_trigger) from [<c01296e0>] (proc_reg_write+0x5c/0x84)
+<4>[<c01296e0>] (proc_reg_write) from [<c00de144>] (__vfs_write+0x2c/0xf4)
+<4>[<c00de144>] (__vfs_write) from [<c00de9dc>] (vfs_write+0x90/0x170)
+<4>[<c00de9dc>] (vfs_write) from [<c00df258>] (SyS_write+0x4c/0xac)
+<4>[<c00df258>] (SyS_write) from [<c001a420>] (ret_fast_syscall+0x0/0x3c)
+<0>Code: e3a02001 e5832000 f57ff04e e3a03000 (e5c32000) 
+<4>---[ end trace ecd80f627fda1867 ]---

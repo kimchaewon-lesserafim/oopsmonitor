@@ -1,0 +1,39 @@
+%config {
+    name = "oopsmonitor";
+    
+    definition_file = "${name}_definition.odl";
+
+    ramoops_path = "/sys/fs/pstore";
+
+    sahtrace = {
+        type = "syslog",
+        level = 200
+    };
+
+    trace-zones = {
+        oopsmonitor = 200
+    };
+
+    odl = {
+        dm-load = true,
+        load-dm-events = true,
+        dm-save = true,
+        dm-save-on-changed = true,
+        dm-save-delay = 500
+    };
+}
+
+#include "mod_sahtrace.odl";
+
+
+import "${name}.so" as "${name}";
+
+include "${definition_file}";
+
+%define {
+    entry-point oopsmonitor.oopsmonitor_main;
+}
+
+%populate{
+    on event "app:start" call oops_app_start;
+}

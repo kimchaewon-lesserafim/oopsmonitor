@@ -1,6 +1,8 @@
 /****************************************************************************
 **
-** Copyright (c) 2020 SoftAtHome
+** SPDX-License-Identifier: BSD-2-Clause-Patent
+**
+** SPDX-FileCopyrightText: Copyright (c) 2023 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -57,28 +59,64 @@
 ** POSSIBILITY OF SUCH DAMAGE.
 **
 ****************************************************************************/
-
-#if !defined(__PHONEBOOK_H__)
-#define __PHONEBOOK_H__
+#if !defined(__OOPSMONITOR_H__)
+#define __OOPSMONITOR_H__
 
 #ifdef __cplusplus
 extern "C"
 {
 #endif
 
-#include <stdint.h>
-
+#define _GNU_SOURCE
+#include <dirent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <fcntl.h>
 #include <amxc/amxc.h>
 #include <amxc/amxc_macros.h>
 #include <amxp/amxp.h>
 #include <amxd/amxd_dm.h>
 #include <amxd/amxd_object.h>
 #include <amxo/amxo.h>
+#include <amxd/amxd_dm.h>
+#include <amxd/amxd_action.h>
+#include <debug/sahtrace.h>
+#include <amxd/amxd_transaction.h>
+#include <debug/sahtrace_macros.h>
 
-amxd_dm_t * PRIVATE phonebook_get_dm(void);
+#define DEFAULT_TRACE_ZONE_NAME "oopsmonitor"
+#define MAX_FILE_NAME 256
+typedef struct dmesg_info {
+    struct tm time;
+    char* process;
+    char* reason;
+    char* lastinstr;
+} dmesg_info_t;
 
+amxd_dm_t* get_dm(void);
+amxo_parser_t* get_parser(void);
+amxd_object_t* get_object(const char* path);
+amxd_object_t* get_root_object(void);
+void copy(const char* spath, const char* dpath, bool del_source);
+int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char* file_name);
+int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info);
+int scan_oops_dir(const char* path);
+//entry point function
+int _oopsmonitor_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
+amxd_status_t _RemoveOopses(amxd_object_t* root_object,
+                            amxd_function_t* func,
+                            amxc_var_t* args,
+                            amxc_var_t* ret);
+void _oops_app_start(const char* const sig_name,
+                     const amxc_var_t* const data,
+                     void* const priv);
+void _oops_instance_removed(const char* const event_name,
+                            const amxc_var_t* const event_data,
+                            void* const priv);
 #ifdef __cplusplus
 }
 #endif
 
-#endif // __PHONEBOOK_H__
+#endif // __OOPSMONITOR_H__

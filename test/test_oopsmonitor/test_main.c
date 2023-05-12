@@ -1,6 +1,8 @@
 /****************************************************************************
 **
-** Copyright (c) 2020 SoftAtHome
+** SPDX-License-Identifier: BSD-2-Clause-Patent
+**
+** SPDX-FileCopyrightText: Copyright (c) 2023 SoftAtHome
 **
 ** Redistribution and use in source and binary forms, with or
 ** without modification, are permitted provided that the following
@@ -58,26 +60,22 @@
 **
 ****************************************************************************/
 
-#if !defined(__DM_PHONEBOOK_H__)
-#define __DM_PHONEBOOK_H__
+#include <stdlib.h>
+#include <setjmp.h>
+#include <stdarg.h>
+#include <cmocka.h>
 
-#ifdef __cplusplus
-extern "C"
-{
-#endif
+#include "test_oopsmonitor.h"
 
-void _contact_added(const char* const sig_name,
-                    const amxc_var_t* const data,
-                    void* const priv);
-
-void _contact_type_changed(const char* const sig_name,
-                           const amxc_var_t* const data,
-                           void* const priv);
-
-int _phonebook_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
-
-#ifdef __cplusplus
+int main(void) {
+    const struct CMUnitTest tests[] = {
+        cmocka_unit_test(test_can_start_plugin),
+        cmocka_unit_test(test_add_instance),
+        cmocka_unit_test(test_instance_deleted),
+        cmocka_unit_test(test_parse_file),
+        cmocka_unit_test(test_removeoops),
+        cmocka_unit_test(test_scan_dir),
+        cmocka_unit_test(test_can_stop_plugin)
+    };
+    return cmocka_run_group_tests(tests, test_setup, test_teardown);
 }
-#endif
-
-#endif // __DM_PHONEBOOK_H__
