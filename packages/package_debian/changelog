@@ -1,3 +1,9 @@
+tr181-oopsmonitor (0.1.0) unstable; urgency=medium
+
+  * [oopsmonitor] Implement the oopsmonitor plugin
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 22 May 2023 13:20:59 +0000
+
 oopsmonitor (0.0.0) unstable; urgency=medium
 
   * Initial release
