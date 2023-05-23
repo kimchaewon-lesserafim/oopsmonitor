@@ -1,3 +1,9 @@
+tr181-oopsmonitor (0.1.1) unstable; urgency=medium
+
+  * oopsmonitor plugin is not compiling
+
+ -- SAH bot <sahbot@softathome.com>  Tue, 23 May 2023 13:43:37 +0000
+
 tr181-oopsmonitor (0.1.0) unstable; urgency=medium
 
   * [oopsmonitor] Implement the oopsmonitor plugin

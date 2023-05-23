@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.1.1 - 2023-05-23(13:43:37 +0000)
+
+### Fixes
+
+- oopsmonitor plugin is not compiling
+
 ## Release v0.1.0 - 2023-05-22(13:20:59 +0000)
 
 ### New
