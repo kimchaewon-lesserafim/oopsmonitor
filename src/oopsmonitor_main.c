@@ -299,14 +299,16 @@ int scan_oops_dir(const char* path) {
     for(int i = 0; (i < nb_oopses) && (max_adds > 0); i++) {
         if(snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path)) {
             char* destination_name = NULL;
-            asprintf(&destination_name, "dmesg-ramoops-%u", upgrade_count + i);
-            if((dmesg_parse_file(file_path, &dmesg_info) == 0) &&
-               (oops_add_instance(&trans, &dmesg_info, destination_name) == 0)) {
-                move_dmesg_file(file_path, GET_CHAR(&params, "StorePath"), destination_name);
-                max_adds--;
+            int rv = asprintf(&destination_name, "dmesg-ramoops-%u", upgrade_count + i);
+            if(rv != -1) {
+                if((dmesg_parse_file(file_path, &dmesg_info) == 0) &&
+                   (oops_add_instance(&trans, &dmesg_info, destination_name) == 0)) {
+                    move_dmesg_file(file_path, GET_CHAR(&params, "StorePath"), destination_name);
+                    max_adds--;
+                }
+                free(destination_name);
+                free_dmesg_info(&dmesg_info);
             }
-            free(destination_name);
-            free_dmesg_info(&dmesg_info);
         }
         free(namelist[i]);
     }

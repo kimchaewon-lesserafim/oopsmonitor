@@ -144,6 +144,7 @@ void _oops_instance_removed(UNUSED const char* const event_name,
     char* file_path = NULL;
     amxc_var_t* params = GET_ARG(event_data, "parameters");
     const char* store_path = GET_CHAR(amxd_object_get_param_value(get_root_object(), "StorePath"), NULL);
+    int rv = 0;
 
     when_null(store_path, exit);
     when_null(params, exit);
@@ -151,7 +152,8 @@ void _oops_instance_removed(UNUSED const char* const event_name,
     file_name = GET_CHAR(params, "Filename");
     when_null(file_name, exit);
 
-    asprintf(&file_path, "%s/%s", store_path, file_name);
+    rv = asprintf(&file_path, "%s/%s", store_path, file_name);
+    when_true(rv == -1, exit);
     when_true_trace(remove(file_path) != 0, exit, ERROR, "Failed to remove file %s", file_path);
 
 exit:
