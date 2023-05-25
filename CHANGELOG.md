@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.1.2 - 2023-05-25(11:22:33 +0000)
+
+### Fixes
+
+- logs are ignored if store directory already exists
+
 ## Release v0.1.1 - 2023-05-23(13:43:37 +0000)
 
 ### Fixes

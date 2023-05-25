@@ -1,3 +1,9 @@
+oopsmonitor (0.1.2) unstable; urgency=medium
+
+  * logs are ignored if store directory already exists
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 25 May 2023 11:22:33 +0000
+
 tr181-oopsmonitor (0.1.1) unstable; urgency=medium
 
   * oopsmonitor plugin is not compiling
