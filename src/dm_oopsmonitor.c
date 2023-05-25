@@ -112,7 +112,7 @@ static bool create_store_dir(void) {
     if(stat(dir_path, &sb) != 0) {
         when_false_trace(mkdir(dir_path, 0755) == 0, exit, ERROR, "Failed to create directory: %s", strerror(errno));
     } else {
-        when_false_trace(S_ISDIR(sb.st_mode) == 0, exit, ERROR, "Failed StorePath is not a directory");
+        when_true_trace(S_ISDIR(sb.st_mode) == 0, exit, ERROR, "Failed StorePath is not a directory");
     }
     retval = true;
 exit:
