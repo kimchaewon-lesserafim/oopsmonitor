@@ -60,6 +60,8 @@
 **
 ****************************************************************************/
 #include "oopsmonitor.h"
+#include <sys/sendfile.h>
+#include <errno.h>
 
 #define ME DEFAULT_TRACE_ZONE_NAME
 
@@ -96,7 +98,6 @@ exit:
 void copy(const char* spath, const char* dpath, bool del_source) {
     int source_fd = 0;
     int destination_fd = 0;
-    char buf[512];
     int nread = 0;
     struct stat sb = {0};
     struct timeval times[2];
@@ -110,16 +111,13 @@ void copy(const char* spath, const char* dpath, bool del_source) {
     when_false_trace(source_fd > 0, exit, ERROR, "Failed to open file %s", spath);
     destination_fd = open(dpath, O_CREAT | O_WRONLY | O_TRUNC, sb.st_mode);
     when_false_trace(destination_fd > 0, exit, ERROR, "Failed to create destination file %s", dpath);
-    nread = read(source_fd, buf, sizeof(buf));
-    while(nread > 0) {
-        if(write(destination_fd, buf, nread) < nread) {
-            SAH_TRACEZ_ERROR(ME, "Error copying file %s", spath);
-            close(source_fd);
-            close(destination_fd);
-            unlink(dpath);
-            return;
-        }
-        nread = read(source_fd, buf, sizeof(buf));
+    nread = sendfile(destination_fd, source_fd, NULL, sb.st_size);
+    when_false_trace(nread != -1, exit, ERROR, "Failed to send the destination file %s with error (%s)", dpath, strerror(errno));
+    if(nread < sb.st_size) {
+        int remaining = sb.st_size - nread;
+        off_t offset = nread;
+        nread = sendfile(destination_fd, source_fd, &offset, remaining);
+        when_false_trace(nread == remaining, exit, ERROR, "Failed to copy remaining bytes (%d / %d) to the destination file %s with error (%s)", nread, remaining, dpath, strerror(errno));
     }
     times[0].tv_sec = sb.st_atim.tv_sec;
     times[0].tv_usec = sb.st_atim.tv_nsec / 1000;
