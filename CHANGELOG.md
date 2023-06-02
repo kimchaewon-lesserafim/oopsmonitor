@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.1.3 - 2023-06-02(09:00:06 +0000)
+
+### Fixes
+
+- [oopsmonitor][amx] refactor code to use sendfile instead of copying to/from userspace
+
 ## Release v0.1.2 - 2023-05-25(11:22:33 +0000)
 
 ### Fixes
