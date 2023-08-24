@@ -8,7 +8,7 @@ case $1 in
         [ ! -z "$(grep pstore /proc/mounts)" ] || mount -t pstore pstore /sys/fs/pstore
         ${name} -D
         ;;
-    stop)
+    stop|shutdown)
         if [ -f /var/run/${name}.pid ]; then
             kill `cat /var/run/${name}.pid`
         else
