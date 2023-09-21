@@ -24,6 +24,7 @@
 }
 
 #include "mod_sahtrace.odl";
+#include "oopsmonitor_caps.odl";
 
 
 import "${name}.so" as "${name}";
