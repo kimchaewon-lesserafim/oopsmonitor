@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v0.2.0 - 2023-09-21(12:33:38 +0000)
+
+### New
+
+- [amxrt][no-root-user][capability drop] [Oopsmonitor] Oopsmonitor plugin must be adapted to run as non-root and lmited capabilities
+
 ## Release v0.1.5 - 2023-09-07(12:28:55 +0000)
 
 ### Other
