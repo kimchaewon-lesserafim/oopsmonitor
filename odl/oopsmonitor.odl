@@ -1,3 +1,5 @@
+#include "mod_sahtrace.odl";
+
 %config {
     name = "oopsmonitor";
     
@@ -7,11 +9,11 @@
 
     sahtrace = {
         type = "syslog",
-        level = 200
+        level = "${default_log_level}"
     };
 
     trace-zones = {
-        oopsmonitor = 200
+        oopsmonitor = "${default_trace_zone_level}"
     };
 
     odl = {
@@ -23,7 +25,6 @@
     };
 }
 
-#include "mod_sahtrace.odl";
 #include "oopsmonitor_caps.odl";
 
 
