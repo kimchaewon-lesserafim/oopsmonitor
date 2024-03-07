@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.0 - 2024-03-07(19:14:34 +0000)
+
+### Breaking
+
+- [TR-181][OopsMonitor][kernelFaults]: Implementation of the 2.17...
+
 ## Release v0.3.1 - 2023-10-13(14:02:38 +0000)
 
 ### Changes
