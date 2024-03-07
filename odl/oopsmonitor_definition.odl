@@ -1,80 +1,128 @@
 %define{
-    %persistent object OopsMonitor {
+    %persistent object KernelFaults {
         /**
-        * The maximum number of oopses stored on the filesystem.
+        * Path where the Kernel faults logs must be stored.
         *
         * @version 1.0
         */
-        %persistent uint32 MaxStored = 5;
+        %persistent %read-only string StoragePath = "/data/oops";
         /**
-        * Total number of Oopses from last upgrade
+        * Total number of Kernel faults which occured since last firmware upgrade.
         *
         * @version 1.0
         */
-        %persistent uint32 LastUpgradeCount=0;
+        %persistent %read-only uint32 LastUpgradeCount=0;
         /**
-        * The number of oopses which occurred during the previous boot cycle
+        * The number of Kernel faults which occurred during the previous boot cycle.
         *
         * @version 1.0
         */
         %read-only uint32 PreviousBootCount = 0;
         /**
-        * Path where ramoopses are stored.
+        * Minimum free space in KiB on the device that must be free before attempting
+        * to create a KernelFault instance. This setting does not affect the counting
+        * of Kernel faults.
         *
         * @version 1.0
         */
-        %persistent string StorePath = "/data/oops";
+        %read-only uint32 MinFreeSpace = 3000;
+        /**
+        * The maximum number of entries available in the KernelFault table.
+        * Defines the maximum number of KernelFault instances
+        * that can be stored on the device.
+        * If this limit is hit, No new KernelFault instances will be created
+        * until sufficient Kernel fault instances are removed.
+        * Set this parameter to 0 to completely disable
+        * the creation of KernelFault instances.
+        * Reducing the MaxKernelFaultEntries will cause for the implementation
+        * to delete the oldest KernelFault instances.
+        * This setting does not affect the counting of Kernel faults.
+        *
+        * @version 1.0
+        */
+        %persistent uint32 MaxKernelFaultEntries = 5;
 
-        %persistent object Oops[]{
-           /**
-            * The total number of Oops registered.
+        %persistent object KernelFault[]{
+            /**
+            * [Alias] A non-volatile handle used to reference this instance.
+            * Alias provides a mechanism for an ACS to label this instance for future reference.
+            * If the CPE supports the Alias-based Addressing feature as defined in [Section 3.6.1/TR-069]
+            * and described in [Appendix II/TR-069], the following mandatory constraints MUST be enforced:
+            * Its value MUST NOT be empty.
+            * Its value MUST start with a letter.
+            * If its value is not assigned by the ACS, it MUST start with a “cpe-” prefix.
+            * The CPE MUST NOT change the parameter value.
+            * At most one entry in this table can exist with a given value for Alias.
             *
             * @version 1.0
             */
-            counted with OopsNumberOfEntries;
+            %unique %key string Alias;
             /**
-            * Name of the file containing the ramoops log.
+            * The number of entries in the KernelFault table.
             *
             * @version 1.0
             */
-            %read-only %persistent string Filename;
+            counted with KernelFaultNumberOfEntries;
             /**
-            * The last instruction executed when oops occured.
+            * Specifies the location of where to create and keep the logs.
+            * Can either be a relative path or file within the StoragePath location.
+            *
+            * @version 1.0
+            */
+            %read-only %persistent string FaultLocation;
+            /**
+            * The last instruction executed when the Kernel fault was triggered.
             *
             * @version 1.0
             */
             %read-only %persistent string LastInstruction;
             /**
-            * The time when the oops was registered.
+            * The time when the Kernel fault was registered.
             *
             * @version 1.0
             */
-            %read-only %persistent datetime Time;
+            %read-only %persistent datetime TimeStamp;
             /**
-            * The software version that triggered the oops.
+            * The firmware version that triggered the Kernel fault.
             *
             * @version 1.0
             */
-            %read-only %persistent string SoftwareVersion = "0.0.0";
+            %read-only %persistent string FirmwareVersion = "0.0.0";
             /**
-            * Id of the process that trigerred the oops.
+            * The name of the process that was active while the kernel fault occurred.
             *
             * @version 1.0
             */
-            %read-only %persistent string Process;
+            %read-only %persistent string ProcessName;
             /**
-            * The type of the oops, determined by parsing the oops report.
+            * The reason why the kernel fault occurred.
             *
             * @version 1.0
             */
             %read-only %persistent string Reason;
+            /**
+            * [ASYNC] This command is issued to upload the Kernel fault information
+            * specified by this KernelFault instance.
+            * All results of the actual upload will be contained within
+            * the LocalAgent.TransferComplete! event.
+            *
+            * @version 1.0
+            */
+            void Upload(%in %mandatory string URL, %in %mandatory string Username, %in %mandatory string Password);
+            /**
+            * [ASYNC] Remove this row from the table,
+            * together with the associated Kernel fault data stored on the device.
+            *
+            * @version 1.0
+            */
+            void Remove();
         }
         /**
         * Remove all stored oopses from the filesystem.
         *
         * @version 1.0
         */
-        void RemoveOopses();
+        void RemoveAllKernelFaults();
     }
 }
 

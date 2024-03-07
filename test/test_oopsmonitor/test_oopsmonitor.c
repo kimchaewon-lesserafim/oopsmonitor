@@ -164,7 +164,7 @@ void test_can_start_plugin(UNUSED void** state) {
     assert_non_null(get_parser());
     assert_ptr_equal(get_parser(), &parser);
 
-    assert_non_null(get_object("OopsMonitor."));
+    assert_non_null(get_object("KernelFaults."));
 }
 
 void test_can_stop_plugin(UNUSED void** state) {
@@ -192,27 +192,27 @@ void test_instance_deleted(UNUSED void** state) {
     dmesg_info.time.tm_mday = 5;
 
     assert_int_equal(amxd_trans_init(&trans), 0);
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL), 1);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 1);
     copy("../mocks/mock_dmesg", "../mocks/mock_oopses/dmesg-ramoops-42", false);
 
     amxd_trans_select_object(&trans, root_object);
     assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-42"));
-    amxd_object_set_cstring_t(root_object, "StorePath", "../mocks/mock_oopses/");
+    amxd_object_set_cstring_t(root_object, "StoragePath", "../mocks/mock_oopses/");
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxd_trans_clean(&trans);
     handle_events();
 
     assert_int_equal(count_files("../mocks/mock_oopses/"), 1);
-    nb_before = amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL);
+    nb_before = amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL);
     assert_int_not_equal(nb_before, 0);
 
     amxd_trans_select_object(&trans, root_object);
-    amxd_trans_select_pathf(&trans, ".Oops");
+    amxd_trans_select_pathf(&trans, ".KernelFault");
     amxd_trans_del_inst(&trans, 2, NULL);
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     handle_events();
 
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL), nb_before - 1);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), nb_before - 1);
     assert_int_equal(count_files("../mocks/mock_oopses/"), 0);
     amxd_trans_clean(&trans);
 }
@@ -238,18 +238,18 @@ void test_removeoops(UNUSED void** state) {
     amxd_trans_init(&trans);
     amxd_trans_select_object(&trans, root_object);
     assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-1"));
-    amxd_object_set_cstring_t(root_object, "StorePath", "../mocks/mock_oopses/");
+    amxd_object_set_cstring_t(root_object, "StoragePath", "../mocks/mock_oopses/");
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxd_trans_clean(&trans);
     handle_events();
 
     assert_int_equal(count_files("../mocks/mock_oopses/"), 2);
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL), 2);
-    _RemoveOopses(root_object, NULL, NULL, NULL);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 2);
+    _RemoveAllKernelFaults(root_object, NULL, NULL, NULL);
     handle_events();
 
     assert_int_equal(count_files("../mocks/mock_oopses/"), 0);
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL), 0);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
 }
 
 void test_parse_file(UNUSED void** state) {
@@ -282,9 +282,9 @@ void test_add_instance(UNUSED void** state) {
     dmesg_info.time.tm_mon = 1;
     dmesg_info.time.tm_mday = 5;
 
-    root_object = get_object("OopsMonitor.");
+    root_object = get_object("KernelFaults.");
     assert_non_null(root_object);
-    assert_int_equal(0, amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL));
+    assert_int_equal(0, amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL));
 
     amxd_trans_init(&trans);
     amxd_trans_select_object(&trans, root_object);
@@ -293,13 +293,13 @@ void test_add_instance(UNUSED void** state) {
     amxd_trans_clean(&trans);
     handle_events();
 
-    oops_instance = get_object("OopsMonitor.Oops.1.");
+    oops_instance = get_object("KernelFaults.KernelFault.1.");
     assert_non_null(oops_instance);
-    assert_int_equal(strcmp(process_name, GET_CHAR(amxd_object_get_param_value(oops_instance, "Process"), NULL)), 0);
+    assert_int_equal(strcmp(process_name, GET_CHAR(amxd_object_get_param_value(oops_instance, "ProcessName"), NULL)), 0);
     assert_int_equal(strcmp(lr_name, GET_CHAR(amxd_object_get_param_value(oops_instance, "LastInstruction"), NULL)), 0);
     assert_int_equal(strcmp(reason, GET_CHAR(amxd_object_get_param_value(oops_instance, "Reason"), NULL)), 0);
-    assert_int_equal(strcmp("dmesg-ramoops-0", GET_CHAR(amxd_object_get_param_value(oops_instance, "Filename"), NULL)), 0);
-    time_ts = amxd_object_get_value(amxc_ts_t, oops_instance, "Time", NULL);
+    assert_int_equal(strcmp("dmesg-ramoops-0", GET_CHAR(amxd_object_get_param_value(oops_instance, "FaultLocation"), NULL)), 0);
+    time_ts = amxd_object_get_value(amxc_ts_t, oops_instance, "TimeStamp", NULL);
     assert_non_null(time_ts);
     assert_true(amxc_ts_is_valid(time_ts));
     assert_int_equal(0, amxc_ts_to_tm_utc(time_ts, &tm_instance));
@@ -311,18 +311,18 @@ void test_add_instance(UNUSED void** state) {
 
 void test_scan_dir(UNUSED void** state) {
     amxd_object_t* root_object = get_root_object();
-    amxd_object_set_cstring_t(root_object, "StorePath", "../mocks/mock_oopses/");
+    amxd_object_set_cstring_t(root_object, "StoragePath", "../mocks/mock_oopses/");
     copy("../mocks/mock_dmesg", "../mocks/mock_ext/dmesg-ramoops-12", false);
     copy("../mocks/mock_dmesg", "../mocks/mock_ext/dmesg-ramoops-13", false);
 
     assert_int_equal(count_files("../mocks/mock_oopses/"), 0);
     assert_int_equal(count_files("../mocks/mock_ext/"), 2);
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL), 0);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
     scan_oops_dir("../mocks/mock_ext/");
     handle_events();
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "OopsNumberOfEntries", NULL), 2);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 2);
     assert_int_equal(count_files("../mocks/mock_oopses/"), 2);
     assert_int_equal(count_files("../mocks/mock_ext/"), 0);
-    _RemoveOopses(root_object, NULL, NULL, NULL);
+    _RemoveAllKernelFaults(root_object, NULL, NULL, NULL);
     handle_events();
 }

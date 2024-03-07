@@ -71,7 +71,7 @@ static amxd_status_t rm_oops_instances(amxd_object_t* root_object) {
     amxd_status_t retval = amxd_status_unknown_error;
 
     when_null(root_object, exit);
-    oopses = amxd_object_get_child(root_object, "Oops");
+    oopses = amxd_object_get_child(root_object, "KernelFault");
     when_null(oopses, exit);
     amxd_trans_init(&transaction);
     amxd_trans_select_object(&transaction, oopses);
@@ -85,15 +85,15 @@ exit:
     return retval;
 }
 
-amxd_status_t _RemoveOopses(amxd_object_t* root_object,
-                            UNUSED amxd_function_t* func,
-                            UNUSED amxc_var_t* args,
-                            UNUSED amxc_var_t* ret) {
+amxd_status_t _RemoveAllKernelFaults(amxd_object_t* root_object,
+                                     UNUSED amxd_function_t* func,
+                                     UNUSED amxc_var_t* args,
+                                     UNUSED amxc_var_t* ret) {
     amxd_status_t retval = amxd_status_unknown_error;
     const char* store_path = NULL;
     when_null(root_object, exit);
 
-    store_path = GET_CHAR(amxd_object_get_param_value(root_object, "StorePath"), NULL);
+    store_path = GET_CHAR(amxd_object_get_param_value(root_object, "StoragePath"), NULL);
     when_null_trace(store_path, exit, ERROR, "Failed to retrieve path of the stored oopses directory");
 
     retval = rm_oops_instances(root_object);
@@ -103,10 +103,24 @@ exit:
     return retval;
 }
 
+amxd_status_t _Remove(UNUSED amxd_object_t* root_object,
+                      UNUSED amxd_function_t* func,
+                      UNUSED amxc_var_t* args,
+                      UNUSED amxc_var_t* ret) {
+    return amxd_status_function_not_implemented;
+}
+
+amxd_status_t _Upload(UNUSED amxd_object_t* root_object,
+                      UNUSED amxd_function_t* func,
+                      UNUSED amxc_var_t* args,
+                      UNUSED amxc_var_t* ret) {
+    return amxd_status_function_not_implemented;
+}
+
 static bool create_store_dir(void) {
     bool retval = false;
     struct stat sb = {0};
-    const char* dir_path = GET_CHAR(amxd_object_get_param_value(get_root_object(), "StorePath"), NULL);
+    const char* dir_path = GET_CHAR(amxd_object_get_param_value(get_root_object(), "StoragePath"), NULL);
 
     when_null_trace(dir_path, exit, ERROR, "Can't create directory because StorePath is empty");
     if(stat(dir_path, &sb) != 0) {
@@ -143,13 +157,13 @@ void _oops_instance_removed(UNUSED const char* const event_name,
     const char* file_name = NULL;
     char* file_path = NULL;
     amxc_var_t* params = GET_ARG(event_data, "parameters");
-    const char* store_path = GET_CHAR(amxd_object_get_param_value(get_root_object(), "StorePath"), NULL);
+    const char* store_path = GET_CHAR(amxd_object_get_param_value(get_root_object(), "StoragePath"), NULL);
     int rv = 0;
 
     when_null(store_path, exit);
     when_null(params, exit);
 
-    file_name = GET_CHAR(params, "Filename");
+    file_name = GET_CHAR(params, "FaultLocation");
     when_null(file_name, exit);
 
     rv = asprintf(&file_path, "%s/%s", store_path, file_name);

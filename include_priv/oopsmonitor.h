@@ -105,10 +105,18 @@ int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info);
 int scan_oops_dir(const char* path);
 //entry point function
 int _oopsmonitor_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser);
-amxd_status_t _RemoveOopses(amxd_object_t* root_object,
-                            amxd_function_t* func,
-                            amxc_var_t* args,
-                            amxc_var_t* ret);
+amxd_status_t _RemoveAllKernelFaults(amxd_object_t* root_object,
+                                     amxd_function_t* func,
+                                     amxc_var_t* args,
+                                     amxc_var_t* ret);
+amxd_status_t _Remove(amxd_object_t* object,
+                      amxd_function_t* func,
+                      amxc_var_t* args,
+                      amxc_var_t* ret);
+amxd_status_t _Upload(amxd_object_t* object,
+                      amxd_function_t* func,
+                      amxc_var_t* args,
+                      amxc_var_t* ret);
 void _oops_app_start(const char* const sig_name,
                      const amxc_var_t* const data,
                      void* const priv);

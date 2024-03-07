@@ -214,18 +214,18 @@ int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char*
     when_null(dmesg_info, exit);
     when_null(file_name, exit);
 
-    amxd_trans_select_pathf(trans, ".Oops");
+    amxd_trans_select_pathf(trans, ".KernelFault");
     amxd_trans_add_inst(trans, 0, NULL);
-    amxd_trans_set_value(cstring_t, trans, "Filename", file_name);
+    amxd_trans_set_value(cstring_t, trans, "FaultLocation", file_name);
     amxd_trans_set_value(cstring_t, trans, "LastInstruction", dmesg_info->lastinstr);
     if(amxc_ts_from_tm(&time_var, &dmesg_info->time) == 0) {
-        amxd_trans_set_value(amxc_ts_t, trans, "Time", &time_var);
+        amxd_trans_set_value(amxc_ts_t, trans, "TimeStamp", &time_var);
     }
     version_s = getSoftwareVersion();
     if(version_s != NULL) {
-        amxd_trans_set_value(cstring_t, trans, "SoftwareVersion", version_s);
+        amxd_trans_set_value(cstring_t, trans, "FirmwareVersion", version_s);
     }
-    amxd_trans_set_value(cstring_t, trans, "Process", dmesg_info->process);
+    amxd_trans_set_value(cstring_t, trans, "ProcessName", dmesg_info->process);
     amxd_trans_set_value(cstring_t, trans, "Reason", dmesg_info->reason);
     amxd_trans_select_pathf(trans, ".^.^"); // restore path
     retval = 0;
@@ -292,7 +292,7 @@ int scan_oops_dir(const char* path) {
     upgrade_count = GET_UINT32(&params, "LastUpgradeCount");
     amxd_trans_set_value(uint32_t, &trans, "LastUpgradeCount", upgrade_count + nb_oopses);
 
-    max_adds = GET_UINT32(&params, "MaxStored") - GET_UINT32(&params, "OopsNumberOfEntries");
+    max_adds = GET_UINT32(&params, "MaxKernelFaultEntries") - GET_UINT32(&params, "KernelFaultNumberOfEntries");
     memset(&dmesg_info, 0, sizeof(dmesg_info_t));
     for(int i = 0; (i < nb_oopses) && (max_adds > 0); i++) {
         if(snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path)) {
@@ -301,7 +301,7 @@ int scan_oops_dir(const char* path) {
             if(rv != -1) {
                 if((dmesg_parse_file(file_path, &dmesg_info) == 0) &&
                    (oops_add_instance(&trans, &dmesg_info, destination_name) == 0)) {
-                    move_dmesg_file(file_path, GET_CHAR(&params, "StorePath"), destination_name);
+                    move_dmesg_file(file_path, GET_CHAR(&params, "StoragePath"), destination_name);
                     max_adds--;
                 }
                 free(destination_name);
@@ -326,7 +326,7 @@ static int init(amxd_dm_t* dm, amxo_parser_t* parser) {
     int retval = 1;
     app.dm = dm;
     app.parser = parser;
-    app.root_object = get_object("OopsMonitor");
+    app.root_object = get_object("KernelFaults");
     retval = ( app.root_object == NULL);
     return retval;
 }

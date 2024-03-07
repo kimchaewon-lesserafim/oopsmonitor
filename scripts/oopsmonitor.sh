@@ -16,7 +16,7 @@ case $1 in
         fi
         ;;
     debuginfo)
-        ubus-cli "OopsMonitor.?"
+        ba-cli "KernelFaults.?"
         ;;
     restart)
         $0 stop
