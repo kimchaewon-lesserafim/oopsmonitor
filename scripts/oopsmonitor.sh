@@ -1,28 +1,37 @@
 #!/bin/sh
-[ -f /etc/environment ] && source /etc/environment
-ulimit -c ${ULIMIT_CONFIGURATION:-0}
+
+. /usr/lib/amx/scripts/amx_init_functions.sh
+
 name="oopsmonitor"
+datamodel_root="KernelFaults"
+
+mount_pstore(){
+        [ ! -z "$(grep pstore /proc/mounts)" ] || mount -t pstore pstore /sys/fs/pstore
+}
 
 case $1 in
-    start|boot)
-        [ ! -z "$(grep pstore /proc/mounts)" ] || mount -t pstore pstore /sys/fs/pstore
-        ${name} -D
+    boot)
+        mount_pstore
+        process_boot ${name} -D
         ;;
-    stop|shutdown)
-        if [ -f /var/run/${name}.pid ]; then
-            kill `cat /var/run/${name}.pid`
-        else
-            killall ${name}
-        fi
+    start)
+        mount_pstore
+        process_start ${name} -D
         ;;
-    debuginfo)
-        ba-cli "KernelFaults.?"
+    stop)
+        process_stop ${name}
+        ;;
+    shutdown)
+        process_shutdown ${name}
         ;;
     restart)
         $0 stop
         $0 start
         ;;
+    debuginfo)
+        process_debug_info ${datamodel_root}
+        ;;
     *)
-        echo "Usage : $0 [start|boot|stop|debuginfo|restart]"
+        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|restart]"
         ;;
 esac
