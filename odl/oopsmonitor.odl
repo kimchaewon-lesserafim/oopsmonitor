@@ -7,6 +7,8 @@
 
     ramoops_path = "/sys/fs/pstore";
 
+    module_path = "/usr/lib/amx/modules/mod-parsing.so";
+
     sahtrace = {
         type = "syslog",
         level = "${default_log_level}"

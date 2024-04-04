@@ -10,6 +10,8 @@
     ];
 
     ramoops_path = "../mocks/mock_ext"; 
+
+    module_path = "/usr/lib/amx/modules/mod-parsing.so";
 }
 
 include "../../odl/oopsmonitor_definition.odl";

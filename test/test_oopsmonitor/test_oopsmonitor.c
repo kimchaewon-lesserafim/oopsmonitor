@@ -78,15 +78,49 @@
 #include <amxd/amxd_transaction.h>
 
 #include <amxo/amxo.h>
+#include <amxm/amxm.h>
 
 #include "test_oopsmonitor.h"
-#include "oopsmonitor.h"
+#include "oopsmonitor_priv.h"
 
 static const char* odl_defs = "test.odl";
 
 
 static amxd_dm_t dm;
 static amxo_parser_t parser;
+
+int __wrap_amxm_execute_function(const char* const shared_object_name,
+                                 const char* const module_name,
+                                 const char* const func_name,
+                                 amxc_var_t* args,
+                                 amxc_var_t* ret);
+
+int __wrap_amxm_so_open(amxm_shared_object_t** so, const char* shared_object_name, const char* const path_to_so);
+
+int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
+                                 UNUSED const char* const module_name,
+                                 const char* const func_name,
+                                 UNUSED amxc_var_t* args,
+                                 amxc_var_t* ret) {
+    if((NULL != func_name) && (0 == strcmp(func_name, "get_process_ID"))) {
+        amxc_var_add_key(cstring_t, ret, "process", "MOCKPROCESS");
+        return 0;
+    } else if((NULL != func_name) && (0 == strcmp(func_name, "get_last_instruction"))) {
+        amxc_var_add_key(cstring_t, ret, "lastinstr", "mock_LR.part.11+0x42/0x42\n");
+        return 0;
+    } else if((NULL != func_name) && (0 == strcmp(func_name, "get_reason"))) {
+        amxc_var_add_key(cstring_t, ret, "reason", "Reason is kernel NULL pointer dereference\n");
+        return 0;
+    } else if((NULL != func_name) && (0 == strcmp(func_name, "get_useful_log"))) {
+        amxc_var_add_key(cstring_t, ret, "useful_log", "useful_log");
+        return 0;
+    }
+    return 0;
+}
+
+int __wrap_amxm_so_open(UNUSED amxm_shared_object_t** so, UNUSED const char* shared_object_name, UNUSED const char* const path_to_so) {
+    return 0;
+}
 
 static void handle_events(void) {
     printf("Handling events ");

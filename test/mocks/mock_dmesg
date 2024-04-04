@@ -1,219 +1,1524 @@
-Oops#1 Part1
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wl1: unable to find iovar "mbo"
-<4>wl1: wlc_iovar_op: mbo BCME -23 (Unsupported)
-<4>wl1: unable to find iovar "vhtomn"
-<4>wl1: wlc_iovar_op: vhtomn BCME -23 (Unsupported)
-<4>wl1: unable to find iovar "wet_enab"
-<4>wl1: wlc_iovar_op: wet_enab BCME -23 (Unsupported)
-<4>wl1: wlc_enable_probe_req: state down, deferring setting of host flags
-<4>wl1: unable to find iovar "pwr_degrade"
-<4>wl1: wlc_iovar_op: pwr_degrade BCME -23 (Unsupported)
-<4>wl1: wlc_iovar_op: dfs_channel_forced BCME -20 (Bad Channel)
-<6>bridge: topology change detected, propagating
-<6>bridge: port 1(wl0) entered forwarding state
-<6>IPv6: ADDRCONF(NETDEV_CHANGE): bridge: link becomes ready
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wlc_phy_rx_iq_est: sampling_in_progress
-<4>wl0: wlc_enable_probe_req: state down, deferring setting of host flags
-<4>*** Can't get optical device i2c bus number! ***
-<4>gpondef PON:SERDES:0x0 - Link Up Unknown Unknown duplex
-<4>ALP in KHz is 40000, cur PM_REG_VAL is 0, new PM_REG_VAL is 50
-<4>pciedev_crwlpciegen2_180:Reg:0x1814 ::0x5305f
-<4>wl1: wlc_enable_probe_req: state down, deferring setting of host flags
-<6>bridge: port 2(wl1) entered listening state
-<6>bridge: port 2(wl1) entered listening state
-<4>wl1: wlc_iovar_op: cur_etheraddr BCME -5 (Not down)
-<4>wl1: wl_set_mac_address: error setting MAC addr override
-<4>wl1: wlc_iovar_op: cur_etheraddr BCME -5 (Not down)
-<4>wl0: link up (wl0)
-<4>wl1: link up (wl1)
-<6>bridge: port 2(wl1) entered learning state
-<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=1, portID=2047, dsOnly=1, mcast=0, allocID=65535, encRing=0, encryption=0
-<4>                                                                                                                                    
-<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=1, portID=2047, dsOnly=1, mcast=1, allocID=65535, encRing=0, encryption=0
-<4>                                                                                                                                    
-<6>bridge: topology change detected, propagating
-<6>bridge: port 2(wl1) entered forwarding state
-<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=2, portID=459, dsOnly=0, mcast=0, allocID=306, encRing=0, encryption=0
-<4>                                                                                                                                    
-<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=3, portID=2046, dsOnly=1, mcast=0, allocID=65535, encRing=0, encryption=0
-<4>                                                                                                                                    
-<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=4, portID=466, dsOnly=0, mcast=0, allocID=306, encRing=0, encryption=0
-<4>                                                                                                                                    
-<4>[NTC ploam] bcm_cfgGemPort: bcm_cfgGemPort: success, index=5, portID=467, dsOnly=0, mcast=0, allocID=306, encRing=0, encryption=0
-<4>                                                                                                                                    
-<4>netdev path : gpon0 -> gpondef
-<4>BCMVLAN : gpondef mode was set to ONT
-<4>netdev path : gpon0.0 -> gpon0 -> gpondef
-<4>BCMVLAN : gpon0 mode was set to ONT
-<4>gpon0.0 MAC address set to 02:10:18:01:00:A0
-<4>netdev path : veip0 -> gpon0.0 -> gpon0 -> gpondef
-<4>BCMVLAN : gpon0.0 mode was set to ONT
-<4>veip0 MAC address set to 02:10:18:01:00:A0
-<6>device gpon0.0 entered promiscuous mode
-<6>device gpon0 entered promiscuous mode
-<6>device gpondef entered promiscuous mode
-<4>veip0 MAC address set to 80:3E:48:C4:E6:A0
-<4>gvlan_mgmt MAC address set to 02:10:18:01:00:A0
-<4>netdev path : gvlan_mgmt -> veip0 -> gpon0.0 -> gpon0 -> gpondef
-<4>BCMVLAN : veip0 mode was set to RG
-<6>device veip0 entered promiscuous mode
-<4>gvlan_data MAC address set to 02:10:18:01:00:A0
-<4>netdev path : gvlan_data -> veip0 -> gpon0.0 -> gpon0 -> gpondef
-<5>[DSPHAL] dsphal_init: Starting DSPHAL driver.
-<4>Configuring PCM bus mux
-<6>[DSPHAL] pcm_clk_init: starting PCM clock
-<5>[DSPHAL] pcm_nco_init: PCM clock in ZSI mode
-<7>[DSPHAL] pcm_nco_init: loading MISC FCW to PCM NCO: 0xa7c5ac47
-<6>[DSPHAL] dh_configure_channel: device 0, channel 0, id 0, devType 49, intfType 0, status 0, chanType 0, rate 16000 Hz, comp 0
-<7>[DSPHAL] pcm_config_channel: channel 0
-<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
-<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 0, 16-bit 0] assigned to PCM channel 0
-<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
-<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 1, 16-bit 0] assigned to PCM channel 0
-<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
-<7>[DSPHAL] pcm_ts_alloc: Chan 1 ts16 1 updated offset = 1
-<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 2, 16-bit 1] assigned to PCM channel 0
-<7>[DSPHAL] pcm_ts_alloc: Chan 0 ts16 0 updated offset = 0
-<7>[DSPHAL] pcm_ts_alloc: Chan 1 ts16 1 updated offset = 1
-<6>[DSPHAL] pcm_ts_alloc: DMA timeslot [8-bit 3, 16-bit 1] assigned to PCM channel 0
-<7>[DSPHAL] dh_configure_channel: ignoring non-active device 0 channel 1
-<6>ppp_data: renamed from ppp0
-<6>IPv6: ADDRCONF(NETDEV_UP): ppp_data: link is not ready
-<7>[DSPHAL] pcm_open_channel: channel 0
-<7>[DSPHAL] pcm_dma_init: chan 0 buffer area 0xcd412400 [0x0d412400] size 640
-<7>[DSPHAL] iudma_request_chan: iudma channel 4 desc area 0xe0b02000 [0x1f601000], stram 0xe081dc40
-<7>[DSPHAL] iudma_enable_chan: enabling iudma channel 4
-<7>[DSPHAL] pcm_dma_init: chan 1 buffer area 0xcd412800 [0x0d412800] size 640
-<7>[DSPHAL] iudma_request_chan: iudma channel 5 desc area 0xe0b03000 [0x1f602000], stram 0xe081dc50
-<7>[DSPHAL] iudma_enable_chan: enabling iudma channel 5
-<6>[DSPHAL] iudma_configure: installed irq handler for interrupt 76
-<6>[DSPHAL] dh_reg_tick_source: new owner IUDMA, rate 5ms
-<7>[DSPHAL] dhio_init: opened channel 0
-<7>[DSPHAL] dhio_setvoiceidle: set interfaces to active
-<6>[SLICSLAC] ss_cmd_init: num_devs: 1, num_epts: 1!
-<7>[DSPHAL] dhio_enable: enabled channel 0
-<7>WARNING: Interrupt mode suport not available, only polling mode supported.
-<7>WARNING: Polling mode will be used for for handling events.
-<7>
-<6>ppp_data: renamed from ppp0
-<6>IPv6: ADDRCONF(NETDEV_UP): ppp_data: link is not ready
-<4>gvlan_voip MAC address set to 02:10:18:01:00:A0
-<4>netdev path : gvlan_voip -> veip0 -> gpon0.0 -> gpon0 -> gpondef
-<4>wl0: unable to find iovar "pwr_degrade"
-<4>wl0: wlc_iovar_op: pwr_degrade BCME -23 (Unsupported)
-<4>wl1: unable to find iovar "pwr_degrade"
-<4>wl1: wlc_iovar_op: pwr_degrade BCME -23 (Unsupported)
-<4>SysRq: intr handled on CPU 1
-<6>sysrq: SysRq : Trigger a crash
-<1>Reason is kernel NULL pointer dereference
-<1>pgd = cd5a0000
-<1>[00000000] *pgd=0d4d7831, *pte=00000000, *ppte=00000000
-<0>Internal error: Oops: 817 [#1] PREEMPT SMP ARM
-<4>Modules linked in: dsphal init_addr(  (null) -   (null)), core_addr(bfcdd000 - bfce4624)
-<4> fdproxy(O) init_addr(  (null) -   (null)), core_addr(bfcd9000 - bfcd9480)
-<4> bcmgpon(P) init_addr(  (null) -   (null)), core_addr(bfca4000 - bfcb2e18)
-<4> gponstack(P) init_addr(  (null) -   (null)), core_addr(bfc05000 - bfc40c18)
-<4> laser_dev(P) init_addr(  (null) -   (null)), core_addr(bfc01000 - bfc01604)
-<4> ebt_wmm_mark init_addr(  (null) -   (null)), core_addr(bfbfd000 - bfbfd0c8)
-<4> maculan_observer(O) init_addr(  (null) -   (null)), core_addr(bfbf9000 - bfbf9888)
-<4> kmcd_mrt(O) init_addr(  (null) -   (null)), core_addr(bfbf1000 - bfbf3434)
-<4> kmcd_brcm(O) init_addr(  (null) -   (null)), core_addr(bfbe9000 - bfbebdc0)
-<4> kmcd_pc(O) init_addr(  (null) -   (null)), core_addr(bfbe4000 - bfbe4f9c)
-<4> kmcd_core(O) init_addr(  (null) -   (null)), core_addr(bfbc8000 - bfbd4f98)
-<4> ebt_dhcp_relay(PO) init_addr(  (null) -   (null)), core_addr(bfbc4000 - bfbc45ec)
-<4> xt_DMOD(O) init_addr(  (null) -   (null)), core_addr(bfbc0000 - bfbc00a0)
-<4> xt_SMOD(O) init_addr(  (null) -   (null)), core_addr(bfbbc000 - bfbbc0a0)
-<4> ebt_TCPMSS(O) init_addr(  (null) -   (null)), core_addr(bfbb8000 - bfbb84c0)
-<4> softdog init_addr(  (null) -   (null)), core_addr(bfbb4000 - bfbb4108)
-<4> wl(P) init_addr(  (null) -   (null)), core_addr(bf70d000 - bf994c90)
-<4> dhd init_addr(  (null) -   (null)), core_addr(bf67a000 - bf6c0bc4)
-<4> wlemf(P) init_addr(  (null) -   (null)), core_addr(bf661000 - bf66c060)
-<4> wfd init_addr(  (null) -   (null)), core_addr(bf658000 - bf65a92c)
-<4> bcm_pcie_hcd init_addr(  (null) -   (null)), core_addr(bf64e000 - bf651cbc)
-<4> wlcsm(P) init_addr(  (null) -   (null)), core_addr(bf649000 - bf649e40)
-<4> slicslac_compat(PO) init_addr(  (null) -   (null)), core_addr(bf644000 - bf644878)
-<4> drv_dxs(O) init_addr(  (null) -   (null)), core_addr(bf62a000 - bf637584)
-<4> drv_tapi(O) init_addr(  (null) -   (null)), core_addr(bf5f7000 - bf60d108)
-<4> drv_ifxos(O) init_addr(  (null) -   (null)), core_addr(bf5ee000 - bf5ef9d0)
-<4> pwrmngtd(P) init_addr(  (null) -   (null)), core_addr(bf5ea000 - bf5ea504)
-<4> bcmvlan(P) init_addr(  (null) -   (null)), core_addr(bf5cc000 - bf5da15c)
-<4> bcmmcast init_addr(  (null) -   (null)), core_addr(bf5ba000 - bf5c2538)
-<4> pktrunner(P) init_addr(  (null) -   (null)), core_addr(bf5ac000 - bf5b18a4)
-<4> bcm_enet init_addr(  (null) -   (null)), core_addr(bf590000 - bf59cf6c)
-<4> pktflow(P) init_addr(  (null) -   (null)), core_addr(bf54d000 - bf572550)
-<4> rdpa_cmd init_addr(  (null) -   (null)), core_addr(bf52d000 - bf53cda4)
-<4> chipinfo(P) init_addr(  (null) -   (null)), core_addr(bf529000 - bf529130)
-<4> rdpa_mw init_addr(  (null) -   (null)), core_addr(bf51c000 - bf52179c)
-<4> rdpa_usr init_addr(  (null) -   (null)), core_addr(bf508000 - bf513540)
-<4> rdpa(P) init_addr(  (null) -   (null)), core_addr(bf1a0000 - bf2d8048)
-<4> rdpa_gpl_ext init_addr(  (null) -   (null)), core_addr(bf19c000 - bf19c070)
-<4> rdpa_gpl init_addr(  (null) -   (null)), core_addr(bf190000 - bf1910e0)
-<4> bcm_bpm(P) init_addr(  (null) -   (null)), core_addr(bf189000 - bf18a02c)
-<4> bcm_pondrv(P) init_addr(  (null) -   (null)), core_addr(bf14a000 - bf160cd0)
-<4> bosa_semetech init_addr(  (null) -   (null)), core_addr(bf141000 - bf1438a8)
-<4> bdmf init_addr(  (null) -   (null)), core_addr(bf009000 - bf02405c)
-<4> bcmlibs(P) init_addr(  (null) -   (null)), core_addr(bf004000 - bf004e30)
-<4> bcm96xxx_wdt init_addr(  (null) -   (null)), core_addr(bf000000 - bf0001fc)
+Panic#2 Part1
+<6>Booting Linux on physical CPU 0x0000000000 [0x420f1000]
+<5>Linux version 4.19.235 (sah0718@422110169ec3) (gcc version 10.3.0 (Buildroot bcm9xxx-linux-4.19-gcc-10.3-glibc-2.32_v1.0.2)) #3 SMP PREEMPT Tue Jan 30 09:06:32 UTC 2024
+<6>Machine model: FAST5670E
+<6>earlycon: bcm63xx_uart0 at MMIO 0x00000000ff800640 (options '115200n8')
+<6>bootconsole [bcm63xx_uart0] enabled
+<6>Reserved memory: created CMA memory pool at 0x000000003b400000, size 72 MiB
+<6>OF: reserved mem: initialized node dt_reserved_cma, compatible id shared-dma-pool
+<6>cma: Reserved 40 MiB at 0x0000000038c00000
+<7>On node 0 totalpages: 262139
+<7>  DMA32 zone: 4096 pages used for memmap
+<7>  DMA32 zone: 0 pages reserved
+<7>  DMA32 zone: 262139 pages, LIFO batch:63
+<6>psci: probing for conduit method from DT.
+<6>psci: PSCIv1.1 detected in firmware.
+<6>psci: Using standard PSCI v0.2 function IDs
+<6>psci: Trusted OS migration not required
+<6>psci: SMC Calling Convention v1.1
+<5>random: get_random_bytes called from start_kernel+0xa0/0x4e8 with crng_init=0
+<6>percpu: Embedded 20 pages/cpu s43992 r8192 d29736 u81920
+<7>pcpu-alloc: s43992 r8192 d29736 u81920 alloc=20*4096
+<7>pcpu-alloc: [0] 0 [0] 1 
+<6>Detected VIPT I-cache on CPU0
+<6>CPU features: enabling workaround for ARM erratum 843419
+<6>CPU features: enabling workaround for ARM erratum 845719
+<6>Speculative Store Bypass Disable mitigation not required
+<6>CPU features: detected: Kernel page table isolation (KPTI)
+<6>Built 1 zonelists, mobility grouping on.  Total pages: 258043
+<5>Kernel command line: mtdparts=brcmnand.0:2048k(loader),521216k(image) root= rdinit=/sbin/init coherent_pool=4M cpuidle_sysfs_switch pci=pcie_bus_safe console=ttyS0,115200 earlycon rootwait
+<6>Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes)
+<6>Inode-cache hash table entries: 65536 (order: 7, 524288 bytes)
+<6>Memory: 892832K/1048556K available (7422K kernel code, 528K rwdata, 1704K rodata, 1280K init, 433K bss, 41036K reserved, 114688K cma-reserved)
+<6>SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+<6>rcu: Preemptible hierarchical RCU implementation.
+<6>rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+<6>	Tasks RCU enabled.
+<6>rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+<6>NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+<6>GIC: Using split EOI/Deactivate mode
+<6>arch_timer: cp15 timer(s) running at 50.00MHz (phys).
+<6>clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0xb8812736b, max_idle_ns: 440795202655 ns
+<6>sched_clock: 56 bits at 50MHz, resolution 20ns, wraps every 4398046511100ns
+<6>Calibrating delay loop (skipped), value calculated using timer frequency.. 100.00 BogoMIPS (lpj=50000)
+<6>pid_max: default: 32768 minimum: 301
+<6>Security Framework initialized
+<6>AppArmor: AppArmor initialized
+<6>Mount-cache hash table entries: 2048 (order: 2, 16384 bytes)
+<6>Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes)
+<6>ASID allocator initialised with 32768 entries
+<6>rcu: Hierarchical SRCU implementation.
+<6>CCI-400 hardware cache coherency enabled
+<4>Boot Device: NAND 2K Page
+<4>Boot Device: NAND 2K Page
+<4>Boot Device: NAND 2K Page
+<4>bootloader version  U-Boot 2021.07-00001-g6424511c9d (May 26 2023 - 15:20:32 +000
 <4>
-<4>CPU: 1 PID: 6041 Comm: tee Tainted: P           O    4.1.52 #1
-<4>Hardware name: BCM96846
-<4>task: d361a940 ti: d37c2000 task.ti: d37c2000
-<4>PC is at sysrq_handle_crash+0x20/0x28
-<4>LR is at mock_LR.part.11+0x42/0x42
-<4>pc : [<c0278be4>]    lr : [<c0072098>]    psr: 60010013
-<4>sp : d37c3ea0  ip : c0697940  fp : bedd7d38
-<4>r10: 00000002  r9 : 0007e778  r8 : c06a7a90
-<4>r7 : 00000063  r6 : 00000004  r5 : 00000000  r4 : c06976bc
-<4>r3 : 00000000  r2 : 00000001  r1 : 40010013  r0 : c0697940
-<4>Flags: nZCv  IRQs on  FIQs on  Mode SVC_32  ISA ARM  Segment user
-<4>Control: 10c5387d  Table: 0d5a004a  DAC: 00000015
-<0>Process MOCKPROCESS (pid: 6041, stack limit = 0xd37c2190)
-<0>Stack: (0xd37c3ea0 to 0xd37c4000)
-<0>3ea0: c06976bc c0279334 00000002 00000000 00000000 df4e7580 d2267b80 c0279828
-<0>3ec0: c02797f0 c01296e0 c068b808 00000002 c0129684 d37c3f78 d2267b80 c00de144
-<0>3ee0: 00000000 0007e778 00000400 00000000 00000001 000003fe df42cc00 c068b808
-<0>3f00: 00000001 00000190 00000001 0007e778 00000002 c00e0610 00000020 00000001
-<0>3f20: d2267b80 00000002 0007e778 dc8ba334 00000002 d2267b80 00000002 0007e778
-<0>3f40: d37c3f78 d2267b80 0007e778 00000002 bedd7d38 c00de9dc c068b808 0007e778
-<0>3f60: c068b808 d2267b80 00000000 00000000 d2267b80 c00df258 00000000 00000000
-<0>3f80: 00000001 dc8ba334 00000002 0007e778 00b8c160 00000004 c001a5e8 d37c2000
-<0>3fa0: 00000000 c001a420 00000002 0007e778 00000003 0007e778 00000002 00000000
-<0>3fc0: 00000002 0007e778 00b8c160 00000004 00000002 b6faebec bedd7d34 bedd7d38
-<0>3fe0: fbad2c87 bedd7af0 b6eda530 b6f33714 60080010 00000003 00000000 00000000
-<4>[<c0278be4>] (sysrq_handle_crash) from [<c0279334>] (__handle_sysrq+0xc4/0x1b0)
-<4>[<c0279334>] (__handle_sysrq) from [<c0279828>] (write_sysrq_trigger+0x38/0x48)
-<4>[<c0279828>] (write_sysrq_trigger) from [<c01296e0>] (proc_reg_write+0x5c/0x84)
-<4>[<c01296e0>] (proc_reg_write) from [<c00de144>] (__vfs_write+0x2c/0xf4)
-<4>[<c00de144>] (__vfs_write) from [<c00de9dc>] (vfs_write+0x90/0x170)
-<4>[<c00de9dc>] (vfs_write) from [<c00df258>] (SyS_write+0x4c/0xac)
-<4>[<c00df258>] (SyS_write) from [<c001a420>] (ret_fast_syscall+0x0/0x3c)
-<0>Code: e3a02001 e5832000 f57ff04e e3a03000 (e5c32000) 
-<4>---[ end trace ecd80f627fda1867 ]---
+<4>
+<4>BoardId [FAST5670E], NVRAM_ULBOARDSTUFFOPTION=0 
+<4>Boot Device: NAND 2K Page
+<6>smp: Bringing up secondary CPUs ...
+<6>Detected VIPT I-cache on CPU1
+<6>CPU1: Booted secondary processor 0x0000000001 [0x420f1000]
+<6>smp: Brought up 1 node, 2 CPUs
+<6>SMP: Total of 2 processors activated.
+<6>CPU features: detected: 32-bit EL0 Support
+<6>CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+<6>CPU: All CPU(s) started at EL2
+<6>alternatives: patching kernel code
+<6>devtmpfs: initialized
+<6>clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+<6>futex hash table entries: 512 (order: 3, 32768 bytes)
+<6>pinctrl core: initialized pinctrl subsystem
+<6>NET: Registered protocol family 16
+<4>OTP driver initcall
+<4>OTP driver scanning DT
+<4>Strap driver initcall
+<4>Strap driver scanning DT
+<4>Strap Register: 0x13008054
+<6>audit: initializing netlink subsys (disabled)
+<5>audit: type=2000 audit(0.319:1): state=initialized audit_enabled=0 res=1
+<6>cpuidle: using governor menu
+<4>PMC driver initcall
+<4>PMC driver scanning DT
+<4>pmc match PMC brcm,bca-pmc-3-1
+<4>     Remapping PMC IO memories...
+<4>             phys              virt          size
+<4>     0x00000000ffb01018 0xffffff8008190018 0x00005080
+<4>     0x00000000ffb20000 0xffffff800801d000 0x00000240
+<4>     0x00000000ffb20400 0xffffff8008025400 0x000005d0
+<4>pmc_init:PMC using DQM mode
+<4>BCM UBUS Driver initcall
+<4>ubus systop  		 phys addr 0x0000000083000000 virt addr 0xffffff800802d000
+<4>ubus registration  	 phys addr 0x0000000083000200 virt addr 0xffffff8008035200
+<4>ubus coherency 		 phys addr 0x00000000810a0400 virt addr 0xffffff800803d400
+<4>ubus mst node BIU	 phys addr 0x0000000083020000 virt addr 0xffffff8008045000
+<4>ubus mst node PER	 phys addr 0x0000000083058000 virt addr 0xffffff800804d000
+<4>ubus mst node USB	 phys addr 0x0000000083038000 virt addr 0xffffff8008055000
+<4>ubus mst node PCIE0	 phys addr 0x000000008300c000 virt addr 0xffffff800805d000
+<4>ubus mst node PCIE2	 phys addr 0x0000000083028000 virt addr 0xffffff8008065000
+<4>ubus mst node QM	 phys addr 0x00000000830ac000 virt addr 0xffffff800806d000
+<4>ubus mst node DQM	 phys addr 0x00000000830a4000 virt addr 0xffffff8008075000
+<4>ubus mst node DMA0	 phys addr 0x0000000083064000 virt addr 0xffffff800807d000
+<4>ubus mst node DMA1	 phys addr 0x0000000083068000 virt addr 0xffffff800808d000
+<4>ubus mst node NATC	 phys addr 0x00000000830a0000 virt addr 0xffffff8008095000
+<4>ubus mst node RQ0	 phys addr 0x0000000083080000 virt addr 0xffffff800809d000
+<4>ubus mst node RQ1	 phys addr 0x0000000083088000 virt addr 0xffffff80080a5000
+<6>DMA: preallocated 4096 KiB pool for atomic allocations
+<4>Powering on XRDP core...
+<4>Toggle reset of XRDP core...
+<6>pstore: Registered ramoops as persistent store backend
+<6>ramoops: attached 0x10000@0x3fff0000, ecc: 0/0
+<6>bcm_rsvmem plat_rsvmem_cached_device: assigned reserved memory node dt_reserved_cma
+<6>bcm_rsvmem plat_rsvmem_uncached_device: assigned reserved memory node dt_reserved_cma
+<6>reserved CMA memory rdp1 virt addr ffffff800912a000 phys addr 0x000000003b400000 size 0x2000000 cached=0
+<6>reserved CMA memory rdp2 virt addr ffffff800b12b000 phys addr 0x000000003d400000 size 0x800000 cached=0
+<6>reserved CMA memory dhd0 virt addr ffffff800b92c000 phys addr 0x000000003dc00000 size 0x1000000 cached=0
+<6>reserved CMA memory dhd1 virt addr ffffff800c92d000 phys addr 0x000000003ec00000 size 0x1000000 cached=0
+<4>brcm_otp_init entry
+<6>bcm-bca-gpio ff800500.gpioc: Setting up BCA GPIO
+<6>GPIO line 7 (W6G_WIFI_RF_DISABLE) hogged as output/low
+<6>GPIO line 53 (W5G_WIFI_RF_DISABLE) hogged as output/low
+<6>GPIO line 52 (W2G_WIFI_RF_DISABLE) hogged as output/low
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_0 HWIrq 213 virq 24
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_1 HWIrq 214 virq 25
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_2 HWIrq 215 virq 26
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_3 HWIrq 216 virq 27
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_4 HWIrq 217 virq 28
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_5 HWIrq 218 virq 29
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_6 HWIrq 219 virq 30
+<6>bca_extintr ff800004.bca_extintr0: Ext_Int_7 HWIrq 220 virq 31
+<6>bca_extintr ff800004.bca_extintr0: Readed resouce bca_extintr0 start 0xff800004 end 0xff80004b
+<6>bcm-bca-led-ctrl ff800800.led_ctrl: max supported leds 32[32]
+<6>bcm-bca-led-ctrl ff800800.led_ctrl: Serial LED interface found num shifters 1 [1] serial data polarity low 0
+<6>bcm-bca-led-ctrl ff800800.led_ctrl: BCA LED Controller initialized
+<5>SCSI subsystem initialized
+<6>usbcore: registered new interface driver usbfs
+<6>usbcore: registered new interface driver hub
+<6>usbcore: registered new device driver usb
+<4>map_hw_timer_interrupt,162: interrupt_id 19
+<4>map_hw_timer_interrupt,162: interrupt_id 20
+<4>map_hw_timer_interrupt,162: interrupt_id 21
+<4>map_hw_timer_interrupt,162: interrupt_id 22
+<6>bcm-dgasp ff85a024.dying_gasp: Dying Gasp platform device brcm,dgasp-periph matched
+<4>dg-periph-reg: 0x00000000ff85a024<-->0xffffff800814d024:0x00000000
+<4>dg-get-otp-trim: 0x00000000
+<4>dg-trim: 0x00000000
+<4>dg-get-otp-hys: 0x00000000
+<4>dg-hys: 0x00000000
+<4>DYING GASP IRQ Initialized and Enabled
+<6>bcm-bca-leds ff800800.led_ctrl:port_0-led_0-bit_3: HW led 3 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_0-led_1-bit_4: HW led 4 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_1-led_0-bit_5: HW led 5 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_1-led_1-bit_6: HW led 6 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_2-led_0-bit_7: HW led 7 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_2-led_1-bit_8: HW led 8 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_3-led_0-bit_9: HW led 9 registered
+<6>bcm-bca-leds ff800800.led_ctrl:port_3-led_1-bit_10: HW led 10 registered
+<6>Broadcom GBPMv0.1 initialized
+<4>Broadcom IQoS v1.0 initialized
+<4>Broadcom Logger v0.1
+<4>/dev/bcmnet Char device registered
+<0>skb_free_task created successfully with start budget 32, period 10ms
+<4>[0;34mBLOG v3.0 Initialized[0m
+<4>BLOG Rule v1.0 Initialized
+<0>bcm_tcp_task created successfully with budget 256 ,cpumask:0x0
+<6>clocksource: Switched to clocksource arch_sys_counter
+<6>AppArmor: AppArmor Filesystem Enabled
+<6>NET: Registered protocol family 2
+<6>IP idents hash table entries: 16384 (order: 5, 131072 bytes)
+<6>tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes)
+<6>TCP established hash table entries: 8192 (order: 4, 65536 bytes)
+<6>TCP bind hash table entries: 8192 (order: 5, 131072 bytes)
+<6>TCP: Hash tables configured (established 8192 bind 8192)
+<6>UDP hash table entries: 512 (order: 2, 16384 bytes)
+<6>UDP-Lite hash table entries: 512 (order: 2, 16384 bytes)
+<6>NET: Registered protocol family 1
+<4>blogtcp_local netdev registered successfully 
+<7>PCI: CLS 0 bytes, default 64
+<6>Trying to unpack rootfs image as initramfs...
+<6>Freeing initrd memory: 3140K
+<6>workingset: timestamp_bits=46 max_order=18 bucket_order=0
+<6>squashfs: version 4.0 (2009/01/31) Phillip Lougher
+<6>jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+<6>fuse init (API version 7.27)
+<6>io scheduler noop registered (default)
+<6>io scheduler cfq registered
+<6>io scheduler mq-deadline registered
+<6>io scheduler kyber registered
+<6>ff800640.serial0: ttyS0 at MMIO 0xff800640 (irq = 18, base_baud = 6250000) is a bcm63xx_uart
+<6>console [ttyS0] enabled
+<6>bootconsole [bcm63xx_uart0] disabled
+<6>iproc-rng200 ff800b80.rng: hwrng registered
+<6>brd: module loaded
+<6>loop: module loaded
+<6>nand: device found, Manufacturer ID: 0x01, Chip ID: 0xdc
+<6>nand: AMD/Spansion S34ML04G3
+<6>nand: 512 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 128
+<6>bcm63xx_nand ff801800.nand: Adjust timing_1 to 0x6532845b, timing_2 to 0x00091e94
+<6>bcm63xx_nand ff801800.nand: detected 512MiB total, 128KiB blocks, 2KiB pages, 16B OOB, 8-bit, BCH-4
+<6>Bad block table found at page 262080, version 0x01
+<6>Bad block table found at page 262016, version 0x01
+<5>2 cmdlinepart partitions found on MTD device brcmnand.0
+<5>Creating 2 MTD partitions on "brcmnand.0":
+<5>0x000000000000-0x000000200000 : "loader"
+<5>0x000000200000-0x00001ff00000 : "image"
+<6>bcm63xx-hsspi ff801000.spi: spi driver using polling mode
+<6>tun: Universal TUN/TAP device driver, 1.6
+<6>PPP generic driver version 2.4.2
+<6>NET: Registered protocol family 24
+<6>usbcore: registered new interface driver uas
+<6>usbcore: registered new interface driver usb-storage
+<6>i2c /dev entries driver
+<6>usbcore: registered new interface driver usbhid
+<6>usbhid: USB HID core driver
+<6>optee: probing for conduit method from DT.
+<6>optee: revision 3.7 (a2fa5018)
+<6>optee: initialized driver
+<6>u32 classifier
+<6>    input device check on
+<6>gre: GRE over IPv4 demultiplexor driver
+<6>ip_gre: GRE over IPv4 tunneling driver
+<6>NET: Registered protocol family 10
+<6>Segment Routing with IPv6
+<6>sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+<6>ip6_gre: GRE over IPv6 tunneling driver
+<6>NET: Registered protocol family 17
+<6>bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+<6>l2tp_core: L2TP core driver, V2.0
+<6>l2tp_ppp: PPPoL2TP kernel driver, V2.0
+<6>8021q: 802.1Q VLAN Support v1.8
+<6>sctp: Hash tables configured (bind 256/256)
+<6>brcmboard registered
+<6>brcmboard: brcm_board_init entry
+<6>i2c-bcm63000 ff802100.i2c0: Broadcom BCM96xxx I2C driver
+<6>tmp102 0-0048: initialized
+<6>i2c-bcm63000 ff85a800.i2c1: Broadcom BCM96xxx I2C driver
+<6>safran-mcu-core 1-0034: hw version 83
+<6>tmp102 1-0049: initialized
+<6>ina2xx 1-0040: power monitor ina219 (Rshunt = 50000 uOhm)
+<6>
+<6>Optical detection module loaded.
+<6>HS UART: Driver $Revision: 1.00 $
+<6>ttyH0 at MMIO 0xff858400 (irq = 17, base_baud = 3125000) is a HS_UART
+<4>BOOT REASON 0xffffffff
+<4>RESET STATUS 0x80000000
+<6>bcm-ubus-dcm 83000080.ubus_dcm_sys: Broadcom BCA UBUS DCM Driver
+<6>bcm-ubus-dcm 83000080.ubus_dcm_sys: ubus dcm clk resource [mem 0x83000080-0x830000ff flags 0x200]
+<6>bcm-ubus-dcm 83000080.ubus_dcm_sys: map to virt addr 0xffffff80085fd080
+<6>bcm_memc 80180e08.memory_controller: matched the memory controller to brcm,bcm-memc
+<5>Bridge Broadcom hooks registered
+<6>ebt_blog registered
+<6>ebt_qos_map registered
+<6>ebt_vtag registered
+<6>ebt_reject registered
+<7>/proc/net/netfilter/nf_dyndscp_w2ldscp_transtbl created
+<6>brcm-unimac 82da0000.unimac: registered
+<6>brcm-mdio1 ff802060.mdio1: clock-divider=12
+<6>brcm-mdio1 ff802060.mdio1: clock-divider-fast=4
+<6>brcm-mdio1 ff802060.mdio1: registered
+<6>brcm-egphy 82db2204.egphy: registered
+<6>brcm-sgmii 82db2280.sgmii: registered
+<6>brcm-rgmii 82d98300.rgmii: registered
+<6>pstore: Using compression: deflate
+<6>AppArmor: AppArmor sha1 policy hashing enabled
+<4>Registered phy device: EGPHY:0x1
+<4>Registered phy device: EGPHY:0x2
+<4>Registered phy device: EGPHY:0x3
+<4>Registered phy device: EGPHY:0x4
+<4>Registered phy device: EXT3:0x5
+<4>Registered phy device: SGMII:0x6
+<4>Registered phy device: PON:0x0
+<6>safran-mcu-fb safran-mcu-fb: fb0: safran-mcu-fb framebuffer device registered, using 37888 bytes of video memory
+<4>safran-mcu-input safran-mcu-input: DMA mask not set
+<6>bca_extintr ff800004.bca_extintr0: GPIO 56 is mapped to ExtIntr_0 [virq 24]
+<6>input: safran-mcu-input as /devices/platform/periph/ff85a800.i2c1/i2c-1/1-0034/safran-mcu-input/input/input0
+<4>dgasp: kerSysRegisterDyingGaspHandler: sc-mcu registered 
+<6>safran-mcu-leds safran-mcu-leds.0: initialized
+<6>safran-mcu-leds safran-mcu-leds.1: initialized
+<6>safran-mcu-leds safran-mcu-leds.2: initialized
+<6>safran-mcu-leds safran-mcu-leds.3: initialized
+<6>safran-mcu-leds safran-mcu-leds.4: initialized
+<6>safran-mcu-leds safran-mcu-leds.5: initialized
+<6>safran-mcu-leds safran-mcu-leds.6: initialized
+<6>safran-mcu-leds safran-mcu-leds.7: initialized
+<6>safran-mcu-core 1-0034: safran-mcu-driver initialized
+<6>Freeing unused kernel memory: 1280K
+<6>Checked W+X mappings: passed, no W+X pages found
+<6>Run /sbin/init as init process
+<4>ubootenv: loading out-of-tree module taints kernel.
+<6>device-mapper: ioctl: 4.39.0-ioctl (2018-04-03) initialised: dm-devel@redhat.com
+<5>ubi0: attaching mtd2
+<5>ubi0: scanning is finished
+<5>ubi0: attached mtd2 (name "image", size 509 MiB)
+<5>ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+<5>ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+<5>ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+<5>ubi0: good PEBs: 4072, bad PEBs: 0, corrupted PEBs: 0
+<5>ubi0: user volume: 19, internal volumes: 1, max. volumes count: 128
+<5>ubi0: max/mean erase counter: 69/56, WL threshold: 4096, image sequence number: 539889626
+<5>ubi0: available PEBs: 500, total reserved PEBs: 3572, PEBs reserved for bad PEB handling: 80
+<5>ubi0: background thread "ubi_bgt0d" started, PID 854
+<6>block ubiblock0_10: created from ubi0:10(rootfs)
+<3>cgroup: cgroup2: unknown option "none"
+<14>init: Console is alive
+<14>init: - watchdog -
+<14>kmodloader: loading kernel modules from /etc/modules-boot.d/*
+<6>Device tree detected
+<6>SoftAtHome RIP driver has been initialized (major=249)
+<14>kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+<14>init: - preinit -
+<5>UBIFS (ubi0:20): background thread "ubifs_bgt0_20" started, PID 1076
+<5>UBIFS (ubi0:20): recovery needed
+<5>UBIFS (ubi0:20): recovery completed
+<5>UBIFS (ubi0:20): UBIFS: mounted UBI device 0, volume 20, name "rootfs_data"
+<5>UBIFS (ubi0:20): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:20): FS size: 19808256 bytes (18 MiB, 156 LEBs), journal size 1015809 bytes (0 MiB, 8 LEBs)
+<5>UBIFS (ubi0:20): reserved for root: 935592 bytes (913 KiB)
+<5>UBIFS (ubi0:20): media format: w5/r0 (latest is w5/r0), UUID 587BBB02-D910-4CC1-92CD-889EC7B270CD, small LPT model
+<5>UBIFS (ubi0:20): un-mount UBI device 0
+<5>UBIFS (ubi0:20): background thread "ubifs_bgt0_20" stops
+<12>Starting lvm2 during preinit
+<14>mount_root: loading kmods from internal overlay
+<14>kmodloader: loading kernel modules from //etc/modules-boot.d/*
+<14>kmodloader: done loading kernel modules from //etc/modules-boot.d/*
+<5>UBIFS (ubi0:20): background thread "ubifs_bgt0_20" started, PID 1088
+<5>UBIFS (ubi0:20): UBIFS: mounted UBI device 0, volume 20, name "rootfs_data"
+<5>UBIFS (ubi0:20): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:20): FS size: 19808256 bytes (18 MiB, 156 LEBs), journal size 1015809 bytes (0 MiB, 8 LEBs)
+<5>UBIFS (ubi0:20): reserved for root: 935592 bytes (913 KiB)
+<5>UBIFS (ubi0:20): media format: w5/r0 (latest is w5/r0), UUID 587BBB02-D910-4CC1-92CD-889EC7B270CD, small LPT model
+<14>block: attempting to load /tmp/ubifs_cfg/upper/etc/config/fstab
+<14>block: extroot: not configured
+<5>UBIFS (ubi0:20): un-mount UBI device 0
+<5>UBIFS (ubi0:20): background thread "ubifs_bgt0_20" stops
+<5>UBIFS (ubi0:20): background thread "ubifs_bgt0_20" started, PID 1091
+<5>UBIFS (ubi0:20): UBIFS: mounted UBI device 0, volume 20, name "rootfs_data"
+<5>UBIFS (ubi0:20): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:20): FS size: 19808256 bytes (18 MiB, 156 LEBs), journal size 1015809 bytes (0 MiB, 8 LEBs)
+<5>UBIFS (ubi0:20): reserved for root: 935592 bytes (913 KiB)
+<5>UBIFS (ubi0:20): media format: w5/r0 (latest is w5/r0), UUID 587BBB02-D910-4CC1-92CD-889EC7B270CD, small LPT model
+<14>block: attempting to load /tmp/ubifs_cfg/upper/etc/config/fstab
+<14>block: extroot: not configured
+<14>mount_root: switching to ubifs overlay
+<5>UBIFS (ubi0:40): background thread "ubifs_bgt0_40" started, PID 1098
+<5>UBIFS (ubi0:40): recovery needed
+<5>UBIFS (ubi0:40): recovery completed
+<5>UBIFS (ubi0:40): UBIFS: mounted UBI device 0, volume 40, name "cfg_data"
+<5>UBIFS (ubi0:40): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:40): FS size: 7237632 bytes (6 MiB, 57 LEBs), journal size 1015809 bytes (0 MiB, 6 LEBs)
+<5>UBIFS (ubi0:40): reserved for root: 341850 bytes (333 KiB)
+<5>UBIFS (ubi0:40): media format: w5/r0 (latest is w5/r0), UUID 092A47BE-3B5B-4B47-BFAD-B51945FBB165, small LPT model
+<5>UBIFS (ubi0:30): background thread "ubifs_bgt0_30" started, PID 1101
+<5>UBIFS (ubi0:30): recovery needed
+<5>UBIFS (ubi0:30): recovery completed
+<5>UBIFS (ubi0:30): UBIFS: mounted UBI device 0, volume 30, name "lcm_data"
+<5>UBIFS (ubi0:30): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:30): FS size: 155926528 bytes (148 MiB, 1228 LEBs), journal size 7745536 bytes (7 MiB, 61 LEBs)
+<5>UBIFS (ubi0:30): reserved for root: 4952683 bytes (4836 KiB)
+<5>UBIFS (ubi0:30): media format: w5/r0 (latest is w5/r0), UUID 315FD778-8102-4A8E-B7E5-45D2EF9314CB, small LPT model
+<5>UBIFS (ubi0:50): background thread "ubifs_bgt0_50" started, PID 1104
+<5>UBIFS (ubi0:50): recovery needed
+<5>UBIFS (ubi0:50): recovery completed
+<5>UBIFS (ubi0:50): UBIFS: mounted UBI device 0, volume 50, name "perm_data"
+<5>UBIFS (ubi0:50): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:50): FS size: 3047424 bytes (2 MiB, 24 LEBs), journal size 1015809 bytes (0 MiB, 6 LEBs)
+<5>UBIFS (ubi0:50): reserved for root: 143937 bytes (140 KiB)
+<5>UBIFS (ubi0:50): media format: w5/r0 (latest is w5/r0), UUID 338E7B5F-B697-4F5C-B96A-4F1E42668AB0, small LPT model
+<12>urandom-seed: Seeding with /etc/urandom.seed
+<14>procd: - early -
+<14>procd: - watchdog -
+<14>procd: - watchdog -
+<14>procd: - ubus -
+<14>procd: - init -
+<14>urngd: v1.0.2 started.
+<14>kmodloader: loading kernel modules from /etc/modules.d/*
+<6>RPC: Registered named UNIX socket transport module.
+<6>RPC: Registered udp transport module.
+<6>RPC: Registered tcp transport module.
+<6>RPC: Registered tcp NFSv4.1 backchannel transport module.
+<6>usbcore: registered new interface driver ax88179_178a
+<6>usbcore: registered new interface driver cdc_ether
+<14>kmodloader: done loading kernel modules from /etc/modules.d/*
+<5>UBIFS (ubi0:45): background thread "ubifs_bgt0_45" started, PID 1620
+<5>UBIFS (ubi0:45): recovery needed
+<5>UBIFS (ubi0:45): recovery completed
+<5>UBIFS (ubi0:45): UBIFS: mounted UBI device 0, volume 45, name "data"
+<5>UBIFS (ubi0:45): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:45): FS size: 32378880 bytes (30 MiB, 255 LEBs), journal size 1650688 bytes (1 MiB, 13 LEBs)
+<5>UBIFS (ubi0:45): reserved for root: 1529334 bytes (1493 KiB)
+<5>UBIFS (ubi0:45): media format: w5/r0 (latest is w5/r0), UUID 5F2AB906-03C8-4EA9-A682-592D0EFEC962, small LPT model
+<5>UBIFS (ubi0:13): background thread "ubifs_bgt0_13" started, PID 1633
+<5>UBIFS (ubi0:13): UBIFS: mounted UBI device 0, volume 13, name "defaults"
+<5>UBIFS (ubi0:13): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+<5>UBIFS (ubi0:13): FS size: 7237632 bytes (6 MiB, 57 LEBs), journal size 1015809 bytes (0 MiB, 6 LEBs)
+<5>UBIFS (ubi0:13): reserved for root: 341850 bytes (333 KiB)
+<5>UBIFS (ubi0:13): media format: w5/r0 (latest is w5/r0), UUID 5714373E-9F1E-4F1A-AE9F-A0A354723C95, small LPT model
+<5>UBIFS (ubi0:13): background thread "ubifs_bgt0_13" stops
+<3>virtual_i2c_adapter i2c2: SFP EEPROM name not set as module parameter
+<3>brcm_sfp xfp_sfp: mod-def0 property not found
+<3>brcm_sfp xfp_sfp: tx-fault property not found
+<6>brcm_sfp xfp_sfp: registered: polling: true present: sff
+<6>m021x1c 0-004e: No multiplexer configured
+<4>m021x1c 0-004e: Direct firmware load for m02101c_firmware.bin failed with error -2
+<3>m021x1c 0-004e: Failed to request firmware
+<6>m021x1c 0-004e: Loading default configuration
+<6>m021x1c 0-004e: m02101c initialized
+<4>BCMLIBS loaded...
+<6>Initializing WLCSM Module
+<6>WLCSM Module loaded successfully 
+<4>bcm_bpm: module license 'unspecified' taints kernel.
+<4>Disabling lock debugging due to kernel taint
+<4>Broadcom BPM Module Char Driver v0.1 Registered<304>[0m
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>[0;34m[NTC bpm] bpm_init_buf_pool: buf_top_idx:11439[0m
+<4>[0;34m[NTC bpm] bpm_init_skb_pool: skbs pool inited total 11439[0m
+<6>Broadcom 802.1Q VLAN Interface, v0.1
+<6>brcm_sfp xfp_sfp: module inserted
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>Scratch pad is not initialized.
+<4>
+<4>Note: select_fpm_buf_size#354: BCM_MAX_PKT_LEN_MTU_BASED 2032 BCM_PKTBUF_SIZE 2816 TOTAL_FPM_TOKENS 65536 CHIP_VER 43 fpm_pool_memory_size 33554432 b_use_jumbo_table 0
+<4>
+<4>Note: select_fpm_buf_size#574: BCM_MAX_PKT_LEN_MTU_BASED 2032 TOTAL_FPM_TOKENS 65536 CHIP_VER 43 fpm_pool_memory_size 33554432 fpm_buf_size 512 fpm_pool_size_tokens_set x1020408 fpm_tokens_reduction 0
+<6>brcm_sfp xfp_sfp: module MACOM M02101C rev  sn  dc 
+<4>Opticaldet Known Transceiver
+<4>Module Form Factor: SFF
+<4>Module Type       : xPON
+<4>Vendor Name       : MACOM
+<4>Part Number       : M02101C
+<4>Part REV          : 
+<4>Creating CPU ring for queue number 17 with 32768 packets descriptor=0xffffff80014c2340, size_of_entry 8
+<4>Done initializing Ring 17 Base=0xffffffc035100000 num of entries= 32768 RDD Base=35100000 descriptor=0xffffff80014c2340
+<4>Creating CPU ring for queue number 18 with 16384 packets descriptor=0xffffff80014c23c0, size_of_entry 8
+<4>Done initializing Ring 18 Base=0xffffffc0350c0000 num of entries= 16384 RDD Base=350c0000 descriptor=0xffffff80014c23c0
+<4>Creating CPU ring for queue number 16 with 2048 packets descriptor=0xffffff80014c22c0, size_of_entry 8
+<4>Done initializing Ring 16 Base=0xffffffc035090000 num of entries= 2048 RDD Base=35090000 descriptor=0xffffff80014c22c0
+<4>Creating CPU ring for queue number 19 with 2048 packets descriptor=0xffffff80014c2440, size_of_entry 16
+<4>Done initializing Ring 19 Base=0xffffffc035020000 num of entries= 2048 RDD Base=35020000 descriptor=0xffffff80014c2440
+<4>Creating CPU ring for queue number 20 with 2048 packets descriptor=0xffffff80014c24c0, size_of_entry 16
+<4>Done initializing Ring 20 Base=0xffffffc035030000 num of entries= 2048 RDD Base=35030000 descriptor=0xffffff80014c24c0
+<4>Broadcom Ingress QoS Module  Char Driver v1.0 Registered<303>[0m
+<4>
+<4>Broadcom Ingress QoS v1.0 initialized
+<4>[0;36;44mBroadcom Packet Flow Cache [0m
+<4>FCACHE_CONFIG_MAX_UCAST_FLOW_ENTRIES<16384>
+<4>FCACHE_CONFIG_MAX_MCAST_GROUPS<1024>
+<4>FCACHE_CONFIG_MAX_MCAST_CLIENTS_PER_GROUP<64>
+<4>FCACHE_CONFIG_MAX_MCAST_CLIENTS<2048>
+<4>FCACHE_CONFIG_MAX_UNKNOWN_UCAST_GROUPS<16>
+<4>FCACHE_CONFIG_MAX_UNKNOWN_UCAST_CLIENTS_PER_GROUP<16>
+<4>FCACHE_CONFIG_MAX_UNKNOWN_UCAST_CLIENTS<256>
+<4>FCACHE_CONFIG_MAX_FDB_ENTRIES<1024>
+<4>FCACHE_CONFIG_MAX_HOST_DEV_ENTRIES<64>
+<4>FCACHE_CONFIG_MAX_HOST_MAC_ENTRIES<32>
+<4>FCACHE_CONFIG_MAX_FLOW_ENTRIES<19456>
+<4>npe_max_entries<19456>
+<4>Bind blog_notify_evt_enqueue_fn[<ffffff80016108c0>]
+<4>fc_evt task created successfully
+<4>max_ent = 19456 intvl_msec = 10000 num_slices = 2000 num_ent = 10 period_msec = 5 
+<4>NBUFF v1.0 Initialized
+<4>fcache: max_groups<1024> mcast_max_clients_per_group<64> mcast_max_clients<2048>
+<4>fcache: mcast_max_ent<3072>
+<4>fcache: unknown_ucast_max_groups<16> unknown_ucast_max_clients_per_group<16> unknown_ucast_max_clients<256>
+<4>fcache: unknown_ucast_group_max_ent<272>
+<4>fcache: ucast_max_ent<16384>
+<4>fcache: max_ent<19456>
+<4>group_type_mcast.group_bitmap_pool_p<ffffffc03585fa00>
+<4>group_type_unknown_ucast.group_bitmap_pool_p<ffffffc03585f280>
+<4>[0;36;44mTotal # of labels = 77[0m
+<4>[0;36;44mInitialized fcache state[0m
+<4>	Pkt HW acceleration is disabled/unavailable.
+<4>[0;36;44mBroadcom Packet Flow Cache  Char Driver v4.0 Registered<302>[0m
+<4>fc_timer_task created successfully
+<4>	Pkt HW acceleration is disabled/unavailable.
+<4>Created Proc FS /procfs/fcache
+<4>[0;36;44mBroadcom Packet Flow Cache registered with netdev chain[0m
+<4>[0;36;44mBroadcom Packet Flow Cache learning via BLOG enabled.[0m
+<4>[0;35m[FHW]  pktDbgLvl[0x000000009e8fcbaf]=0[0m
+<4>[0;34m[FHW]  fhw_construct: [0m
+<4>[0;36;44mInitialized Fcache HW accelerator layer state[0m
+<4>flwStatsThread created. numFlwsPerPoll 648 maxFlwIdx 19455
+<4>[0;36;44mFcache Pathstats created[0m
+<4>[0;36;44mConstructed Broadcom Packet Flow Cache v4.0[0m
+<5>bcmenet DT
+<4>Registered mac device: UNIMAC:0x0
+<6>bca_led_request_network_leds:L800 network led 0 for port 0 link 0x7 activity 0x0
+<6>bca_led_request_network_leds:L800 network led 1 for port 0 link 0x0 activity 0x7
+<4>Registered mac device: UNIMAC:0x1
+<6>bca_led_request_network_leds:L800 network led 0 for port 1 link 0x7 activity 0x0
+<6>bca_led_request_network_leds:L800 network led 1 for port 1 link 0x0 activity 0x7
+<4>Registered mac device: UNIMAC:0x2
+<6>bca_led_request_network_leds:L800 network led 0 for port 2 link 0x7 activity 0x0
+<6>bca_led_request_network_leds:L800 network led 1 for port 2 link 0x0 activity 0x7
+<4>Registered mac device: UNIMAC:0x3
+<6>bca_led_request_network_leds:L800 network led 0 for port 3 link 0x7 activity 0x0
+<6>bca_led_request_network_leds:L800 network led 1 for port 3 link 0x0 activity 0x7
+<4>Registered mac device: UNIMAC:0x5
+<4>BCMENET: Enabling Software GSO for eth0
+<4>CORE_SHD1C_02: 0x0 CORE_SHD1C_09: 0x0 CORE_SHD1C_0D: 0xa0 CORE_SHD1C_0E: 0xa CORE_EXP04: 0x182
+<4>BCMENET: Enabling Software GSO for eth1
+<4>CORE_SHD1C_02: 0x0 CORE_SHD1C_09: 0x0 CORE_SHD1C_0D: 0xa0 CORE_SHD1C_0E: 0xa CORE_EXP04: 0x182
+<4>BCMENET: Enabling Software GSO for eth2
+<4>CORE_SHD1C_02: 0x0 CORE_SHD1C_09: 0x0 CORE_SHD1C_0D: 0xa0 CORE_SHD1C_0E: 0xa CORE_EXP04: 0x182
+<4>BCMENET: Enabling Software GSO for eth3
+<4>CORE_SHD1C_02: 0x0 CORE_SHD1C_09: 0x0 CORE_SHD1C_0D: 0xa0 CORE_SHD1C_0E: 0xa CORE_EXP04: 0x182
+<4>BCMENET: Enabling Software GSO for eth4
+<4>SGMII PLL locked
+<4>
+<4>Detecting PHYs...
+<4> Lift PHY at address 5 out of Reset
+<4>50991EL  B0 3590:50c9 --> 0x5 
+<4>
+<4>Loading firmware into detected PHYs: map=0x20 count=1
+<4>Halt the PHYs processors operation
+<4>Upload the firmware into the on-chip memory: file=/etc/fw/blackfin_b0_firmware.bin size=294708
+<4>10%[1A
+<4>20%[1A
+<4>30%[1A
+<4>40%[1A
+<4>50%[1A
+<4>60%[1A
+<4>70%[1A
+<4>80%[1A
+<4>90%[1A
+<4>100%[1A
+<4>
+<4>Reset the processors to start execution of the code in the on-chip memory
+<4>Verify that the processors are running: OK
+<4>Verify that the firmware has been loaded with good CRC: OK
+<4>Firmware loading completed successfully: v3.2.1
+<4>
+<4>
+<4>Creating CPU ring for queue number 4 with 1024 packets descriptor=0xffffff80014c1cc0, size_of_entry 16
+<4>Done initializing Ring 4 Base=0xffffffc02f220000 num of entries= 1024 RDD Base=2f220000 descriptor=0xffffff80014c1cc0
+<4>Creating CPU ring for queue number 3 with 1024 packets descriptor=0xffffff80014c1c40, size_of_entry 16
+<4>Done initializing Ring 3 Base=0xffffffc02f198000 num of entries= 1024 RDD Base=2f198000 descriptor=0xffffff80014c1c40
+<4>Creating dynamic meter on cpu/index=0 queue 3
+<4>dgasp: kerSysRegisterDyingGaspHandler: bcmsw registered 
+<4>[0;34m[NTC bitpool] idx_pool_init: 533:L2L3-class:Create Index Pool_Size = 16384[0m
+<4>IPTV ddr base addr: 0x000000002f200000
+<4>IPTV virtual ddr base addr: ffffffc02f200000
+<4>[0;34m[NTC bitpool] idx_pool_init: 533:iptv_class:Create Index Pool_Size = 8192[0m
+<4>[0;34m[NTC bitpool] idx_pool_init: 533:PktRnr[0]:Create Index Pool_Size = 24576[0m
+<4>[0;34m[NTC bitpool] idx_pool_init: 533:FHW[0]:Create Index Pool_Size = 24576[0m
+<4>Retrieve num_fhw_path=32
+<4>[0;36;44mPathstats allocated 1024 bytes[0m
+<4>[0;36;44mBroadcom Packet Flow Cache HW acceleration enabled.[0m
+<4>Broadcom Runner Blog Driver Char Driver v0.1 Registered <309>
+<4>[0;34m[NTC bitpool] idx_pool_init: 533:mcast_whitelist:Create Index Pool_Size = 1024[0m
+<4>bcm_mcast_init successful
+<4>Broadcom PCIe Host Controller Driver (impl1)
+<4>  bcm-pcie: DEF CFG: ssc 0x0, speed  0x0, bootorder 0x0, apon 0x0 barmask 0x0
+<4>  bcm-pcie:        : pwr 0x0, errlog 0x1111, msi 0x1111, acc  0x1111, pllclkid 0x3210
+<4>  bcm-pcie:        : loglevel 0x1 pllclkadj 0x0 linkupretries 0x0 phyrxfilter 0x0
+<4>  bcm-pcie: Core [0] DT node available: pcie@0
+<4>  bcm-pcie: Core [0] has 0 regulators
+<6>bcm-pcie 80040000.pcie: PCI host bridge to bus 0000:00
+<6>pci_bus 0000:00: root bus resource [mem 0x90000000-0x9fffffff]
+<6>pci_bus 0000:00: root bus resource [bus 00-0f]
+<4>  bcm-pcie: found Port [0] GEN2 Core Rev [3.21] with 1 Lanes
+<4>  bcm-pcie: Core [0] Using Bifurcated Single Lane [0]
+<4>GetRCalSetting_1UM_VERT: Skipping SW RCAL as RCAL_1UM_VERT is not defined
+<4>  bcm-pcie: Core [0] Link UP - [1] lanes, [GEN2] speed
+<4>  bcm-pcie: Core [0] BAR1 using 0x00_00000000 - 0x0_3fffffff
+<4>  bcm-pcie: Core [0] Enabled PCIE/UBUS Error Interrupts
+<4>  bcm-pcie: Core [0] UBUS Intr [UBUS_LINKUP]
+<7>pci 0000:00:00.0: [14e4:6836] type 01 class 0x060400
+<7>pci 0000:00:00.0: PME# supported from D0 D3hot
+<6>pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+<7>pci 0000:01:00.0: [14e4:6003] type 00 class 0x028000
+<7>pci 0000:01:00.0: reg 0x10: [mem 0x00000000-0x0000ffff 64bit]
+<7>pci 0000:01:00.0: reg 0x18: [mem 0x00000000-0x007fffff 64bit]
+<7>pci 0000:01:00.0: reg 0x20: [mem 0x00000000-0x000fffff 64bit pref]
+<7>pci 0000:01:00.0: supports D1 D2
+<6>pci 0000:01:00.0: 4.000 Gb/s available PCIe bandwidth, limited by 5 GT/s x1 link at 0000:00:00.0 (capable of 8.000 Gb/s with 5 GT/s x2 link)
+<7>pci 0000:00:00.0: Checking PCIe ASPM for vendor 14e4 device 6003
+<7>pci 0000:00:00.0: Disabling PCIe ASPM for vendor 14e4 device 6003
+<7>pci_bus 0000:01: busn_res: [bus 01-0f] end is updated to 01
+<6>pci 0000:00:00.0: BAR 8: assigned [mem 0x90000000-0x90bfffff]
+<6>pci 0000:00:00.0: BAR 9: assigned [mem 0x90c00000-0x90cfffff 64bit pref]
+<6>pci 0000:01:00.0: BAR 2: assigned [mem 0x90000000-0x907fffff 64bit]
+<6>pci 0000:01:00.0: BAR 4: assigned [mem 0x90c00000-0x90cfffff 64bit pref]
+<6>pci 0000:01:00.0: BAR 0: assigned [mem 0x90800000-0x9080ffff 64bit]
+<6>pci 0000:00:00.0: PCI bridge to [bus 01]
+<6>pci 0000:00:00.0:   bridge window [mem 0x90000000-0x90bfffff]
+<6>pci 0000:00:00.0:   bridge window [mem 0x90c00000-0x90cfffff 64bit pref]
+<6>pci 0000:00:00.0: Max Payload Size set to  512/ 512 (was  128), Max Read Rq  512
+<6>pci 0000:01:00.0: Max Payload Size set to  512/ 512 (was  128), Max Read Rq  512
+<6>pcieport 0000:00:00.0: enabling device (0000 -> 0002)
+<4>  bcm-pcie: Core [1] DT node available: pcie@1
+<4>  bcm-pcie: Core [1] has 0 regulators
+<6>bcm-pcie 80050000.pcie: PCI host bridge to bus 0001:00
+<6>pci_bus 0001:00: root bus resource [mem 0xa0000000-0xafffffff]
+<6>pci_bus 0001:00: root bus resource [bus 00-0f]
+<4>  bcm-pcie: found Port [1] GEN2 Core Rev [3.21] with 1 Lanes
+<4>  bcm-pcie: Core [1] Using Bifurcated Single Lane [1]
+<4>GetRCalSetting_1UM_VERT: Skipping SW RCAL as RCAL_1UM_VERT is not defined
+<4>  bcm-pcie: Core [1] Link UP - [1] lanes, [GEN2] speed
+<4>  bcm-pcie: Core [1] BAR1 using 0x00_00000000 - 0x0_3fffffff
+<4>  bcm-pcie: Core [1] Enabled PCIE/UBUS Error Interrupts
+<4>  bcm-pcie: Core [1] UBUS Intr [UBUS_LINKUP]
+<7>pci 0001:00:00.0: [14e4:6836] type 01 class 0x060400
+<7>pci 0001:00:00.0: PME# supported from D0 D3hot
+<6>pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+<7>pci 0001:01:00.0: [14e4:600c] type 00 class 0x028000
+<7>pci 0001:01:00.0: reg 0x10: [mem 0x00000000-0x0000ffff 64bit]
+<7>pci 0001:01:00.0: reg 0x18: [mem 0x00000000-0x007fffff 64bit]
+<7>pci 0001:01:00.0: reg 0x20: [mem 0x00000000-0x000fffff 64bit pref]
+<7>pci 0001:01:00.0: supports D1 D2
+<6>pci 0001:01:00.0: 4.000 Gb/s available PCIe bandwidth, limited by 5 GT/s x1 link at 0001:00:00.0 (capable of 8.000 Gb/s with 5 GT/s x2 link)
+<7>pci 0001:00:00.0: Checking PCIe ASPM for vendor 14e4 device 600c
+<7>pci 0001:00:00.0: Disabling PCIe ASPM for vendor 14e4 device 600c
+<7>pci_bus 0001:01: busn_res: [bus 01-0f] end is updated to 01
+<6>pci 0001:00:00.0: BAR 8: assigned [mem 0xa0000000-0xa0bfffff]
+<6>pci 0001:00:00.0: BAR 9: assigned [mem 0xa0c00000-0xa0cfffff 64bit pref]
+<6>pci 0001:01:00.0: BAR 2: assigned [mem 0xa0000000-0xa07fffff 64bit]
+<6>pci 0001:01:00.0: BAR 4: assigned [mem 0xa0c00000-0xa0cfffff 64bit pref]
+<6>pci 0001:01:00.0: BAR 0: assigned [mem 0xa0800000-0xa080ffff 64bit]
+<6>pci 0001:00:00.0: PCI bridge to [bus 01]
+<6>pci 0001:00:00.0:   bridge window [mem 0xa0000000-0xa0bfffff]
+<6>pci 0001:00:00.0:   bridge window [mem 0xa0c00000-0xa0cfffff 64bit pref]
+<6>pci 0001:00:00.0: Max Payload Size set to  512/ 512 (was  128), Max Read Rq  512
+<6>pci 0001:01:00.0: Max Payload Size set to  512/ 512 (was  128), Max Read Rq  512
+<6>pcieport 0001:00:00.0: enabling device (0000 -> 0002)
+<4>  bcm-pcie: Core [2] DT node available: pcie@2
+<4>  bcm-pcie: Core [2] has 0 regulators
+<6>bcm-pcie 80060000.pcie: PCI host bridge to bus 0002:00
+<6>pci_bus 0002:00: root bus resource [mem 0xb0000000-0xbfffffff]
+<6>pci_bus 0002:00: root bus resource [bus 00-0f]
+<4>  bcm-pcie: found Port [2] GEN2 Core Rev [3.21] with 1 Lanes
+<4>GetRCalSetting_1UM_VERT: Skipping SW RCAL as RCAL_1UM_VERT is not defined
+<4>  bcm-pcie: Core [2] Link UP - [1] lanes, [GEN2] speed
+<4>  bcm-pcie: Core [2] BAR1 using 0x00_00000000 - 0x0_3fffffff
+<4>  bcm-pcie: Core [2] Enabled PCIE/UBUS Error Interrupts
+<4>  bcm-pcie: Core [2] UBUS Intr [UBUS_LINKUP]
+<7>pci 0002:00:00.0: [14e4:6836] type 01 class 0x060400
+<7>pci 0002:00:00.0: PME# supported from D0 D3hot
+<6>pci 0002:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+<7>pci 0002:01:00.0: [14e4:4494] type 00 class 0x028000
+<7>pci 0002:01:00.0: reg 0x10: [mem 0x00000000-0x0000ffff 64bit]
+<7>pci 0002:01:00.0: reg 0x18: [mem 0x00000000-0x007fffff 64bit]
+<7>pci 0002:01:00.0: reg 0x20: [mem 0x00000000-0x000fffff 64bit pref]
+<7>pci 0002:01:00.0: supports D1 D2
+<7>pci 0002:00:00.0: Checking PCIe ASPM for vendor 14e4 device 4494
+<7>pci 0002:00:00.0: Disabling PCIe ASPM for vendor 14e4 device 4494
+<7>pci_bus 0002:01: busn_res: [bus 01-0f] end is updated to 01
+<6>pci 0002:00:00.0: BAR 8: assigned [mem 0xb0000000-0xb0bfffff]
+<6>pci 0002:00:00.0: BAR 9: assigned [mem 0xb0c00000-0xb0cfffff 64bit pref]
+<6>pci 0002:01:00.0: BAR 2: assigned [mem 0xb0000000-0xb07fffff 64bit]
+<6>pci 0002:01:00.0: BAR 4: assigned [mem 0xb0c00000-0xb0cfffff 64bit pref]
+<6>pci 0002:01:00.0: BAR 0: assigned [mem 0xb0800000-0xb080ffff 64bit]
+<6>pci 0002:00:00.0: PCI bridge to [bus 01]
+<6>pci 0002:00:00.0:   bridge window [mem 0xb0000000-0xb0bfffff]
+<6>pci 0002:00:00.0:   bridge window [mem 0xb0c00000-0xb0cfffff 64bit pref]
+<6>pci 0002:00:00.0: Max Payload Size set to  512/ 512 (was  128), Max Read Rq  512
+<6>pci 0002:01:00.0: Max Payload Size set to  512/ 512 (was  128), Max Read Rq  512
+<6>pcieport 0002:00:00.0: enabling device (0000 -> 0002)
+<4>[1m[34mWifi Forwarding Driver is initialized![0m
+<6>bcm-bca-usb-ctrl 8000c200.usb_ctrl: ---- Powering up USB blocks
+<6>bcm-bca-usb-xhci 8000d000.usb0_xhci: registered successfully
+<6>ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+<6>ehci-platform: EHCI generic platform driver
+<6>ehci-platform 8000c300.usb0_ehci: EHCI Host Controller
+<6>ehci-platform 8000c300.usb0_ehci: new USB bus registered, assigned bus number 1
+<6>ehci-platform 8000c300.usb0_ehci: irq 12, io mem 0x8000c300
+<6>ehci-platform 8000c300.usb0_ehci: USB 2.0 started, EHCI 1.00
+<6>hub 1-0:1.0: USB hub found
+<6>hub 1-0:1.0: 1 port detected
+<6>ehci-platform 8000c500.usb1_ehci: EHCI Host Controller
+<6>ehci-platform 8000c500.usb1_ehci: new USB bus registered, assigned bus number 2
+<6>ehci-platform 8000c500.usb1_ehci: irq 13, io mem 0x8000c500
+<6>ehci-platform 8000c500.usb1_ehci: USB 2.0 started, EHCI 1.00
+<6>hub 2-0:1.0: USB hub found
+<6>hub 2-0:1.0: 1 port detected
+<6>ehci-pci: EHCI PCI platform driver
+<6>ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+<6>ohci-platform: OHCI generic platform driver
+<6>ohci-platform 8000c400.usb0_ohci: Generic Platform OHCI controller
+<6>ohci-platform 8000c400.usb0_ohci: new USB bus registered, assigned bus number 3
+<6>ohci-platform 8000c400.usb0_ohci: irq 14, io mem 0x8000c400
+<6>hub 3-0:1.0: USB hub found
+<6>hub 3-0:1.0: 1 port detected
+<6>ohci-platform 8000c600.usb1_ohci: Generic Platform OHCI controller
+<6>ohci-platform 8000c600.usb1_ohci: new USB bus registered, assigned bus number 4
+<6>ohci-platform 8000c600.usb1_ohci: irq 15, io mem 0x8000c600
+<6>hub 4-0:1.0: USB hub found
+<6>hub 4-0:1.0: 1 port detected
+<6>ohci-pci: OHCI PCI platform driver
+<6>xhci-hcd xhci-hcd.0: xHCI Host Controller
+<6>xhci-hcd xhci-hcd.0: new USB bus registered, assigned bus number 5
+<6>xhci-hcd xhci-hcd.0: hcc params 0x0250f17d hci version 0x100 quirks 0x0000000000014810
+<6>xhci-hcd xhci-hcd.0: irq 11, io mem 0x8000d000
+<6>hub 5-0:1.0: USB hub found
+<3>hub 5-0:1.0: config failed, hub doesn't have any ports! (err -19)
+<6>xhci-hcd xhci-hcd.0: xHCI Host Controller
+<6>xhci-hcd xhci-hcd.0: new USB bus registered, assigned bus number 6
+<6>xhci-hcd xhci-hcd.0: Host supports USB 3.0 SuperSpeed
+<6>hub 6-0:1.0: USB hub found
+<6>hub 6-0:1.0: 1 port detected
+<6>usbcore: registered new interface driver usblp
+<3>bcm_thermal_drv brcm-therm: Trip 0: threshold=105000 mC hysteresis=2000 mC
+<3>bcm_thermal_drv brcm-therm: Trip 1: threshold=110000 mC hysteresis=2000 mC
+<3>bcm_thermal_drv brcm-therm: Trip 2: threshold=115000 mC hysteresis=2000 mC
+<3>bcm_thermal_drv brcm-therm: Trip 11: threshold=120000 mC hysteresis=10000 mC
+<4>Loading wlshared Module...
+<4>Loading HND Module
+<4>WL MLO AP IDS assignment -1 -1 -1 -1
+<4>igs_module_init:841:	 IGS 29 create network socket successful
+<4>dhd_module_init in
+<4>DHD_FKB_POOL size is:1280 and entry size:2816
+<4>DHD_PKTTAG POOL size is:2592 and entry size:128
+<4>[0;32mdhd_pktfwd_sys_init:  [1m[34mdhd_PKTFWD[1.0.0][0m Success[0m
+<4>dhd_queue_budget = 256
+<4>dhd_sta_threshold = 2048
+<4>dhd_if_threshold = 65536
+<4>PCI_PROBE:  bus 1, slot 0,vendor 14E4, device 6003(good PCI location)
+<6>pcieh 0000:01:00.0: enabling device (0000 -> 0002)
+<4>DHD: dongle ram size is set to 5242880(orig 5242880) at 0x0
+<4>WET:wet_maxip_per_sta = 2
+<4>dhd:0: fw path:/etc/wlan/dhd nv path:(null)
+<4>dor0: runner supported ring format types TxP 0x5, RxP 0x3 TxC 0x3 RxC 0x3
+<4>dhd_runner_attach: Tx Offload - Enabled, Ring Size = 1024
+<4>dhd_runner_attach: Rx Offload - Enabled, Ring Size = 1024
+<4>TX wakeup info: reg = <0x82d04004>, val = <0x00000000>
+<4>RX wakeup info: reg = <0x82d04004>, val = <0x00000003>
+<6>CFG80211-ERROR) wl_setup_wiphy : 
+<4>Registering Vendor80211
+<6>CFG80211-ERROR) wl_cfg80211_apply_eventbuffer : 
+<4>Get event_msgs error (-19)
+<6>CFG80211-ERROR) wl_cfg80211_set_cac_state_change_eventbits : 
+<4>failed to set WLC_E_CAC_STATE_CHANGE bit
+<4>dhd_attach(): thread:dhd_watchdog_thread:871 started
+<4>dhd_deferred_work_init: work queue initialized 
+<4>wl0: pktfwd_tbl 0xffffff8001964008
+<4>[0;31mwfd_bind: wfd0-thrd initialized pktlists: radio 0 nodes 1032 xfer dhd_pktfwd_xfer_callback+0x0/0x790 [dhd]
+<4>[0m
+<4>Creating CPU ring for queue number 7 with 1024 packets descriptor=0xffffff80014c1e40, size_of_entry 16
+<4>Done initializing Ring 7 Base=0xffffffc02e260000 num of entries= 1024 RDD Base=2e260000 descriptor=0xffffff80014c1e40
+<4>Creating CPU ring for queue number 8 with 1024 packets descriptor=0xffffff80014c1ec0, size_of_entry 16
+<4>Done initializing Ring 8 Base=0xffffffc02e268000 num of entries= 1024 RDD Base=2e268000 descriptor=0xffffff80014c1ec0
+<4>[1m[34m wfd_bind: Dev wl0 wfd_idx 0 wl_radio_idx 0 Type fkb:sll configured WFD thread wfd0-thrd minQId/maxQId (0/1), status (0) qmask 0x3[0m
+<4>Instantiating WFD 0 thread
+<4>[0;32mdhd_wfd_bind: wl0 wfd_idx 0 success[0m
+<4>dhdpcie_irq_enabled: depth:0
+<4>dhdpcie_bhm_mem_alloc: PCIe IPC BHM ALLOC SUCCESS: size 16777216 addr 00000000-39100000 
+<4>dhd:0: fw path:/etc/wlan/dhd nv path:(null)
+<4>dhd_bus_start download fw /etc/wlan/dhd, nv 
+<4>DHD  concate_extfdimg_name: Final FW path is /etc/wlan/dhd/6715b0//rtecdc.bin 
+<4>dhd_bus_download_firmware: firmware path=/etc/wlan/dhd/6715b0//rtecdc.bin, nvram path=
+<4>dhdpcie_ramsize_adj: Enter
+<4>dhdpcie_ramsize_adj: Adjust dongle RAMSIZE to 0x380000
+<4>dhdpcie_download_code_file: process hybrid firmware file
+<4>dhdpcie_hybridfw_get_next_block Found section 0 with length 1663175
+<4>dhdpcie_hybridfw_get_next_block Found section 1 with length 1093632
+<4>dhdpcie_download_code_file: hybridfw DMA Buf va ffffffc02dc00000 pa hi 0x00000000 lo 0x2dc00000 len 1093632
+<4>dhdpcie_bus_write_vars: Download, Upload and compare of NVRAM succeeded.
+<4>dhdpcie_bus_write_sysmem_tlvs: HYBRIDFW Host page location info: 0x000000002dc00000 binary_size:1093632
+<4>dhdpcie_bus_write_sysmem_tlvs: Boot Host Memory location: 0x0000000039100000 bhm_size:16777216
+<4>
+<4>PCIe IPC Host Dongle Training Commences ...
+<4>
+<4>PCIe IPC UPLOAD COMMENCE
+<4>PCIe IPC LOCATED: read_u32 daddr32 0x000ab5a4 took 263023 usec. ram[0x00000000,0x0037fffc]
+<4>PCIe IPC HEADER: daddr32 0x000ab5a4 size 128 revision: host 0x86 dngl 0x86
+<4>	 FWID 0x98c62ad6, flags 0x10a10086, dcap1 0x2f8f0000 dcap2 0x00000027
+<4>	 trap 0x00000000 assrt 0x00000000,0x00000000,0 cons 0x00196008
+<4>	 mbox H2D 0x001b0df4 D2H 0x001b0df8 rings 0x001adb34
+<4>PCIe IPC HEADER HME: version 7 users 11 size 192
+<4>	 ID HMEUSR PAGES ALIGN   BOUNDARY  FLAGS  BHM
+<4>	  0 SCRMEM     1   256 0x01ffffff 0x003c  NO
+<4>	  1 PKTPGR     0   256 0x01ffffff 0x007c  YES
+<4>	  2 MACIFS     0   256 0x01ffffff 0x007c  YES
+<4>	  3 LCLPKT     0   256 0x01ffffff 0x007c  YES
+<4>	  4 PSQPKT   512   256 0x01ffffff 0x003e  NO
+<4>	  5 CSIMON    33   256 0x01ffffff 0x003c  NO
+<4>	  6 HMOSWP   267  4096 0x01ffffff 0x003f  NO
+<4>	  7 MBXPGR     0   256 0x01ffffff 0x007c  YES
+<4>	  8 AIR_IQ     0   256 0x01ffffff 0x003c  NO
+<4>	  9 SBFTBL     1   256 0x01ffffff 0x003c  NO
+<4>	 10 HMOSCB     0   256 0x01ffffff 0x007c  YES
+<4>PCIe IPC RINGS: size 128 Ring Mem daddr32 0x001adbb4
+<4>	 H2D Indices Array daddr32: WR 0x001afd34 RD 0x001b057c
+<4>	 D2H Indices Array daddr32: WR 0x001b0dc4 RD 0x001b0ddc
+<4>	 Total: H2D rings 530 D2H rings 6 flowrings 528 interfaces 16
+<4>PCIe IPC UPLOAD COMPLETED
+<4>
+<4>PCIe IPC REVISION 134 Configuration and Features
+<4>	 Config  : D2H Sync Mode: 0x00000000
+<4>	 Config  : Max Rings H2D 530 D2H 6
+<4>	 Config  : Ring Index Size 4 bytes
+<4>	 Feature : Host Backup Queue Depth
+<4>	 Feature : Host iDMA
+<4>	 Config  : Flowring per TID
+<4>	 Feature : Dongle DMA Indices H2D 1 D2H 1
+<4>	 Protocol: H2D WR Indices Array: DMA Buf va ffffff80101b1000 pa hi 0x00000000 lo 0x39010000 len    2176 = 4 *  530
+<4>	 Protocol: D2H RD Indices Array: DMA Buf va ffffff80101b1c00 pa hi 0x00000000 lo 0x39010c00 len      64 = 4 *    6
+<4>	 Protocol: D2H WR Indices Array: DMA Buf va ffffff80101b2000 pa hi 0x00000000 lo 0x39011000 len      64 = 4 *    6
+<4>	 Protocol: H2D RD Indices Array: DMA Buf va ffffff80101b2400 pa hi 0x00000000 lo 0x39011400 len    2176 = 4 *  530
+<4>	 Feature : SFH Insertion 1
+<4>	 Feature : CSI Monitor
+<4>	 Feature : Fast Delete Ring
+<4>dor0: BA256 can not support
+<4>
+<4>	 Config  : WI Formats TxP 1 RxP 1 TxC 1 RxC 1
+<4>	 Feature : HWA iDMA RxPost
+<4>	 Feature : HWA iDMA TxCpl
+<4>	 Feature : HWA iDMA RxCpl
+<4>	 Feature : HWA TxPost
+<4>	 Protocol: H2D TxPost  : format 1 [type 2 size 32 max 2560 hdr_off 16]
+<4>	 Protocol: H2D RxPost 1: format 1 [type 1 size  8 max 1024 shift 0]
+<4>	 Protocol: D2H TxCpln 3: format 1 [type 1 size  8 max 1024]
+<4>	 Protocol: H2D RxCpln 4: format 1 [type 1 size  8 max 1024 offset 0]
+<4>	 Feature : TID from Donlge (rx_cmpl_v2)  supported
+<4>	 Config  : RxPost Data buffer length 1836
+<4>	 Config  : Host PhysAddr hi32 0
+<4>	 Protocol: HME Haddr64 Table users 11 DMA Buf va ffffffc02f2e5600 pa hi 0x00000000 lo 0x2f2e5600 len      88
+<4>	 Protocol: HME user 0 DMA Buf va ffffffc0302bc000 pa hi 0x00000000 lo 0x302bc000 len    4096
+<4>		Try-0 fail (boundary): Addr=0x2de00000 len=0x200000 mask=0x1ffffff
+<4>	 Protocol: HME user 4 DMA Buf va ffffffc02d400000 pa hi 0x00000000 lo 0x2d400000 len 2097152
+<4>	 Protocol: HME user 5 DMA Buf va ffffffc02e2c0000 pa hi 0x00000000 lo 0x2e2c0000 len  135168
+<4>	 Protocol: HME user 6 DMA Buf va ffffffc02dc00000 pa hi 0x00000000 lo 0x2dc00000 len 1093632
+<4>	 Protocol: HME user 9 DMA Buf va ffffffc0302be000 pa hi 0x00000000 lo 0x302be000 len    4096
+<4>PCIe IPC Host Dongle Training Completed!
+<4>
+<4>dhd_bus_start: Initializing 530 h2drings
+<4>dhd_runner_flowmgr_init: dhd0_rnr bootmem addr<ffffff800b92c000> size<16777216>
+<4>dhd_runner_profile_init: profile = 3 0512/0512 1024/1024 0512/0512 0512/0000 0512/0000
+<4>[0;33;40mdor0 TxOffl memory: Reserved<16 Mb> Needed<11 Mb>[0m
+<4>
+<4>dor0: using WME AC based flowid allocation
+<4>Attach flowrings pool for 528 rings
+<4>iDMA enabled PCIEControl = 1083839a
+<4>Config doorbell for d2h_rings <3>
+<4>[0;33;40mRunner DHD PCIE: vendor<0x14e4> device<0x6003> bus<1> slot<0>[0m
+<4>
+<4>Initial configuration
+<4>=================================
+<4>	rx_post_flow_ring_base_addr : ffffffc0312a2000
+<4>	tx_post_flow_ring_base_addr : ffffff800b904000
+<4>	rx_complete_flow_ring_base_addr : ffffffc02e28c000
+<4>	tx_complete_flow_ring_base_addr : ffffffc0312a0000
+<4>
+<4>	r2d_wr_arr_base_addr : ffffff80101b1000, phys_addr : 0000000039010000
+<4>	d2r_rd_arr_base_addr : ffffff80101b1c04, phys_addr : 0000000039010c04
+<4>	r2d_rd_arr_base_addr : ffffff80101b2400, phys_addr : 0000000039011400
+<4>	d2r_wr_arr_base_addr : ffffff80101b2004, phys_addr : 0000000039011004
+<4>	tx_post_mgmt_arr_base_addr : ffffff80101b3000, phys_addr : 0000000039012000
+<4>
+<4>	Doorbell Post Wakeup register : phy_addr: 0x90802160, virt_addr: ffffff80101aa160
+<4>	Doorbell Complete Wakeup register : phy_addr: 0x90802164, virt_addr: ffffff80101aa164
+<4>	Doorbell ISR : ffffff8001892f40
+<4>	Doorbell CTX : ffffffc031efe000
+<4>	add_llcsnap_header : 1
+<4>	flow_ring_format : 1
+<4>	idma_active : 1
+<4>	hbqd mode : 1
+<4>	idma_group_shift : 4
+<4>	RCH max segments : 0
+<4>	rx_post ring size : 1024
+<4>	rx_complete ring size : 1024
+<4>	tx_complete ring size : 1024
+<4>
+<4>Backup queue configuration:
+<4>========================================
+<4>Base virt address = ffffff800b6cc000, physical address = 000000003d9a1000
+<4>Index fifo virt address = ffffff800b7cc000, physical address = 000000003daa1000
+<4>dor0: codel turned OFF
+<4>Creating CPU ring for queue number 9 with 128 packets descriptor=0xffffff80014c1f40, size_of_entry 16
+<4>Done initializing Ring 9 Base=0xffffffc02f277000 num of entries= 128 RDD Base=2f277000 descriptor=0xffffff80014c1f40
+<4>rdpa_dhd_helper_dhd_complete_ring_create(0, 1024) returned 0
+<4>dhd_helper_cpu_exception_rxq_set_ex: cpu_port = 4, hw_queue = 9, set_exception_tc_to_rxq = 1
+<4>[0;33;40mRunner DHD Offload initialization complete[0m
+<4>
+<4>Created netlink: radio unit idx 0, nl_id 23
+<4>CSIMON: HOST CSIMON[1.1.0]
+<4>dhd0: SBFTBL disabled
+<4>CUR_ETHERADDR : 6 
+<4>00 00 00 00 00 02 
+<4>dhd_sync_with_dongle: GET_REVINFO device 0x6003, vendor 0x14e4, chipnum 0x6715, corerev 132
+<4>Dongle Host Driver, version 17.10.251.3202 (r816340) [40d0d8b1c578]
+<4>Compiled in drivers/net/wireless/bcmdhd
+<4>wfd_registerdevice Successfully registered dev wl0 ifidx 0 wfd_idx 0
+<4>Register interface [wl0]  MAC: 00:00:00:00:00:02
+<4>
+<4>PCI_PROBE:  bus 1, slot 0,vendor 14E4, device 600C(good PCI location)
+<6>pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+<4>DHD: dongle ram size is set to 5242880(orig 5242880) at 0x0
+<4>WET:wet_maxip_per_sta = 2
+<4>dhd:1: fw path:/etc/wlan/dhd nv path:(null)
+<4>dor1: runner supported ring format types TxP 0x5, RxP 0x3 TxC 0x3 RxC 0x3
+<4>dhd_runner_attach: Tx Offload - Enabled, Ring Size = 1024
+<4>dhd_runner_attach: Rx Offload - Enabled, Ring Size = 1024
+<4>TX wakeup info: reg = <0x82d04004>, val = <0x00000001>
+<4>RX wakeup info: reg = <0x82d04004>, val = <0x00000004>
+<6>CFG80211-ERROR) wl_setup_wiphy : 
+<4>Registering Vendor80211
+<6>CFG80211-ERROR) wl_cfg80211_apply_eventbuffer : 
+<4>Get event_msgs error (-19)
+<6>CFG80211-ERROR) wl_cfg80211_set_cac_state_change_eventbits : 
+<4>failed to set WLC_E_CAC_STATE_CHANGE bit
+<4>dhd_attach(): thread:dhd_watchdog_thread:892 started
+<4>dhd_deferred_work_init: work queue initialized 
+<4>wl1: pktfwd_tbl 0xffffff8001964008
+<4>[0;31mwfd_bind: wfd1-thrd initialized pktlists: radio 1 nodes 1032 xfer dhd_pktfwd_xfer_callback+0x0/0x790 [dhd]
+<4>[0m
+<4>Creating CPU ring for queue number 10 with 1024 packets descriptor=0xffffff80014c1fc0, size_of_entry 16
+<4>Done initializing Ring 10 Base=0xffffffc02e3b8000 num of entries= 1024 RDD Base=2e3b8000 descriptor=0xffffff80014c1fc0
+<4>Creating CPU ring for queue number 11 with 1024 packets descriptor=0xffffff80014c2040, size_of_entry 16
+<4>Done initializing Ring 11 Base=0xffffffc02d0e0000 num of entries= 1024 RDD Base=2d0e0000 descriptor=0xffffff80014c2040
+<4>[1m[34m wfd_bind: Dev wl1 wfd_idx 1 wl_radio_idx 1 Type fkb:sll configured WFD thread wfd1-thrd minQId/maxQId (0/1), status (0) qmask 0xc[0m
+<4>Instantiating WFD 1 thread
+<4>[0;32mdhd_wfd_bind: wl1 wfd_idx 1 success[0m
+<4>dhdpcie_irq_enabled: depth:0
+<4>dhdpcie_bhm_mem_alloc: PCIe IPC BHM ALLOC SUCCESS: size 16777216 addr 00000000-3a100000 
+<4>dhd:1: fw path:/etc/wlan/dhd nv path:(null)
+<4>dhd_bus_start download fw /etc/wlan/dhd, nv 
+<4>DHD  concate_extfdimg_name: Final FW path is /etc/wlan/dhd/6715b0//rtecdc.bin 
+<4>dhd_bus_download_firmware: firmware path=/etc/wlan/dhd/6715b0//rtecdc.bin, nvram path=
+<4>dhdpcie_ramsize_adj: Enter
+<4>dhdpcie_ramsize_adj: Adjust dongle RAMSIZE to 0x380000
+<4>dhdpcie_download_code_file: process hybrid firmware file
+<4>dhdpcie_hybridfw_get_next_block Found section 0 with length 1663175
+<4>dhdpcie_hybridfw_get_next_block Found section 1 with length 1093632
+<4>dhdpcie_download_code_file: hybridfw DMA Buf va ffffffc02d200000 pa hi 0x00000000 lo 0x2d200000 len 1093632
+<4>dhdpcie_bus_write_vars: Download, Upload and compare of NVRAM succeeded.
+<4>dhdpcie_bus_write_sysmem_tlvs: HYBRIDFW Host page location info: 0x000000002d200000 binary_size:1093632
+<4>dhdpcie_bus_write_sysmem_tlvs: Boot Host Memory location: 0x000000003a100000 bhm_size:16777216
+<4>
+<4>PCIe IPC Host Dongle Training Commences ...
+<4>
+<4>PCIe IPC UPLOAD COMMENCE
+<4>PCIe IPC LOCATED: read_u32 daddr32 0x000ab5a4 took 261023 usec. ram[0x00000000,0x0037fffc]
+<4>PCIe IPC HEADER: daddr32 0x000ab5a4 size 128 revision: host 0x86 dngl 0x86
+<4>	 FWID 0x98c62ad6, flags 0x10a10086, dcap1 0x2f8f0000 dcap2 0x00000027
+<4>	 trap 0x00000000 assrt 0x00000000,0x00000000,0 cons 0x00196008
+<4>	 mbox H2D 0x001b0df4 D2H 0x001b0df8 rings 0x001adb34
+<4>PCIe IPC HEADER HME: version 7 users 11 size 192
+<4>	 ID HMEUSR PAGES ALIGN   BOUNDARY  FLAGS  BHM
+<4>	  0 SCRMEM     1   256 0x01ffffff 0x003c  NO
+<4>	  1 PKTPGR     0   256 0x01ffffff 0x007c  YES
+<4>	  2 MACIFS     0   256 0x01ffffff 0x007c  YES
+<4>	  3 LCLPKT     0   256 0x01ffffff 0x007c  YES
+<4>	  4 PSQPKT   512   256 0x01ffffff 0x003e  NO
+<4>	  5 CSIMON    33   256 0x01ffffff 0x003c  NO
+<4>	  6 HMOSWP   267  4096 0x01ffffff 0x003f  NO
+<4>	  7 MBXPGR     0   256 0x01ffffff 0x007c  YES
+<4>	  8 AIR_IQ     0   256 0x01ffffff 0x003c  NO
+<4>	  9 SBFTBL     1   256 0x01ffffff 0x003c  NO
+<4>	 10 HMOSCB     0   256 0x01ffffff 0x007c  YES
+<4>PCIe IPC RINGS: size 128 Ring Mem daddr32 0x001adbb4
+<4>	 H2D Indices Array daddr32: WR 0x001afd34 RD 0x001b057c
+<4>	 D2H Indices Array daddr32: WR 0x001b0dc4 RD 0x001b0ddc
+<4>	 Total: H2D rings 530 D2H rings 6 flowrings 528 interfaces 16
+<4>PCIe IPC UPLOAD COMPLETED
+<4>
+<4>PCIe IPC REVISION 134 Configuration and Features
+<4>	 Config  : D2H Sync Mode: 0x00000000
+<4>	 Config  : Max Rings H2D 530 D2H 6
+<4>	 Config  : Ring Index Size 4 bytes
+<4>	 Feature : Host Backup Queue Depth
+<4>	 Feature : Host iDMA
+<4>	 Config  : Flowring per TID
+<4>	 Feature : Dongle DMA Indices H2D 1 D2H 1
+<4>	 Protocol: H2D WR Indices Array: DMA Buf va ffffff8010255000 pa hi 0x00000000 lo 0x39018000 len    2176 = 4 *  530
+<4>	 Protocol: D2H RD Indices Array: DMA Buf va ffffff8010255c00 pa hi 0x00000000 lo 0x39018c00 len      64 = 4 *    6
+<4>	 Protocol: D2H WR Indices Array: DMA Buf va ffffff8010256000 pa hi 0x00000000 lo 0x39019000 len      64 = 4 *    6
+<4>	 Protocol: H2D RD Indices Array: DMA Buf va ffffff8010256400 pa hi 0x00000000 lo 0x39019400 len    2176 = 4 *  530
+<4>	 Feature : SFH Insertion 1
+<4>	 Feature : CSI Monitor
+<4>	 Feature : Fast Delete Ring
+<4>dor1: BA256 can not support
+<4>
+<4>	 Config  : WI Formats TxP 1 RxP 1 TxC 1 RxC 1
+<4>	 Feature : HWA iDMA RxPost
+<4>	 Feature : HWA iDMA TxCpl
+<4>	 Feature : HWA iDMA RxCpl
+<4>	 Feature : HWA TxPost
+<4>	 Protocol: H2D TxPost  : format 1 [type 2 size 32 max 2560 hdr_off 16]
+<4>	 Protocol: H2D RxPost 1: format 1 [type 1 size  8 max 1024 shift 0]
+<4>	 Protocol: D2H TxCpln 3: format 1 [type 1 size  8 max 1024]
+<4>	 Protocol: H2D RxCpln 4: format 1 [type 1 size  8 max 1024 offset 0]
+<4>	 Feature : TID from Donlge (rx_cmpl_v2)  supported
+<4>	 Config  : RxPost Data buffer length 1836
+<4>	 Config  : Host PhysAddr hi32 0
+<4>	 Protocol: HME Haddr64 Table users 11 DMA Buf va ffffffc02f0ce200 pa hi 0x00000000 lo 0x2f0ce200 len      88
+<4>	 Protocol: HME user 0 DMA Buf va ffffffc02e285000 pa hi 0x00000000 lo 0x2e285000 len    4096
+<4>		Try-0 fail (boundary): Addr=0x2de00000 len=0x200000 mask=0x1ffffff
+<4>	 Protocol: HME user 4 DMA Buf va ffffffc02cc00000 pa hi 0x00000000 lo 0x2cc00000 len 2097152
+<4>	 Protocol: HME user 5 DMA Buf va ffffffc02d100000 pa hi 0x00000000 lo 0x2d100000 len  135168
+<4>	 Protocol: HME user 6 DMA Buf va ffffffc02d200000 pa hi 0x00000000 lo 0x2d200000 len 1093632
+<4>	 Protocol: HME user 9 DMA Buf va ffffffc02e282000 pa hi 0x00000000 lo 0x2e282000 len    4096
+<4>PCIe IPC Host Dongle Training Completed!
+<4>
+<4>dhd_bus_start: Initializing 530 h2drings
+<4>dhd_runner_flowmgr_init: dhd1_rnr bootmem addr<ffffff800c92d000> size<16777216>
+<4>dhd_runner_profile_init: profile = 3 0512/0512 1024/1024 0512/0512 0512/0000 0512/0000
+<4>[0;33;40mdor1 TxOffl memory: Reserved<16 Mb> Needed<11 Mb>[0m
+<4>
+<4>dor1: using WME AC based flowid allocation
+<4>Attach flowrings pool for 528 rings
+<4>iDMA enabled PCIEControl = 1083839a
+<4>Config doorbell for d2h_rings <3>
+<4>[0;33;40mRunner DHD PCIE: vendor<0x14e4> device<0x600c> bus<1> slot<0>[0m
+<4>
+<4>Initial configuration
+<4>=================================
+<4>	rx_post_flow_ring_base_addr : ffffffc02e37e000
+<4>	tx_post_flow_ring_base_addr : ffffff800c905000
+<4>	rx_complete_flow_ring_base_addr : ffffffc02d0ec000
+<4>	tx_complete_flow_ring_base_addr : ffffffc02d0e8000
+<4>
+<4>	r2d_wr_arr_base_addr : ffffff8010255000, phys_addr : 0000000039018000
+<4>	d2r_rd_arr_base_addr : ffffff8010255c04, phys_addr : 0000000039018c04
+<4>	r2d_rd_arr_base_addr : ffffff8010256400, phys_addr : 0000000039019400
+<4>	d2r_wr_arr_base_addr : ffffff8010256004, phys_addr : 0000000039019004
+<4>	tx_post_mgmt_arr_base_addr : ffffff8010257000, phys_addr : 000000003901a000
+<4>
+<4>	Doorbell Post Wakeup register : phy_addr: 0xa0802160, virt_addr: ffffff8010222160
+<4>	Doorbell Complete Wakeup register : phy_addr: 0xa0802164, virt_addr: ffffff8010222164
+<4>	Doorbell ISR : ffffff8001892f40
+<4>	Doorbell CTX : ffffffc02f3c7400
+<4>	add_llcsnap_header : 1
+<4>	flow_ring_format : 1
+<4>	idma_active : 1
+<4>	hbqd mode : 1
+<4>	idma_group_shift : 4
+<4>	RCH max segments : 0
+<4>	rx_post ring size : 1024
+<4>	rx_complete ring size : 1024
+<4>	tx_complete ring size : 1024
+<4>
+<4>Backup queue configuration:
+<4>========================================
+<4>Base virt address = ffffff800b6cc000, physical address = 000000003d9a1000
+<4>Index fifo virt address = ffffff800b7d7000, physical address = 000000003daac000
+<4>dor1: codel turned OFF
+<4>Creating CPU ring for queue number 12 with 128 packets descriptor=0xffffff80014c20c0, size_of_entry 16
+<4>Done initializing Ring 12 Base=0xffffffc02f1bf000 num of entries= 128 RDD Base=2f1bf000 descriptor=0xffffff80014c20c0
+<4>rdpa_dhd_helper_dhd_complete_ring_create(1, 1024) returned 0
+<4>dhd_helper_cpu_exception_rxq_set_ex: cpu_port = 5, hw_queue = 12, set_exception_tc_to_rxq = 1
+<4>[0;33;40mRunner DHD Offload initialization complete[0m
+<4>
+<4>Created netlink: radio unit idx 1, nl_id 22
+<4>CSIMON: HOST CSIMON[1.1.0]
+<4>dhd1: SBFTBL disabled
+<4>CUR_ETHERADDR : 6 
+<4>00 00 00 00 00 03 
+<4>dhd_sync_with_dongle: GET_REVINFO device 0x600c, vendor 0x14e4, chipnum 0x6715, corerev 132
+<4>Dongle Host Driver, version 17.10.251.3202 (r816340) [40d0d8b1c578]
+<4>Compiled in drivers/net/wireless/bcmdhd
+<4>wfd_registerdevice Successfully registered dev wl1 ifidx 0 wfd_idx 1
+<4>Register interface [wl1]  MAC: 00:00:00:00:00:03
+<4>
+<4>dhdpcie_pci_probe: chipmatch failed!! Unsupported vendor 14e4 device 4494
+<4>dhd_module_init out
+<4>osl_skb_audit: PASS 
+<4>wl_module_init: passivemode set to 0x1
+<4>wl_module_init: txworkq set to 0x0
+<4>[0;32mwl_pktfwd_sys_init:  [1m[34mWL_PKTFWD[1.1.0][0m Success[0m
+<6>wl 0002:01:00.0: enabling device (0000 -> 0002)
+<6>wl2: creating kthread wl2-kthrd
+<4>BME Service Initialization
+<4>BME: M2M Core id 0x844 rev 129
+<4>M2M Service Initialization: M2M_DD_ENAB 0x00000003
+<4>M2M: M2M Core id 0x844 rev 129
+<4>M2M: SUCCESS eng 0 alloc rings <00000000e80f009e,000000008d1c487f>,0000000056579d5b depth 256
+<4>M2M: SUCCESS eng 1 alloc rings <0000000085cb8f7f,00000000c98f64aa>,000000009986762b depth 256
+<4>M2M: DMA 0 IntRcvLazy 01000000
+<4>M2M: DMA 0 RcvCtrl XmtCtrl enabled
+<4>M2M: DMA 1 IntRcvLazy 01000000
+<4>M2M: DMA 1 RcvCtrl XmtCtrl enabled
+<4>wl2: phy_radio_attach: RF Band Cap: 2G:1 5G:1
+<4>wl2: PCIE config linkctrl:0x10120000 linkcap:0x46dc12 max_speed:5 GT/s max_width:1  neg_speed:5 GT/s neg_width:1 => 'slow':0
+<4>WET:wet_maxip_per_sta=2
+<4>BME:register key<1010802> user RLM sel IDX set 1 mem 2 8 hi 0 0
+<4>wl2 taf_do_enable: TAF is enabled
+<4>CSIMON module registered
+<4>wfd2-thrd WL 2 FLowControl total<57195> lo<17158> hi<8579> favor prio<4>
+<4>[0;31mwfd_bind: wfd2-thrd initialized pktlists: radio 2 nodes 1032 xfer wl_pktfwd_xfer_callback+0x0/0x530 [wl]
+<4>[0m
+<4>Creating CPU ring for queue number 13 with 1024 packets descriptor=0xffffff80014c2140, size_of_entry 16
+<4>Done initializing Ring 13 Base=0xffffffc02a910000 num of entries= 1024 RDD Base=2a910000 descriptor=0xffffff80014c2140
+<4>Creating CPU ring for queue number 14 with 1024 packets descriptor=0xffffff80014c21c0, size_of_entry 16
+<4>Done initializing Ring 14 Base=0xffffffc02a918000 num of entries= 1024 RDD Base=2a918000 descriptor=0xffffff80014c21c0
+<4>[1m[34m wfd_bind: Dev wl2 wfd_idx 2 wl_radio_idx 2 Type skb:sll configured WFD thread wfd2-thrd minQId/maxQId (0/1), status (0) qmask 0x30[0m
+<4>Instantiating WFD 2 thread
+<4>[0;32mwl_wfd_bind: wl2 wfd_idx 2 success[0m
+<4>wfd_registerdevice Successfully registered dev wl2 ifidx 0 wfd_idx 2
+<4>wl2: Broadcom BCM4494 802.11 Wireless Controller 17.10.251.3202 (r) [40d0d8b1c578]
+<4>dgasp: kerSysRegisterDyingGaspHandler: wl2 registered 
+<4>[0;33;41m[ERROR pktrunner] runner_ip_class_inet6addr_event,150: Could not rdpa_system_ipv6_host_address_table_find ret=-5[0m
+<4>set_ksettings(eth0):base[autoneg=1 speed=0 duplex=0] advertise=1fffffffeb07f
+<4>set_ksettings(eth1):base[autoneg=1 speed=0 duplex=0] advertise=1fffffffeb07f
+<4>set_ksettings(eth2):base[autoneg=1 speed=0 duplex=0] advertise=1fffffffeb07f
+<4>set_ksettings(eth3):base[autoneg=1 speed=0 duplex=0] advertise=1fffffffeb07f
+<4>set_ksettings(eth4):base[autoneg=1 speed=0 duplex=0] advertise=1fffffffeb07f
+<3>graphics fb0: Direct write data 4736
+<4>eth0 EGPHY:GMII:0x1 - Link Up 1 Gbps Full duplex
+<4>eth0 EGPHY:GMII:0x1 - Link Down
+<6>block ubiblock0_8: created from ubi0:8(rootfs-rescue)
+<6>block ubiblock0_8: released
+<4>eth0 EGPHY:GMII:0x1 - Link Up 1 Gbps Full duplex
+<6>IPv6: ADDRCONF(NETDEV_UP): eth3: link is not ready
+<6>br-lan: port 1(eth0) entered blocking state
+<6>br-lan: port 1(eth0) entered disabled state
+<6>device eth0 entered promiscuous mode
+<6>br-lan: port 1(eth0) entered blocking state
+<6>br-lan: port 1(eth0) entered forwarding state
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl1: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl0: dhd_prot_ioctl: status ret value is -23 iov=p2p
+<4>dhd_hwa_event: Dongle(wl0) schedule hwa event
+<4>dhd_hwa_event_handler: Dongle(wl0) hwa event scheduled
+<4>dhd_hwa_event: Dongle(wl0) schedule hwa event
+<4>dhd_deferred_schedule_work: event 0x00000200 disabled (mask: 0x00001DFF)
+<4>wl0: dhd_prot_ioctl: status ret value is -23 iov=wowl
+<6>CFG80211-ERROR) wl_allocate_wowl_config : 
+<4>Wowl not supported (-23)
+<6>block ubiblock0_0: created from ubi0:0(perm)
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=84
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=84
+<4>wl0: dhd_prot_ioctl: status ret value is -4 iov=phy_tempsense
+<4>wl0: dhd_prot_ioctl: status ret value is -23 iov=idle_thread
+<6>br-lan: port 2(eth1) entered blocking state
+<6>br-lan: port 2(eth1) entered disabled state
+<6>device eth1 entered promiscuous mode
+<4>wl0: dhd_prot_ioctl: status ret value is -23 iov=eht
+<4>wl1: dhd_prot_ioctl: status ret value is -23 iov=p2p
+<6>CFG80211-ERROR) dhd_config_dongle : 
+<4>Dongle is already up
+<4>dhd_hwa_event: Dongle(wl1) schedule hwa event
+<4>dhd_hwa_event_handler: Dongle(wl1) hwa event scheduled
+<4>wl1: dhd_prot_ioctl: status ret value is -23 iov=wowl
+<6>CFG80211-ERROR) wl_allocate_wowl_config : 
+<4>Wowl not supported (-23)
+<6>br-lan: port 3(eth2) entered blocking state
+<6>br-lan: port 3(eth2) entered disabled state
+<6>device eth2 entered promiscuous mode
+<4>wl1: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl1: dhd_prot_ioctl: status ret value is -23 cmd=84
+<6>br-lan: port 4(eth4) entered blocking state
+<6>br-lan: port 4(eth4) entered disabled state
+<6>device eth4 entered promiscuous mode
+<4>wl1: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl1: dhd_prot_ioctl: status ret value is -23 cmd=84
+<4>wl1: dhd_prot_ioctl: status ret value is -4 iov=phy_tempsense
+<4>wl1: dhd_prot_ioctl: status ret value is -23 iov=idle_thread
+<4>wl1: dhd_prot_ioctl: status ret value is -23 iov=eht
+<4>CSIMON:  CSIMON[1.1.0] Initialization
+<4>CSIMON:  CSIMON[1.1.0] Initialization
+<4>CSIMON: M2M usr already registered ...
+<6>CFG80211-ERROR) wl_allocate_wowl_config : 
+<4>Wowl not supported (-23)
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<6>block ubiblock0_2: created from ubi0:2(metadata2)
+<6>block ubiblock0_2: released
+<6>block ubiblock0_8: created from ubi0:8(rootfs-rescue)
+<6>block ubiblock0_8: released
+<6>block ubiblock0_4: created from ubi0:4(u-boot-0)
+<6>block ubiblock0_4: released
+<6>block ubiblock0_4: created from ubi0:4(u-boot-0)
+<6>block ubiblock0_4: released
+<6>block ubiblock0_5: created from ubi0:5(kernel-rescue)
+<6>block ubiblock0_5: released
+<6>block ubiblock0_5: created from ubi0:5(kernel-rescue)
+<6>block ubiblock0_5: released
+<6>IPv6: ADDRCONF(NETDEV_UP): eth3: link is not ready
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>dhd_set_mac_addr_handler: MACID is overwritten
+<4>dhd_set_mac_addr_handler: MACID is overwritten
+<6>block ubiblock0_6: created from ubi0:6(iws)
+<6>block ubiblock0_6: released
+<4>wl1: dhd_prot_ioctl: status ret value is -4 cmd=263
+<4>dhd_set_mac_addr_handler: MACID is overwritten
+<4>dhd_set_mac_addr_handler: MACID is overwritten
+<6>block ubiblock0_7: created from ubi0:7(log)
+<6>block ubiblock0_7: released
+<4>dhd_hwa_event: Dongle(wl0) schedule hwa event
+<4>dhd_hwa_event_handler: Dongle(wl0) hwa event scheduled
+<6>block ubiblock0_8: created from ubi0:8(rootfs-rescue)
+<4>EXT2-fs (loop0): warning: mounting unchecked fs, running e2fsck is recommended
+<6>CFG80211-ERROR) wl_dfs_cac_notify_status : 
+<4>In wl_dfs_cac_notify_status chanspec 0xd024 DFS state 0
+<4>wl0: dhd_prot_ioctl: status ret value is -4 cmd=263
+<4>dhd_set_mac_addr_handler: MACID is overwritten
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=139
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>CONSOLE[wl0]: initvars_cis_pci: Not CIS format
+<4>CONSOLE[wl0]: 000000.000 srom rev:18
+<4>CONSOLE[wl0]: 000000.000 HMOSCB DCACHE ON: 0x26000000 - 0x28000000
+<4>CONSOLE[wl0]: 000000.000 gic_dist_init max_irq 64
+<4>CONSOLE[wl0]: 000000.000 CPU UTil Tool Initialized
+<4>CONSOLE[wl0]: 000000.000 BME Service Initialization
+<4>CONSOLE[wl0]: 000000.000 BME: M2M Core id 0x844 rev 131
+<4>CONSOLE[wl0]: 000000.000 M2M Service Initialization: M2M_DD_ENAB 0x00000003
+<4>CONSOLE[wl0]: 000000.000 M2M: M2M Core id 0x844 rev 131
+<4>CONSOLE[wl0]: 000000.000 M2M: SUCCESS eng 0 alloc rings <0037dc40,0037cc00>,0037c3c0 depth 256
+<4>CONSOLE[wl0]: 000000.000 M2M: SUCCESS eng 1 alloc rings <003766c0,00375680>,0037bb80 depth 256
+<4>CONSOLE[wl0]: 000000.000 M2M: DMA 0 IntRcvLazy 01000000
+<4>CONSOLE[wl0]: 000000.000 M2M: DMA 0 RcvCtrl XmtCtrl enabled
+<4>CONSOLE[wl0]: 000000.000 M2M: DMA 1 IntRcvLazy 01000000
+<4>CONSOLE[wl0]: 000000.000 M2M: DMA 1 RcvCtrl XmtCtrl enabled
+<4>CONSOLE[wl0]: 000000.000 BHM Memory: size 16777216 haddr64 hi 0x00000000 lo 0x39100000 
+<4>CONSOLE[wl0]: 000000.000 BCM HME Service Initialized
+<4>CONSOLE[wl0]: 000000.000 BME:register key<2030102> user H2D sel ANY set f mem 2 1 hi 0 0
+<4>CONSOLE[wl0]: 000000.000 BME:register key<3030201> user D2H sel ANY set f mem 1 2 hi 0 0
+<4>CONSOLE[wl0]: 000000.000 Packet Queue Pager Initialized with 256 queue
+<4>CONSOLE[wl0]: 000000.000 HME Attach PSQPKT pages 512
+<4>CONSOLE[wl0]: 000000.000 MBX Rev 1 init H2D BME key 0x02030102
+<4>CONSOLE[wl0]: 000000.000 
+<4>CONSOLE[wl0]: RTE (PCIE-MSGBUF) 17.10.251.3202 (r) [0b242bbfbce8] on BCM6715 r2 @ 50.0/323.0/1600.0MHz
+<4>CONSOLE[wl0]: 000000.001 nvram_init: called again without calling nvram_exit()
+<4>CONSOLE[wl0]: 000000.001 S2P Service Initialization
+<4>CONSOLE[wl0]: S2P: corerev 131 coreid 2108 sbpcieregs 28003000 windows 4
+<4>CONSOLE[wl0]: 000000.001 HME Attach HMOSWP pages 267
+<4>CONSOLE[wl0]: 000000.001 pciedev_idma_bind_pcie_ipc: using 16 iDMA flows per set
+<4>CONSOLE[wl0]: 000000.001 BHM ALLOC: Success user PKTPGR size 2097152 haddr64 hi 0x00000000 lo 0x39100000
+<4>CONSOLE[wl0]: 000000.001 BHM ALLOC: Success user MACIFS size 3145728 haddr64 hi 0x00000000 lo 0x39300000
+<4>CONSOLE[wl0]: 000000.001 BHM ALLOC: Success user LCLPKT size 524288 haddr64 hi 0x00000000 lo 0x39600000
+<4>CONSOLE[wl0]: 000000.001 BHM ALLOC: Success user MBXPGR size 786432 haddr64 hi 0x00000000 lo 0x39680000
+<4>CONSOLE[wl0]: 000000.001 BHM ALLOC: Success user HMOSCB size 3317760 haddr64 hi 0x00000000 lo 0x39740000
+<4>CONSOLE[wl0]: 000000.001 HME bind PCIE IPC Request total 814 pages
+<4>CONSOLE[wl0]: 000000.001 bcm_rxcpl_info_init: Allocated RxCpl info pool 0 depth 2048 item_sz 16 tbl_addr 001b22f8
+<4>CONSOLE[wl0]: 000000.001 pciemsgbuf0: Broadcom PCIE MSGBUF driver
+<4>CONSOLE[wl0]: 000000.001 nvram_init: called again without calling nvram_exit()
+<4>CONSOLE[wl0]: 000000.001 M2M service already initialized
+<4>CONSOLE[wl0]: 000000.003 reclaim section 0: Returned 359432 bytes (pre-reclaim: 1783256)
+<4>CONSOLE[wl0]: 000000.003 wl0: wlc_attach: Overriding device id: 0x6003 instead of 0x6003
+<4>CONSOLE[wl0]: 000000.003 MALLOC warning: allocations are persistent by default in attach phase!
+<4>CONSOLE[wl0]: 000000.003 wl0: corerev - 132 Tx Status is transferred through M2M DMA Ch#3
+<4>CONSOLE[wl0]: 000000.003 0: corerev 132 PhyRx Status transfer: Type SEQ, Mode M2M
+<4>CONSOLE[wl0]: 000000.003 HWA00 Common: txfifo_apb<0> txstat_apb<1> txfifo_hwupdnext<1> txfree<ring>
+<4>CONSOLE[wl0]: 000000.003 hme_macifs_modes<3> d11b_axi<1> flexible_txlfrag<1> fastdma<1> txd_cal_mode<1>
+<4>CONSOLE[wl0]: 000000.003 HWA00 DMAEng: HWA[0] channels[2:1] burstlen[5:5:5:5:2] outst_rds[1:1]
+<4>CONSOLE[wl0]: 000000.003 HWA00 Common: HWA[0] FASTDMA arbitration<T:FXD / R:FXD>
+<4>CONSOLE[wl0]: 000000.003 HWA00 Common: HWA[0] fastdma channels[3] burstlen[5:5:5:5:5:4:5]
+<4>CONSOLE[wl0]: 000000.005 wl0: phy_radio_attach: RF Band Cap: 2G:1 5G:1
+<4>CONSOLE[wl0]: 000000.087 wl0: wlc_bmac_attach: chiprev 2 corerev 132 cccap 0x58400009 maccap 0xfbf58045 band 5G, phy_type 11 phy_rev 130
+<4>CONSOLE[wl0]: 000000.099 wl0: PCIE config linkctrl:0x10120000 linkcap:0x46dc22 max_speed:5 GT/s max_width:2  neg_speed:5 GT/s neg_width:1 => 'slow':1
+<4>CONSOLE[wl0]: 000000.103 BME:register key<1010801> user RLM sel IDX set 1 mem 1 8 hi 0 0
+<4>CONSOLE[wl0]: 000000.103 wl0: wlc_macdbg_init_dumplist send PSMr1 list
+<4>CONSOLE[wl0]: 000000.104 wl0 taf_do_enable: TAF is enabled
+<4>CONSOLE[wl0]: 000000.104 CSIMON module registered
+<4>CONSOLE[wl0]: 000000.104 wl0: SBFTBL disabled
+<4>CONSOLE[wl0]: 000000.104 wlc_attach_module: SBFTBL module not attached
+<4>CONSOLE[wl0]: 000000.104 wl0: wlc_channel_init_ccode: Country code is set for default "ALL".
+<4>CONSOLE[wl0]: 000000.107 wl0: wl_indicate_maccore_state: bus ioctl 5 failed with error -1
+<4>CONSOLE[wl0]: 000000.107 wl0: Broadcom BCM6715 802.11 Wireless Controller 17.10.251.3202 (r) [0b242bbfbce8]
+<4>CONSOLE[wl0]: 000000.107 reclaim section 1: Returned 290000 bytes (pre-reclaim: 1256320)
+<4>CONSOLE[wl0]: 000000.107 SPLITRX_MODE_4 enabled : tcmsegsize 0 
+<4>CONSOLE[wl0]: 000000.107 [main_thread] watchdog timeout set to 12000 ms
+<4>CONSOLE[wl0]: 000000.107 ThreadX v5.6 initialized
+<4>CONSOLE[wl0]: 000000.107 SCHEDULER_NO_CONTEXT_SWITCH enabled
+<4>CONSOLE[wl0]: 000000.411 Receive CSI Monitor indication
+<4>CONSOLE[wl0]: 000000.411 RAC: Enable
+<4>CONSOLE[wl0]: 000000.411 HME LINK PCIE IPC dcap<1> hcap<1> HME len<3334144> haddr64 hi 0x00000000 lo 0x2f2e5600
+<4>CONSOLE[wl0]: 000000.411 PCIE IPC LINK HME OK
+<4>CONSOLE[wl0]: 000000.411 S2P: setup PQP lo 0x2d400000 hi 0x00000000 size 2097152 Private  [@00004757]
+<4>CONSOLE[wl0]: 000000.411 Host updates Queue Depth in WR DMA index
+<4>CONSOLE[wl0]: 000000.411 BA256 CFG not supported by host// Disable BA256
+<4>CONSOLE[wl0]: 000000.411 pciedev_link_pcie_ipc(): enable PCIE_IDMA_MODE_EN | PCIE_HWA_EN
+<4>CONSOLE[wl0]: 000000.411 pciedev_link_pcie_ipc(): Register a software doorbell for HWA TX CPLE
+<4>CONSOLE[wl0]: 000000.411 pciedev_link_pcie_ipc(): Register a software doorbell val<0x12345679> for HWA RX[0] CPLE
+<4>CONSOLE[wl0]: 000000.411 pciedev_link_pcie_ipc(): Register a software doorbell val<0x1234567a> for HWA RX[1] CPLE
+<4>CONSOLE[wl0]: 000000.411 pciedev_link_pcie_ipc(): Register a software doorbell val<0x1234567b> for HWA RX[2] CPLE
+<4>CONSOLE[wl0]: 000000.411 pciedev_link_pcie_ipc(): Register a software doorbell val<0x1234567c> for HWA RX[3] CPLE
+<4>CONSOLE[wl0]: 000000.448 S2P: setup RNR lo 0x82d04004 hi 0x00000000 size 4 Private  [@00009529]
+<4>CONSOLE[wl0]: 000000.448 pciedev_d2h_ring_config_soft_doorbell(): haddr64 hi 0x80000000 lo 0x82d04004 val 0x00000000 HWA TX CPLE
+<4>CONSOLE[wl0]: 000000.448 pciedev_d2h_ring_config_soft_doorbell(): haddr64 hi 0x80000000 lo 0x82d04004 val 0x00000003 HWA RX[0] CPLE
+<4>CONSOLE[wl0]: 000002.713 initialize_avs: incorrect DAC voltage step, exp=600uV/step real=314uV/step
+<4>CONSOLE[wl0]: 000020.897 wl0: wlc_iovar_ext: extended_ops_support: BCME -23
+<4>CONSOLE[wl0]: 000024.100 wl0: wlc_iovar_ext: p2p: BCME -23
+<4>CONSOLE[wl0]: 000024.100 wl0: wl_open
+<4>CONSOLE[wl0]: 000024.118 MBX: MACTXS registered msg_len 80 msg_num 512 haddr64 hi 0x00000000 lo 0x39680000 daddr32 0x0011d98c
+<4>CONSOLE[wl0]: 000024.118 MBX: PHYRXS registered msg_len 160 msg_num 4096 haddr64 hi 0x00000000 lo 0x3968a000 daddr32 0x0011d848
+<4>CONSOLE[wl0]: 000024.120 hwa_txpost_init(1712): HWA_TXPOST_CWI64_BYTES, num_wi<128> local_mem_depth<1024> wi_size<32>
+<4>CONSOLE[wl0]: 000024.123 CSIMON:  CSIMON[1.1.0] Initialization
+<4>CONSOLE[wl0]: 000024.123 S2P: setup CSI lo 0x2e2c0000 hi 0x00000000 size 131264 Shared   [@00808979]
+<4>CONSOLE[wl0]: 000024.123 S2P: setup SCB lo 0x39740000 hi 0x00000000 size 3316224 Private  [@00808b8d]
+<4>CONSOLE[wl0]: 000024.127 wl0 enable 1: q0 frmcnt 0, wrdcnt 0, q1 frmcnt 0, wrdcnt 0
+<4>CONSOLE[wl0]: 000024.173 wl0: wl_open
+<4>CONSOLE[wl0]: 000024.196 CSIMON:  CSIMON[1.1.0] Initialization
+<4>CONSOLE[wl0]: 000024.196 CSIMON: already initialized ...
+<4>CONSOLE[wl0]: 000024.196 wlc_bme_pktfetch_init: BME_PKTFETCH is already initialized
+<4>CONSOLE[wl0]: 000024.196 S2P: setup SCB lo 0x39740000 hi 0x00000000 size 3316224 Private  [@00808b8d]
+<4>CONSOLE[wl0]: 000024.197 wl0 enable 1: q0 frmcnt 0, wrdcnt 0, q1 frmcnt 0, wrdcnt 0
+<4>CONSOLE[wl0]: 000024.199 wl0: wlc_iovar_ext: wowl: BCME -23
+<4>CONSOLE[wl0]: 000024.291 wl0: wl_open
+<4>CONSOLE[wl0]: 000024.371 wl0: wlc_cntry_doiovar: Unsupported country DE
+<4>CONSOLE[wl0]: 000024.371 wl0: wlc_iovar_ext: country: BCME -23
+<4>CONSOLE[wl0]: 000024.371 wl0: wlc_cntry_doiovar: Unsupported country DE
+<4>CONSOLE[wl0]: 000024.371 wl0: wlc_iovar_ext: country: BCME -23
+<4>CONSOLE[wl0]: 000024.401 wl0: wlc_cntry_doiovar: Unsupported country DE
+<4>CONSOLE[wl0]: 000024.401 wl0: wlc_iovar_ext: country: BCME -23
+<4>CONSOLE[wl0]: 000024.411 wl0: wlc_cntry_doiovar: Unsupported country DE
+<4>CONSOLE[wl0]: 000024.411 wl0: wlc_iovar_ext: country: BCME -23
+<4>CONSOLE[wl0]: 000024.413 wl0: wlc_iovar_ext: phy_tempsense: BCME -4
+<4>CONSOLE[wl0]: 000024.477 wl0: wlc_iovar_ext: idle_thread: BCME -23
+<4>CONSOLE[wl0]: 000024.833 wl0: wlc_iovar_ext: eht: BCME -23
+<4>CONSOLE[wl0]: 000037.039 wl0: wlc_iovar_ext: phy_lesi: BCME -23
+<4>CONSOLE[wl0]: 000039.310 wl0: wl_open
+<4>CONSOLE[wl0]: 000039.332 CSIMON:  CSIMON[1.1.0] Initialization
+<4>CONSOLE[wl0]: 000039.332 CSIMON: already initialized ...
+<4>CONSOLE[wl0]: 000039.332 wlc_bme_pktfetch_init: BME_PKTFETCH is already initialized
+<4>CONSOLE[wl0]: 000039.332 S2P: setup SCB lo 0x39740000 hi 0x00000000 size 3316224 Private  [@00808b8d]
+<4>CONSOLE[wl0]: 000039.332 wl0 enable 1: q0 frmcnt 0, wrdcnt 0, q1 frmcnt 0, wrdcnt 0
+<4>CONSOLE[wl0]: 000042.343 wl0:hwnoise_eng(7): Error chip down at timer callback!
+<4>CONSOLE[wl0]: 000055.083 wl0: wlc_iovar_ext: sta_monitor: BCME -4
+<4>CONSOLE[wl0]: 000058.174 wl0: wlc_iovar_ext: vhtomn: BCME -23
+<4>CONSOLE[wl0]: 000058.320 wl0: wlc_iovar_ext: atf: BCME -23
+<4>dhd_wmf_igs_broadcast: WMF: send failure
+<4>IGMP Query send failed
+<4>CONSOLE[wl0]: 000058.346 wl0: wlc_iovar_ext: fcache: BCME -23
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>CONSOLE[wl0]: 000059.647 wl0: wlc_iovar_ext: ack_ratio: BCME -23
+<4>CONSOLE[wl0]: 000061.505 wl0: wl_open
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<4>CONSOLE[wl0]: 000061.574 wl0: wlc_iovar_ext: phy_lesi: BCME -23
+<4>CONSOLE[wl0]: 000061.620 wl0: wlc_iovar_ext: qtxpower: BCME -4
+<4>wl0: dhd_prot_ioctl: status ret value is -4 cmd=263
+<6>CFG80211-ERROR) dhd_config_dongle : 
+<4>Dongle is already up
+<4>wl0: dhd_prot_ioctl: status ret value is -23 iov=wowl
+<6>CFG80211-ERROR) wl_allocate_wowl_config : 
+<4>Wowl not supported (-23)
+<4>CONSOLE[wl0]: 000061.745 wl0: wl_open
+<4>CONSOLE[wl0]: 000061.745 wl0: wlc_iovar_ext: wowl: BCME -23
+<6>block ubiblock0_8: released
+<6>block ubiblock0_8: created from ubi0:8(rootfs-rescue)
+<6>block ubiblock0_8: released
+<4>dhd_set_mac_addr_handler: MACID is overwritten
+<6>block ubiblock0_9: created from ubi0:9(kernel)
+<6>block ubiblock0_9: released
+<6>block ubiblock0_9: created from ubi0:9(kernel)
+<4>wl0: dhd_prot_ioctl: status ret value is -23 cmd=263
+<6>CFG80211-ERROR) wl_validate_set_ocv_cap : 
+<4>ocv_cap unsupported -23
+<4>CONSOLE[wl0]: 000066.514 wl0: wlc_iovar_ext: mfp_ocv: BCME -23
+<6>block ubiblock0_9: released
+<4>CONSOLE[wl0]: 000066.547 wl0: wl_open
+<4>CONSOLE[wl0]: 000066.565 CSIMON:  CSIMON[1.1.0] Initialization
+<4>dhd_hwa_event: Dongle(wl0) schedule hwa event
+<4>CONSOLE[wl0]: 000066.565 CSIMON: already initialized ...
+<4>CONSOLE[wl0]: 000066.565 wlc_bme_pktfetch_init: BME_PKTFETCH is already initialized
+<4>CONSOLE[wl0]: 000066.565 S2P: setup SCB lo 0x39740000 hi 0x00000000 size 3316224 Private  [@00808b8d]
+<4>CONSOLE[wl0]: 000066.566 wl0 enable 1: q0 frmcnt 0, wrdcnt 0, q1 frmcnt 0, wrdcnt 0
+<4>dhd_hwa_event_handler: Dongle(wl0) hwa event scheduled
+<6>CFG80211-ERROR) wl_dfs_cac_notify_status : 
+<4>In wl_dfs_cac_notify_status chanspec 0xd064 DFS state 1
+<4>CONSOLE[wl0]: 000066.573 wl0: link up (wl0)
+<4>wl1: dhd_prot_ioctl: status ret value is -4 cmd=263
+<6>br-lan: port 5(wl0) entered blocking state
+<6>br-lan: port 5(wl0) entered disabled state
+<6>device wl0 entered promiscuous mode
+<6>br-lan: port 5(wl0) entered blocking state
+<6>br-lan: port 5(wl0) entered forwarding state
+<6>IPv6: ADDRCONF(NETDEV_UP): br-guest: link is not ready
+<4>CSIMON:  CSIMON[1.1.0] Initialization
+<4>CSIMON: M2M usr already registered ...
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<4>dhd_hwa_event: Dongle(wl1) schedule hwa event
+<4>dhd_hwa_event_handler: Dongle(wl1) hwa event scheduled
+<3>ubi0 error: ubi_open_volume.part.0: cannot open device 0, volume 13, error -16
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<3>ubi0 error: ubi_open_volume.part.0: cannot open device 0, volume 20, error -16
+<3>ubi0 error: ubi_open_volume.part.0: cannot open device 0, volume 30, error -16
+<3>ubi0 error: ubi_open_volume.part.0: cannot open device 0, volume 40, error -16
+<3>ubi0 error: ubi_open_volume.part.0: cannot open device 0, volume 45, error -16
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<6>CFG80211-ERROR) wl_cfg80211_event : 
+<4>Event handler is not created
+<6>block ubiblock0_46: created from ubi0:46(mfgdata)
+<6>block ubiblock0_46: released
+<3>ubi0 error: ubi_open_volume.part.0: cannot open device 0, volume 50, error -16
+<6>block ubiblock0_65: created from ubi0:65(factoryparams)
+<6>block ubiblock0_65: released
+<6>CFG80211-ERROR) wl_dfs_cac_notify_status : 
+<4>In wl_dfs_cac_notify_status chanspec 0xd064 DFS state 2
+<6>CFG80211-ERROR) wl_dfs_cac_notify_status : 
+<4>In wl_dfs_cac_notify_status chanspec 0xe06a DFS state 1
+<4>CONSOLE[wl0]: 000127.438 wl0: link up (wl0)
+<6>sysrq: SysRq: intr handled on CPU 1
+<6>sysrq: Trigger a crash
+<1>Unable to handle kernel access to user memory outside uaccess routines at virtual address 0000000000000000
+<1>Mem abort info:
+<1>  ESR = 0x96000045
+<1>  Exception class = DABT (current EL), IL = 32 bits
+<1>  SET = 0, FnV = 0
+<1>  EA = 0, S1PTW = 0
+<1>Data abort info:
+<1>  ISV = 0, ISS = 0x00000045
+<1>  CM = 0, WnR = 1
+<1>user pgtable: 4k pages, 39-bit VAs, pgdp = 0000000055b18b99
+<1>[0000000000000000] pgd=000000001b478003, pud=000000001b478003, pmd=000000001bad0003, pte=0000000000000000
+<0>Internal error: Oops: 96000045 [#1] PREEMPT SMP
+<4>Modules linked in: laser_dev(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e7f000 - ffffff8000e80000)
+<4> wl(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80019ae000 - ffffff8001e44000)
+<4> dhd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001887000 - ffffff8001925000)
+<4> igs init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff800187a000 - ffffff800187e000)
+<4> emf init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff800186e000 - ffffff8001871000)
+<4> hnd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80017e3000 - ffffff8001818000)
+<4> cfg80211 init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001782000 - ffffff80017b4000)
+<4> wlshared init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff800177d000 - ffffff800177e000)
+<4> bcm_thermal init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001778000 - ffffff8001779000)
+<4> usblp init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff800176e000 - ffffff8001770000)
+<4> xhci_plat_hcd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001764000 - ffffff8001765000)
+<4> xhci_hcd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff800173a000 - ffffff800174f000)
+<4> ohci_pci init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001731000 - ffffff8001732000)
+<4> ohci_platform init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001728000 - ffffff8001729000)
+<4> ohci_hcd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001719000 - ffffff800171f000)
+<4> ehci_pci init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001710000 - ffffff8001711000)
+<4> ehci_platform init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001706000 - ffffff8001707000)
+<4> ehci_hcd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80016f3000 - ffffff80016fc000)
+<4> bcm_bca_usb init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80016ea000 - ffffff80016eb000)
+<4> wfd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80016df000 - ffffff80016e4000)
+<4> bcm_pcie_hcd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80016c3000 - ffffff80016cf000)
+<4> bcmmcast init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff800169b000 - ffffff80016ac000)
+<4> pktrunner(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001684000 - ffffff800168d000)
+<4> rdpa_cmd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001678000 - ffffff800167e000)
+<4> bcm_enet init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001647000 - ffffff800165d000)
+<4> pktflow(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80015e7000 - ffffff8001619000)
+<4> bcm_ingqos init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80015ae000 - ffffff80015b3000)
+<4> rdpa_mw init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80015a3000 - ffffff80015a8000)
+<4> rdpa_usr init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8001584000 - ffffff8001594000)
+<4> rdpa(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80010ea000 - ffffff800123a000)
+<4> rdpa_gpl_ext init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e8e000 - ffffff8000e8f000)
+<4> bcmvlan(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80010c7000 - ffffff80010d7000)
+<4> bcm_bpm(P) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff80010bc000 - ffffff80010c1000)
+<4> rdpa_gpl init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000ee1000 - ffffff8000ee3000)
+<4> bdmf init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f68000 - ffffff8000f86000)
+<4> bcm_knvram init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000edb000 - ffffff8000edd000)
+<4> bcmlibs init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e84000 - ffffff8000e88000)
+<4> m021x1c init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000dfd000 - ffffff8000e01000)
+<4> virtual_i2c init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d8f000 - ffffff8000d90000)
+<4> cdc_ether init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f63000 - ffffff8000f64000)
+<4> ax88179_178a init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f57000 - ffffff8000f5a000)
+<4> xt_comment init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f52000 - ffffff8000f53000)
+<4> usbnet init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f43000 - ffffff8000f47000)
+<4> ip6t_NPT init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f3e000 - ffffff8000f3f000)
+<4> ip6t_MASQUERADE init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f39000 - ffffff8000f3a000)
+<4> nfsv3 init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f2a000 - ffffff8000f2e000)
+<4> nfs init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000f01000 - ffffff8000f1a000)
+<4> lockd init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000eeb000 - ffffff8000ef6000)
+<4> sunrpc init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e99000 - ffffff8000eba000)
+<4> grace init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000db8000 - ffffff8000db9000)
+<4> jitterentropy_rng init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d7e000 - ffffff8000d7f000)
+<4> drbg init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d69000 - ffffff8000d6b000)
+<4> gpio_button_hotplug(O) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e93000 - ffffff8000e95000)
+<4> ext4 init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e0f000 - ffffff8000e5d000)
+<4> mbcache init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000e06000 - ffffff8000e07000)
+<4> jbd2 init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000de8000 - ffffff8000df4000)
+<4> dm_mirror init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000ddd000 - ffffff8000de0000)
+<4> dm_region_hash init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000dd3000 - ffffff8000dd5000)
+<4> dm_log init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000dca000 - ffffff8000dcc000)
+<4> mii init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000dc1000 - ffffff8000dc3000)
+<4> libphy init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000da9000 - ffffff8000db0000)
+<4> sahrip(O) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d9f000 - ffffff8000da1000)
+<4> dm_verity init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d94000 - ffffff8000d97000)
+<4> dm_crypt init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d84000 - ffffff8000d8a000)
+<4> dm_bufio init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d76000 - ffffff8000d79000)
+<4> dm_mod init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d48000 - ffffff8000d5a000)
+<4> ubootenv(O) init_addr(0000000000000000 - 0000000000000000), core_addr(ffffff8000d40000 - ffffff8000d41000)
+<0>Process ash (pid: 1312, stack limit = 0x0000000074f73dc5)
+<4>CPU: 1 PID: 1312 Comm: ash Tainted: P           O      4.19.235 #3
+<4>Hardware name: FAST5670E (DT)
+<4>pstate: 40400005 (nZcv daif +PAN -UAO)
+<4>pc : sysrq_handle_crash+0x20/0x30
+<4>lr : sysrq_handle_crash+0xc/0x30
+<4>sp : ffffff800dc4bcb0
+<4>x29: ffffff800dc4bcb0 x28: ffffffc036694380 
+<4>x27: 0000000000000000 x26: 0000000000000000 
+<4>x25: 0000000046000000 x24: 0000000000000011 
+<4>x23: ffffff80090743e8 x22: 0000000000000007 
+<4>x21: 0000000000000000 x20: ffffff800904f000 
+<4>x19: 0000000000000063 x18: 0000000000000000 
+<4>x17: 0000000000000000 x16: 0000000000000000 
+<4>x15: 0000000000000000 x14: 0000000000000000 
+<4>x13: 0000000000000161 x12: 0000000000000400 
+<4>x11: 0000000000000400 x10: 0000000000000860 
+<4>x9 : ffffff800dc4ba40 x8 : ffffffc036694c40 
+<4>x7 : 0000000000000400 x6 : 0000000000000010 
+<4>x5 : ffffffc03ff7b380 x4 : ffffffc03ff7b588 
+<4>x3 : dead000000000200 x2 : 0000000000000000 
+<4>x1 : 0000000000000000 x0 : 0000000000000001 
+<4>Call trace:
+<4> sysrq_handle_crash+0x20/0x30
+<4> __handle_sysrq+0x98/0x1b0
+<4> write_sysrq_trigger+0xf8/0x140
+<4> proc_reg_write+0x68/0xa0
+<4> __vfs_write+0x2c/0x160
+<4> vfs_write+0xa8/0x1a0
+<4> ksys_write+0x60/0xe0
+<4> __arm64_sys_write+0x18/0x20
+<4> el0_svc_common+0x70/0x170
+<4> el0_svc_compat_handler+0x1c/0x30
+<4> el0_svc_compat+0x8/0x34
+<0>Code: 52800020 b90d8820 d5033e9f d2800001 (39000020) 
+<4>---[ end trace 7340cd892e99f2c7 ]---
+<0>Kernel panic - not syncing: Fatal exception
+<2>SMP: stopping secondary CPUs
+<0>Kernel Offset: disabled
+<0>CPU features: 0x0,24802004
+<0>Memory Limit: none

@@ -59,12 +59,14 @@
 ** POSSIBILITY OF SUCH DAMAGE.
 **
 ****************************************************************************/
-#include "oopsmonitor.h"
+#include "oopsmonitor_priv.h"
 #include <sys/sendfile.h>
 #include <errno.h>
+#include <stdio.h>
+
+#include <amxm/amxm.h>
 
 #define ME DEFAULT_TRACE_ZONE_NAME
-
 
 typedef struct {
     amxd_dm_t* dm;
@@ -145,28 +147,157 @@ static int dmesg_compare_files(const struct dirent** da, const struct dirent** d
     return strverscmp((*da)->d_name, (*db)->d_name);
 }
 
-static int get_process(const char* line, dmesg_info_t* dmesg_info) {
-    char* name = NULL;
+static int get_process_ID(const char* line_log, dmesg_info_t* dmesg_info) {
+    amxc_var_t ret_data;
+    amxc_var_t data;
+    const char* process_ID = NULL;
     int retval = 1;
 
-    when_null(line, exit);
+    amxc_var_init(&data);
+    amxc_var_init(&ret_data);
+
+    when_null(line_log, exit);
     when_null(dmesg_info, exit);
 
-    name = calloc(strlen(line) + 1, sizeof(char));
-    when_null(name, exit);
-    if(sscanf(line + 3, "Process %s (pid:", name) > 0) {
-        dmesg_info->process = calloc(strlen(name) + 1, sizeof(char));
-        strcpy(dmesg_info->process, name);
-        retval = 0;
+    if(dmesg_info->process == NULL) {
+        amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
+        amxc_var_set_type(&ret_data, AMXC_VAR_ID_HTABLE);
+
+        amxc_var_add_key(cstring_t, &data, GET_PROCESS_ID_INPUT, line_log);
+
+        amxm_execute_function(SHARED_OBJ_NAME, MODULE_NAME, GET_PROCESS_ID_FUNC, &data, &ret_data);
+
+        process_ID = GET_CHAR(&ret_data, GET_PROCESS_ID_OUTPUT);
+
+        when_str_empty(process_ID, exit);
+
+        dmesg_info->process = calloc(strlen(process_ID) + 1, sizeof(char));
+
+        if(dmesg_info->process != NULL) {
+            strcpy(dmesg_info->process, process_ID);
+        }
     }
-    free(name);
+
+    retval = 0;
+
 exit:
+    amxc_var_clean(&ret_data);
+    amxc_var_clean(&data);
+
+    return retval;
+}
+
+static int get_last_instruction(const char* line_log, dmesg_info_t* dmesg_info) {
+    amxc_var_t ret_data;
+    amxc_var_t data;
+    const char* lastinstr = NULL;
+    int retval = 1;
+
+    amxc_var_init(&data);
+    amxc_var_init(&ret_data);
+
+    when_null(line_log, exit);
+    when_null(dmesg_info, exit);
+
+    if(dmesg_info->lastinstr == NULL) {
+        amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
+        amxc_var_set_type(&ret_data, AMXC_VAR_ID_HTABLE);
+
+        amxc_var_add_key(cstring_t, &data, GET_LAST_INSTRUCTION_INPUT, line_log);
+
+        amxm_execute_function(SHARED_OBJ_NAME, MODULE_NAME, GET_LAST_INSTRUCTION_FUNC, &data, &ret_data);
+
+        lastinstr = GET_CHAR(&ret_data, GET_LAST_INSTRUCTION_OUTPUT);
+
+        when_str_empty(lastinstr, exit);
+
+        dmesg_info->lastinstr = calloc(strlen(lastinstr) + 1, sizeof(char));
+        if(dmesg_info->lastinstr != NULL) {
+            strcpy(dmesg_info->lastinstr, lastinstr);
+        }
+    }
+
+    retval = 0;
+
+exit:
+    amxc_var_clean(&ret_data);
+    amxc_var_clean(&data);
+
+    return retval;
+}
+
+static int get_reason(const char* line_log, dmesg_info_t* dmesg_info) {
+    amxc_var_t ret_data;
+    amxc_var_t data;
+    const char* reason = NULL;
+    int retval = 1;
+
+    amxc_var_init(&data);
+    amxc_var_init(&ret_data);
+
+    when_null(line_log, exit);
+    when_null(dmesg_info, exit);
+
+    if(dmesg_info->reason == NULL) {
+        amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
+        amxc_var_set_type(&ret_data, AMXC_VAR_ID_HTABLE);
+
+        amxc_var_add_key(cstring_t, &data, GET_REASON_INPUT, line_log);
+
+        amxm_execute_function(SHARED_OBJ_NAME, MODULE_NAME, GET_REASON_FUNC, &data, &ret_data);
+
+        reason = GET_CHAR(&ret_data, GET_REASON_OUTPUT);
+
+        when_str_empty(reason, exit);
+
+        dmesg_info->reason = calloc(strlen(reason) + 1, sizeof(char));
+        if(dmesg_info->reason != NULL) {
+            strcpy(dmesg_info->reason, reason);
+        }
+    }
+
+    retval = 0;
+
+exit:
+    amxc_var_clean(&ret_data);
+    amxc_var_clean(&data);
+
+    return retval;
+}
+
+static int get_useful_log(char* line_log, char** useful_log) {
+    amxc_var_t ret_data;
+    amxc_var_t data;
+    int retval = 1;
+
+    amxc_var_init(&data);
+    amxc_var_init(&ret_data);
+
+    when_null(line_log, exit);
+
+    amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
+    amxc_var_set_type(&ret_data, AMXC_VAR_ID_HTABLE);
+
+    amxc_var_add_key(cstring_t, &data, GET_USEFUL_LOG_INPUT, line_log);
+
+    amxm_execute_function(SHARED_OBJ_NAME, MODULE_NAME, GET_USEFUL_LOG_FUNC, &data, &ret_data);
+
+    amxc_var_t* var_name = amxc_var_get_path(&ret_data, GET_USEFUL_LOG_OUTPUT, AMXC_VAR_FLAG_DEFAULT);
+    *useful_log = amxc_var_take(cstring_t, var_name);
+
+    retval = 0;
+
+exit:
+    amxc_var_clean(&ret_data);
+    amxc_var_clean(&data);
+
     return retval;
 }
 
 int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info) {
     int retval = 1;
     char* line = NULL;
+    char* line_log = NULL;
     size_t line_size = 0;
     struct stat status;
     FILE* file_d = NULL;
@@ -177,39 +308,68 @@ int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info) {
 
     file_d = fopen(file_path, "r");
     when_null_trace(file_d, exit, WARNING, "Failed retrieving file information (%s)", file_path);
+
     while(getline(&line, &line_size, file_d) > 0) {
-        if((dmesg_info->process == NULL) && (line_size > 3) && (strncmp("Process ", line + 3, 8) == 0)) {
-            retval = get_process(line, dmesg_info);
-        } else if((dmesg_info->lastinstr == NULL) && (line_size > 12) && (strncmp("LR is at ", line + 3, 9) == 0)) {
-            dmesg_info->lastinstr = strdup(line + 12);
-        } else if((dmesg_info->lastinstr == NULL) && (line_size > 7) && (strncmp("lr :", line + 3, 4) == 0)) {
-            dmesg_info->lastinstr = strdup(line + 7);
-        } else if((dmesg_info->reason == NULL) && (line_size > 3) && (strncmp("<1>", line, 3) == 0)) {
-            dmesg_info->reason = strdup(line + 3);
+        get_useful_log(line, &line_log);
+        if(line_log != NULL) {
+            get_process_ID(line_log, dmesg_info);
+            get_last_instruction(line_log, dmesg_info);
+            get_reason(line_log, dmesg_info);
+            free(line_log);
+            line_log = NULL;
         }
     }
-    free(line);
+
+    if(dmesg_info->lastinstr == NULL) {
+        dmesg_info->lastinstr = strdup("Unknown");
+    }
+    if(dmesg_info->process == NULL) {
+        dmesg_info->process = strdup("Unknown");
+    }
+    if(dmesg_info->reason == NULL) {
+        dmesg_info->reason = strdup("Unknown");
+    }
+
+    retval = 0;
+
     fclose(file_d);
     gmtime_r(&status.st_mtim.tv_sec, &dmesg_info->time);
+
 exit:
+    free(line);
     return retval;
 }
 
-static const char* getSoftwareVersion(void) {
-    const char* version = NULL;
-    amxd_object_t* deviceinfo = get_object("DeviceInfo");
+static char* getSoftwareVersion(void) {
+    int ret = -1;
+    amxc_var_t bus_get;
+    amxc_var_init(&bus_get);
+    amxb_bus_ctx_t* bus_ctx = amxb_be_who_has("DeviceInfo.");
+    char* swversion = NULL;
 
-    when_null_trace(deviceinfo, exit, ERROR, "Failed to retrieve DeviceInfo");
+    if(bus_ctx != NULL) {
+        ret = amxb_get(bus_ctx, "DeviceInfo.SoftwareVersion", 0, &bus_get, 5);
+        if(ret != AMXB_STATUS_OK) {
+            SAH_TRACEZ_ERROR(ME, "Failed to get %s", "DeviceInfo.SoftwareVersion");
+        } else {
+            if(!amxc_var_is_null(&bus_get)) {
+                swversion = strdup(GETP_CHAR(&bus_get, "0.'DeviceInfo.'.SoftwareVersion"));
+            } else {
+                SAH_TRACEZ_ERROR(ME, "bus_get(DeviceInfo.SoftwareVersion) is NULL. Swupdate unable to start!");
+            }
+        }
+    } else {
+        SAH_TRACEZ_ERROR(ME, "No bus_ctx of DeviceInfo returned. Swupdate unable to start!");
+    }
 
-    version = GET_CHAR(amxd_object_get_param_value(deviceinfo, "SoftwareVersion"), NULL);
-exit:
-    return version;
+    amxc_var_clean(&bus_get);
+    return swversion;
 }
 
 int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char* file_name) {
     int retval = 1;
     amxc_ts_t time_var;
-    const char* version_s = NULL;
+    char* version_s = NULL;
 
     when_null(dmesg_info, exit);
     when_null(file_name, exit);
@@ -224,6 +384,7 @@ int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char*
     version_s = getSoftwareVersion();
     if(version_s != NULL) {
         amxd_trans_set_value(cstring_t, trans, "FirmwareVersion", version_s);
+        free(version_s);
     }
     amxd_trans_set_value(cstring_t, trans, "ProcessName", dmesg_info->process);
     amxd_trans_set_value(cstring_t, trans, "Reason", dmesg_info->reason);
@@ -294,6 +455,7 @@ int scan_oops_dir(const char* path) {
 
     max_adds = GET_UINT32(&params, "MaxKernelFaultEntries") - GET_UINT32(&params, "KernelFaultNumberOfEntries");
     memset(&dmesg_info, 0, sizeof(dmesg_info_t));
+
     for(int i = 0; (i < nb_oopses) && (max_adds > 0); i++) {
         if(snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path)) {
             char* destination_name = NULL;
@@ -343,12 +505,26 @@ int _oopsmonitor_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser) {
     switch(reason) {
     case AMXO_START:
         SAH_TRACEZ_NOTICE(ME, "Starting oopsmonitor plugin");
+        const char* path_s = NULL;
+        amxm_shared_object_t* so = NULL;
+
+        amxc_var_t* module_path = amxo_parser_get_config(parser, "module_path");
+        path_s = amxc_var_constcast(cstring_t, module_path);
+        retval = amxm_so_open(&so, SHARED_OBJ_NAME, path_s);
+        if(retval != 0) {
+            SAH_TRACEZ_ERROR(ME, "Error in amxm_so_open with module: %s (%s)", SHARED_OBJ_NAME, path_s);
+            goto exit;
+        }
+
         retval = init(dm, parser);
+
         break;
     case AMXO_STOP:
         SAH_TRACEZ_NOTICE(ME, "Stopping oopsmonitor plugin");
         retval = cleanup();
         break;
     }
+
+exit:
     return retval;
 }

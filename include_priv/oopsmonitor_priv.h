@@ -59,8 +59,8 @@
 ** POSSIBILITY OF SUCH DAMAGE.
 **
 ****************************************************************************/
-#if !defined(__OOPSMONITOR_H__)
-#define __OOPSMONITOR_H__
+#if !defined(__OOPSMONITOR_PRIV_H__)
+#define __OOPSMONITOR_PRIV_H__
 
 #ifdef __cplusplus
 extern "C"
@@ -86,8 +86,11 @@ extern "C"
 #include <amxd/amxd_transaction.h>
 #include <debug/sahtrace_macros.h>
 
+#include "oopsmonitor.h"
+
 #define DEFAULT_TRACE_ZONE_NAME "oopsmonitor"
 #define MAX_FILE_NAME 256
+
 typedef struct dmesg_info {
     struct tm time;
     char* process;
@@ -127,4 +130,4 @@ void _oops_instance_removed(const char* const event_name,
 }
 #endif
 
-#endif // __OOPSMONITOR_H__
+#endif // __OOPSMONITOR_PRIV_H__

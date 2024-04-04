@@ -9,7 +9,7 @@ TARGET_SO = $(OBJDIR)/$(COMPONENT).so
 # directories
 # source directories
 SRCDIR = .
-INCDIR_PUB =
+INCDIR_PUB = ../include
 INCDIR_PRIV = ../include_priv
 INCDIRS = $(INCDIR_PUB) $(INCDIR_PRIV) \
           $(if $(STAGINGDIR), $(STAGINGDIR)/include) $(if $(STAGINGDIR), $(STAGINGDIR)/usr/include)
@@ -33,7 +33,9 @@ else
 endif
 
 LDFLAGS += $(STAGING_LIBDIR) -shared -fPIC \
-           -lamxc -lamxp -lamxd -lamxo
+           -lamxb -lamxc -lamxp -lamxd -lamxo -lamxm -lsahtrace
+
+CFLAGS += -DSAHTRACES_ENABLED -DSAHTRACES_LEVEL=500
 
 # targets
 all: $(TARGET_SO)

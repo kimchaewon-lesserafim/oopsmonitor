@@ -59,7 +59,7 @@
 ** POSSIBILITY OF SUCH DAMAGE.
 **
 ****************************************************************************/
-#include "oopsmonitor.h"
+#include "oopsmonitor_priv.h"
 #include <errno.h>
 
 #define ME DEFAULT_TRACE_ZONE_NAME
