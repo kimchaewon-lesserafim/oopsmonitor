@@ -61,6 +61,7 @@
 ****************************************************************************/
 #include "oopsmonitor_priv.h"
 #include <errno.h>
+#include <libgen.h>
 
 #define ME DEFAULT_TRACE_ZONE_NAME
 
@@ -117,6 +118,23 @@ amxd_status_t _Upload(UNUSED amxd_object_t* root_object,
     return amxd_status_function_not_implemented;
 }
 
+static int mkpath(char* dir, mode_t mode) {
+    struct stat sb;
+
+    if(!dir) {
+        errno = EINVAL;
+        return 1;
+    }
+
+    if(!stat(dir, &sb)) {
+        return 0;
+    }
+
+    mkpath(dirname(strdupa(dir)), mode);
+
+    return mkdir(dir, mode);
+}
+
 static bool create_store_dir(void) {
     bool retval = false;
     struct stat sb = {0};
@@ -124,7 +142,7 @@ static bool create_store_dir(void) {
 
     when_null_trace(dir_path, exit, ERROR, "Can't create directory because StorePath is empty");
     if(stat(dir_path, &sb) != 0) {
-        when_false_trace(mkdir(dir_path, 0755) == 0, exit, ERROR, "Failed to create directory: %s", strerror(errno));
+        when_false_trace(mkpath((char*) dir_path, 0755) == 0, exit, ERROR, "Failed to create directory: %s", strerror(errno));
     } else {
         when_true_trace(S_ISDIR(sb.st_mode) == 0, exit, ERROR, "Failed StorePath is not a directory");
     }
