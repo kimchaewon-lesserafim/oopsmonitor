@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.3 - 2024-04-17(14:47:25 +0000)
+
+### Other
+
+- [OopsMonitor] Fix /data/oops creation
+
 ## Release v1.0.2 - 2024-04-10(10:00:36 +0000)
 
 ### Changes
