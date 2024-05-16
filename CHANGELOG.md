@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.4 - 2024-05-16(14:29:31 +0000)
+
+### Other
+
+- Faults should be flushed on reset and upgrade
+
 ## Release v1.0.3 - 2024-04-17(14:47:25 +0000)
 
 ### Other
