@@ -39,6 +39,8 @@ ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/mod-parsing-default.so $(DEST)/usr/lib/amx/modules/mod-parsing-default.so
 endif
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(DEST)$(INITDIR)/$(COMPONENT)
+	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(DEST)/usr/bin/reset_hard_$(COMPONENT)
+	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(DEST)/usr/bin/reset_soft_$(COMPONENT)
 ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
 	$(INSTALL) -d -m 0755 $(DEST)/usr/lib/amx/modules
 	ln -sfr $(DEST)/usr/lib/amx/modules/mod-parsing-default.so $(DEST)/usr/lib/amx/modules/mod-parsing.so
@@ -57,6 +59,8 @@ ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/mod-parsing-default.so $(PKGDIR)/usr/lib/amx/modules/mod-parsing-default.so
 endif
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(PKGDIR)$(INITDIR)/$(COMPONENT)
+	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(PKGDIR)/usr/bin/reset_hard_$(COMPONENT)
+	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(PKGDIR)/usr/bin/reset_soft_$(COMPONENT)
 ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
 	$(INSTALL) -d -m 0755 $(PKGDIR)/usr/lib/amx/modules
 	rm -f $(PKGDIR)/usr/lib/amx/modules/mod-parsing.so
