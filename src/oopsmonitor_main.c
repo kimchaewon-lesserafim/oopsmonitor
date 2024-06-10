@@ -456,8 +456,8 @@ int scan_oops_dir(const char* path) {
     max_adds = GET_UINT32(&params, "MaxKernelFaultEntries") - GET_UINT32(&params, "KernelFaultNumberOfEntries");
     memset(&dmesg_info, 0, sizeof(dmesg_info_t));
 
-    for(int i = 0; (i < nb_oopses) && (max_adds > 0); i++) {
-        if(snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path)) {
+    for(int i = 0; i < nb_oopses; i++) {
+        if((max_adds > 0) && (snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path))) {
             char* destination_name = NULL;
             int rv = asprintf(&destination_name, "dmesg-ramoops-%u", upgrade_count + i);
             if(rv != -1) {
