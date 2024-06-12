@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.5 - 2024-06-12(15:09:53 +0000)
+
+### Fixes
+
+- [OopsMonitor] There is a possible leak in Oopsmonitor plugin
+
 ## Release v1.0.4 - 2024-05-16(14:29:31 +0000)
 
 ### Other
