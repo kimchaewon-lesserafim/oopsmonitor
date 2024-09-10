@@ -385,6 +385,7 @@ int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char*
     when_null(file_name, exit);
 
     amxd_trans_select_pathf(trans, ".KernelFault");
+    amxd_trans_set_attr(trans, amxd_tattr_change_ro, true);
     amxd_trans_add_inst(trans, 0, NULL);
     amxd_trans_set_value(cstring_t, trans, "FaultLocation", file_name);
     amxd_trans_set_value(cstring_t, trans, "LastInstruction", dmesg_info->lastinstr);

@@ -85,6 +85,7 @@ static amxd_status_t rm_oops_instances(amxd_object_t* root_object) {
     when_null(oopses, exit);
     amxd_trans_init(&transaction);
     amxd_trans_select_object(&transaction, oopses);
+    amxd_trans_set_attr(&transaction, amxd_tattr_change_ro, true);
     amxd_object_iterate(instance, it_oops, oopses) {
         oops = amxc_container_of(it_oops, amxd_object_t, it);
         amxd_trans_del_inst(&transaction, amxd_object_get_index(oops), NULL);

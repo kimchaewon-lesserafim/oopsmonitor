@@ -25,7 +25,7 @@
         *
         * @version 1.0
         */
-        %read-only uint32 MinFreeSpace = 3000;
+        %persistent uint32 MinFreeSpace = 3000;
         /**
         * The maximum number of entries available in the KernelFault table.
         * Defines the maximum number of KernelFault instances
@@ -42,7 +42,7 @@
         */
         %persistent uint32 MaxKernelFaultEntries = 5;
 
-        %persistent object KernelFault[]{
+        %read-only %persistent object KernelFault[]{
             /**
             * [Alias] A non-volatile handle used to reference this instance.
             * Alias provides a mechanism for an ACS to label this instance for future reference.

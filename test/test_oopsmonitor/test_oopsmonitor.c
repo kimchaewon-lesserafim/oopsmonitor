@@ -177,6 +177,7 @@ void test_instance_deleted(UNUSED void** state) {
     copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-42", false);
 
     amxd_trans_select_object(&trans, root_object);
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-42"));
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxd_trans_clean(&trans);
@@ -187,6 +188,7 @@ void test_instance_deleted(UNUSED void** state) {
     assert_int_not_equal(nb_before, 0);
 
     amxd_trans_select_object(&trans, root_object);
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     amxd_trans_select_pathf(&trans, ".KernelFault");
     amxd_trans_del_inst(&trans, 2, NULL);
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
@@ -267,6 +269,7 @@ void test_add_instance(UNUSED void** state) {
 
     amxd_trans_init(&trans);
     amxd_trans_select_object(&trans, root_object);
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-0"));
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxd_trans_clean(&trans);
