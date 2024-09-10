@@ -68,25 +68,14 @@ extern "C"
 #endif
 
 #define _GNU_SOURCE
-#include <dirent.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/stat.h>
-#include <fcntl.h>
+
 #include <amxc/amxc.h>
-#include <amxc/amxc_macros.h>
 #include <amxp/amxp.h>
 #include <amxd/amxd_dm.h>
-#include <amxd/amxd_object.h>
 #include <amxo/amxo.h>
-#include <amxd/amxd_dm.h>
-#include <amxd/amxd_action.h>
-#include <debug/sahtrace.h>
 #include <amxd/amxd_transaction.h>
-#include <debug/sahtrace_macros.h>
 
-#include "oopsmonitor.h"
+#include <filetransfer/filetransfer.h>
 
 #define DEFAULT_TRACE_ZONE_NAME "oopsmonitor"
 #define MAX_FILE_NAME 256
@@ -126,6 +115,9 @@ void _oops_app_start(const char* const sig_name,
 void _oops_instance_removed(const char* const event_name,
                             const amxc_var_t* const event_data,
                             void* const priv);
+
+bool upload_cb(ftx_request_t* req, void* userdata);
+
 #ifdef __cplusplus
 }
 #endif

@@ -60,11 +60,21 @@
 **
 ****************************************************************************/
 #include "oopsmonitor_priv.h"
-#include <sys/sendfile.h>
-#include <errno.h>
-#include <stdio.h>
+#include "oopsmonitor.h"
 
+#include <debug/sahtrace.h>
+#include <debug/sahtrace_macros.h>
+#include <amxc/amxc_macros.h>
+#include <amxd/amxd_object.h>
 #include <amxm/amxm.h>
+#include <filetransfer/filetransfer.h>
+
+#include <sys/sendfile.h>
+#include <dirent.h>
+#include <errno.h>
+#include <string.h>
+#include <fcntl.h>
+#include <sys/stat.h>
 
 #define ME DEFAULT_TRACE_ZONE_NAME
 
@@ -484,16 +494,35 @@ exit:
     return retval;
 }
 
+static void filetransfer_event_cb(int fd, UNUSED void* priv) {
+    ftx_fd_event_handler(fd);
+}
+
+static int filetransfer_fdset_cb(int fd, bool add) {
+    int retval = -1;
+    if(add) {
+        retval = amxo_connection_add(get_parser(), fd, filetransfer_event_cb, NULL, AMXO_LISTEN, NULL);
+    } else {
+        retval = amxo_connection_remove(get_parser(), fd);
+    }
+    SAH_TRACEZ_INFO(ME, "%s connection fd %d %s", add ? "add" : "remove", fd, (retval == 0) ? "success" : "failure");
+    return retval;
+}
+
 static int init(amxd_dm_t* dm, amxo_parser_t* parser) {
     int retval = 1;
     app.dm = dm;
     app.parser = parser;
     app.root_object = get_object("KernelFaults");
+
+    ftx_init(filetransfer_fdset_cb);
+
     retval = ( app.root_object == NULL);
     return retval;
 }
 
 static int cleanup(void) {
+    ftx_clean();
     app.dm = NULL;
     app.parser = NULL;
     return 0;

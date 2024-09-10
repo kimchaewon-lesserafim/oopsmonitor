@@ -1,2 +1,5 @@
 output/*
+openwrt/*
+.vscode
+*caps.odl
 **/run_test

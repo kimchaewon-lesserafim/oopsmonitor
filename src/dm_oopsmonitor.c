@@ -60,8 +60,17 @@
 **
 ****************************************************************************/
 #include "oopsmonitor_priv.h"
+
+#include <debug/sahtrace.h>
+#include <debug/sahtrace_macros.h>
+#include <amxc/amxc_macros.h>
+#include <amxd/amxd_object.h>
+#include <filetransfer/filetransfer.h>
+
 #include <errno.h>
 #include <libgen.h>
+#include <string.h>
+#include <sys/stat.h>
 
 #define ME DEFAULT_TRACE_ZONE_NAME
 
@@ -111,11 +120,110 @@ amxd_status_t _Remove(UNUSED amxd_object_t* root_object,
     return amxd_status_function_not_implemented;
 }
 
-amxd_status_t _Upload(UNUSED amxd_object_t* root_object,
+bool upload_cb(ftx_request_t* req, void* userdata) {
+    char* transfer_url = (char*) userdata;
+    amxb_bus_ctx_t* ctx = amxb_be_who_has("LocalAgent.");
+    amxc_ts_t* ts_start = NULL;
+    amxc_ts_t* ts_end = NULL;
+    ftx_error_code_t error_code;
+    amxc_var_t* ret = NULL;
+    amxc_var_t* event_params = NULL;
+
+    error_code = ftx_request_get_error_code(req);
+    ts_start = ftx_request_get_start_time(req);
+    ts_end = ftx_request_get_end_time(req);
+
+    amxc_var_new(&event_params);
+    amxc_var_set_type(event_params, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, event_params, "TransferType", "Upload");
+    amxc_var_add_key(uint32_t, event_params, "FaultCode", error_code);
+    amxc_var_add_key(cstring_t, event_params, "FaultString", ftx_request_get_error_reason(req));
+    amxc_var_add_key(amxc_ts_t, event_params, "StartTime", ts_start);
+    amxc_var_add_key(amxc_ts_t, event_params, "CompleteTime", ts_end);
+    amxc_var_add_key(cstring_t, event_params, "TransferURL", transfer_url);
+
+    if(error_code != ftx_error_code_no_error) {
+        SAH_TRACEZ_ERROR(ME, "error code: (%u) reason: %s", error_code, ftx_request_get_error_reason(req));
+    } else {
+        char time_start_str[64] = {0};
+        char time_end_str[64] = {0};
+
+        amxc_ts_format(ts_start, time_start_str, sizeof(time_start_str));
+        amxc_ts_format(ts_end, time_end_str, sizeof(time_end_str));
+
+        SAH_TRACEZ_INFO(ME, "file size: %u", ftx_request_get_file_size(req));
+        SAH_TRACEZ_INFO(ME, "Upload Time Start : %s", time_start_str);
+        SAH_TRACEZ_INFO(ME, "Upload Time End   : %s", time_end_str);
+    }
+
+    if(amxb_call(ctx, "LocalAgent.", "SendTransferComplete", event_params, ret, 5) != AMXB_STATUS_OK) {
+        SAH_TRACEZ_WARNING(ME, "Transfer complete event could not be sent");
+    }
+
+    ftx_request_delete(&req);
+    amxc_var_delete(&event_params);
+    free(transfer_url);
+    return true;
+}
+
+amxd_status_t _Upload(amxd_object_t* object,
                       UNUSED amxd_function_t* func,
                       UNUSED amxc_var_t* args,
                       UNUSED amxc_var_t* ret) {
-    return amxd_status_function_not_implemented;
+    amxd_status_t status = amxd_status_unknown_error;
+    ftx_request_t* request = NULL;
+    amxc_string_t absolute_path_str;
+    char* file_path = NULL;
+    char* file_name = NULL;
+    char* transfer_url = NULL;
+    const char* url = GET_CHAR(args, "URL");
+    const char* username = GET_CHAR(args, "Username");
+    const char* password = GET_CHAR(args, "Password");
+    const char* dir_path = GET_CHAR(amxd_object_get_param_value(get_root_object(), "StoragePath"), NULL);
+
+    amxc_string_init(&absolute_path_str, 0);
+
+    when_false_trace((strlen(url) < 2048), exit, ERROR, "URL MaximumSize is 2048");
+    when_false_trace((strlen(username) < 256), exit, ERROR, "Username MaximumSize is 256");
+    when_false_trace((strlen(password) < 256), exit, ERROR, "Password MaximumSize is 256");
+
+    transfer_url = strdup(url);
+    amxc_string_setf(&absolute_path_str, "%s/%s", dir_path, GET_CHAR(amxd_object_get_param_value(object, "FaultLocation"), NULL));
+    file_path = amxc_string_take_buffer(&absolute_path_str);
+    when_str_empty_trace(file_path, exit, ERROR, "There is no file path in the Name parameter");
+    file_name = basename(file_path);
+
+    when_failed_trace(ftx_request_new(&request, ftx_request_type_upload, upload_cb), exit, ERROR, "Could not allocate memory.");
+    when_failed_trace(ftx_request_set_url(request, url), exit, ERROR, "URL does not set.");
+    when_failed_trace(ftx_request_set_credentials(request, ftx_authentication_any, username, password), exit, ERROR, "Credentials Error.");
+    when_failed_trace(ftx_request_set_target_file(request, file_path), exit, ERROR, "There is no such file.");
+    when_failed_trace(ftx_request_set_max_transfer_time(request, 600), exit, ERROR, "Could not allocate memory.");
+    when_failed_trace(ftx_request_set_data(request, (void*) transfer_url), exit, ERROR, "Could not set userdata.");
+    when_failed_trace(ftx_request_set_upload_method(request, ftx_upload_method_post), exit, ERROR, "Could not set HTTP method.");
+    when_failed_trace(ftx_request_set_http_multipart_form_data(request, "file", file_name, "application/octet-stream"), exit, ERROR, "Could not set HTTP multipart.");
+
+    if(strstr(url, "https://") != NULL) {
+        int rc = -1;
+        const char* ca_cert = GET_CHAR(amxd_object_get_param_value(get_root_object(), "CACertificate"), NULL);
+        when_str_empty_trace(ca_cert, exit, ERROR, "CA Certificate is not defined");
+
+        rc = ftx_request_set_ca_certificates(request, ca_cert, NULL);
+        when_failed_trace(rc, exit, ERROR, "Could not set CA Certificate");
+    }
+
+    when_failed_trace(ftx_request_send(request), exit, ERROR, "The send request failed.");
+
+    status = amxd_status_ok;
+
+exit:
+    if(status != amxd_status_ok) {
+        ftx_request_delete(&request);
+    }
+
+    free(file_path);
+    free(transfer_url);
+    amxc_string_clean(&absolute_path_str);
+    return status;
 }
 
 static int mkpath(char* dir, mode_t mode) {
