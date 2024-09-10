@@ -71,15 +71,11 @@
 #include <unistd.h>
 #include <dirent.h>
 #include <amxc/amxc.h>
-#include <amxp/amxp.h>
 #include <amxc/amxc_macros.h>
-#include <amxd/amxd_dm.h>
+#include <amxp/amxp.h>
 #include <amxd/amxd_object.h>
-#include <amxd/amxd_object_parameter.h>
-#include <amxd/amxd_transaction.h>
+#include <dirent.h>
 
-#include <amxo/amxo.h>
-#include <amxm/amxm.h>
 #include <amxut/amxut_bus.h>
 #include <amxut/amxut_dm.h>
 
@@ -87,39 +83,6 @@
 #include "oopsmonitor_priv.h"
 
 static const char* odl_defs = "test.odl";
-
-int __wrap_amxm_execute_function(const char* const shared_object_name,
-                                 const char* const module_name,
-                                 const char* const func_name,
-                                 amxc_var_t* args,
-                                 amxc_var_t* ret);
-
-int __wrap_amxm_so_open(amxm_shared_object_t** so, const char* shared_object_name, const char* const path_to_so);
-
-int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
-                                 UNUSED const char* const module_name,
-                                 const char* const func_name,
-                                 UNUSED amxc_var_t* args,
-                                 amxc_var_t* ret) {
-    if((NULL != func_name) && (0 == strcmp(func_name, "get_process_ID"))) {
-        amxc_var_add_key(cstring_t, ret, "process", "MOCKPROCESS");
-        return 0;
-    } else if((NULL != func_name) && (0 == strcmp(func_name, "get_last_instruction"))) {
-        amxc_var_add_key(cstring_t, ret, "lastinstr", "mock_LR.part.11+0x42/0x42\n");
-        return 0;
-    } else if((NULL != func_name) && (0 == strcmp(func_name, "get_reason"))) {
-        amxc_var_add_key(cstring_t, ret, "reason", "Reason is kernel NULL pointer dereference\n");
-        return 0;
-    } else if((NULL != func_name) && (0 == strcmp(func_name, "get_useful_log"))) {
-        amxc_var_add_key(cstring_t, ret, "useful_log", "useful_log");
-        return 0;
-    }
-    return 0;
-}
-
-int __wrap_amxm_so_open(UNUSED amxm_shared_object_t** so, UNUSED const char* shared_object_name, UNUSED const char* const path_to_so) {
-    return 0;
-}
 
 static void mkmockdir(const char* path) {
     struct stat st = {0};
@@ -166,13 +129,16 @@ int test_setup(void** state) {
     assert_non_null(root_obj);
 
     assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "oops_instance_removed", AMXO_FUNC(_oops_instance_removed)), 0);
+    assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "oops_app_start", AMXO_FUNC(_oops_app_start)), 0);
+    assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "Upload", AMXO_FUNC(_Upload)), 0);
     assert_int_equal(amxo_parser_parse_file(amxut_bus_parser(), odl_defs, root_obj), 0);
-    mkmockdir("../mocks/mock_oopses");
-    mkmockdir("../mocks/mock_ext/");
+    mkmockdir("mock_ext/");
     amxut_bus_handle_events();
 
     assert_int_equal(_oopsmonitor_main(AMXO_START, amxut_bus_dm(), amxut_bus_parser()), 0);
 
+    amxp_sigmngr_emit_signal(&(amxut_bus_dm()->sigmngr), "app:start", NULL);
+    amxut_bus_handle_events();
 
     amxut_bus_handle_events();
     assert_non_null(get_object("KernelFaults."));
@@ -185,8 +151,8 @@ int test_teardown(void** state) {
     amxo_resolver_import_close_all();
     amxut_bus_handle_events();
     amxut_bus_teardown(state);
-    rmmockdir("../mocks/mock_oopses/");
-    rmmockdir("../mocks/mock_ext/");
+    rmmockdir("mock_oopses/");
+    rmmockdir("mock_ext/");
     return 0;
 }
 
@@ -208,16 +174,15 @@ void test_instance_deleted(UNUSED void** state) {
 
     assert_int_equal(amxd_trans_init(&trans), 0);
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 1);
-    copy("../mocks/mock_dmesg", "../mocks/mock_oopses/dmesg-ramoops-42", false);
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-42", false);
 
     amxd_trans_select_object(&trans, root_object);
     assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-42"));
-    amxd_object_set_cstring_t(root_object, "StoragePath", "../mocks/mock_oopses/");
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxd_trans_clean(&trans);
     amxut_bus_handle_events();
 
-    assert_int_equal(count_files("../mocks/mock_oopses/"), 1);
+    assert_int_equal(count_files("mock_oopses/"), 1);
     nb_before = amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL);
     assert_int_not_equal(nb_before, 0);
 
@@ -228,7 +193,7 @@ void test_instance_deleted(UNUSED void** state) {
     amxut_bus_handle_events();
 
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), nb_before - 1);
-    assert_int_equal(count_files("../mocks/mock_oopses/"), 0);
+    assert_int_equal(count_files("mock_oopses/"), 0);
     amxd_trans_clean(&trans);
 }
 
@@ -247,30 +212,29 @@ void test_removeoops(UNUSED void** state) {
     dmesg_info.time.tm_year = 120;
     dmesg_info.time.tm_mon = 1;
     dmesg_info.time.tm_mday = 5;
-    copy("../mocks/mock_dmesg", "../mocks/mock_oopses/dmesg-ramoops-0", false);
-    copy("../mocks/mock_dmesg", "../mocks/mock_oopses/dmesg-ramoops-1", false);
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-0", false);
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-1", false);
 
     amxd_trans_init(&trans);
     amxd_trans_select_object(&trans, root_object);
     assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-1"));
-    amxd_object_set_cstring_t(root_object, "StoragePath", "../mocks/mock_oopses/");
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxd_trans_clean(&trans);
     amxut_bus_handle_events();
 
-    assert_int_equal(count_files("../mocks/mock_oopses/"), 2);
+    assert_int_equal(count_files("mock_oopses/"), 2);
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 2);
     _RemoveAllKernelFaults(root_object, NULL, NULL, NULL);
     amxut_bus_handle_events();
 
-    assert_int_equal(count_files("../mocks/mock_oopses/"), 0);
+    assert_int_equal(count_files("mock_oopses/"), 0);
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
 }
 
 void test_parse_file(UNUSED void** state) {
     dmesg_info_t dmesg_info = {0};
-    copy("../mocks/mock_dmesg", "../mocks/mock_oopses/dmesg-ramoops-0", false);
-    assert_int_equal(0, dmesg_parse_file("../mocks/mock_oopses/dmesg-ramoops-0", &dmesg_info));
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-0", false);
+    assert_int_equal(0, dmesg_parse_file("mock_oopses/dmesg-ramoops-0", &dmesg_info));
     assert_int_equal(strcmp(dmesg_info.reason, "Reason is kernel NULL pointer dereference\n"), 0);
     assert_int_equal(strcmp(dmesg_info.process, "MOCKPROCESS"), 0);
     assert_int_equal(strcmp(dmesg_info.lastinstr, "mock_LR.part.11+0x42/0x42\n"), 0);
@@ -324,20 +288,43 @@ void test_add_instance(UNUSED void** state) {
     free(time_ts);
 }
 
+void test_upload(UNUSED void** state) {
+    amxc_var_t* params = NULL;
+    amxc_var_t* ret = NULL;
+    amxd_object_t* oops_instance = get_object("KernelFaults.KernelFault.1.");
+    assert_non_null(oops_instance);
+
+    amxc_var_new(&params);
+    amxc_var_new(&ret);
+    amxc_var_set_type(params, AMXC_VAR_ID_HTABLE);
+    amxc_var_set_type(ret, AMXC_VAR_ID_HTABLE);
+    amxc_var_add_key(cstring_t, params, "URL", "http://192.168.1.3:8080");
+    amxc_var_add_key(cstring_t, params, "Username", "user");
+    amxc_var_add_key(cstring_t, params, "Password", "secret");
+
+    expect_string(__wrap_ftx_request_set_target_file, file_path, "/data/oops/dmesg-ramoops-0");
+    expect_string(__wrap_ftx_request_set_http_multipart_form_data, part_filename, "dmesg-ramoops-0");
+    expect_string(__wrap_amxb_call, object, "LocalAgent.");
+    expect_string(__wrap_amxb_call, method, "SendTransferComplete");
+    amxd_object_invoke_function(oops_instance, "Upload", params, ret);
+
+    amxc_var_delete(&ret);
+    amxc_var_delete(&params);
+}
+
 void test_scan_dir(UNUSED void** state) {
     amxd_object_t* root_object = get_root_object();
-    amxd_object_set_cstring_t(root_object, "StoragePath", "../mocks/mock_oopses/");
-    copy("../mocks/mock_dmesg", "../mocks/mock_ext/dmesg-ramoops-12", false);
-    copy("../mocks/mock_dmesg", "../mocks/mock_ext/dmesg-ramoops-13", false);
+    copy("../mocks/mock_dmesg", "mock_ext/dmesg-ramoops-12", false);
+    copy("../mocks/mock_dmesg", "mock_ext/dmesg-ramoops-13", false);
 
-    assert_int_equal(count_files("../mocks/mock_oopses/"), 0);
-    assert_int_equal(count_files("../mocks/mock_ext/"), 2);
+    assert_int_equal(count_files("mock_oopses/"), 0);
+    assert_int_equal(count_files("mock_ext/"), 2);
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
-    scan_oops_dir("../mocks/mock_ext/");
+    scan_oops_dir("mock_ext/");
     amxut_bus_handle_events();
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 2);
-    assert_int_equal(count_files("../mocks/mock_oopses/"), 2);
-    assert_int_equal(count_files("../mocks/mock_ext/"), 0);
+    assert_int_equal(count_files("mock_oopses/"), 2);
+    assert_int_equal(count_files("mock_ext/"), 0);
     _RemoveAllKernelFaults(root_object, NULL, NULL, NULL);
     amxut_bus_handle_events();
 }

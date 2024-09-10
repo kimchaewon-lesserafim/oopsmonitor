@@ -70,6 +70,7 @@
 int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_add_instance),
+        cmocka_unit_test(test_upload),
         cmocka_unit_test(test_instance_deleted),
         cmocka_unit_test(test_parse_file),
         cmocka_unit_test(test_removeoops),

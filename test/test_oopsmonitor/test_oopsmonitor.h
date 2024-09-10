@@ -71,5 +71,6 @@ void test_parse_file(void** state);
 void test_add_instance(void** state);
 void test_instance_deleted(void** state);
 void test_scan_dir(void** state);
+void test_upload(void** state);
 
 #endif

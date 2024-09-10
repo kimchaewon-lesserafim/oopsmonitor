@@ -4,8 +4,18 @@ TARGET = run_test
 SOURCES += $(wildcard ./*.c)
 OBJECTS = $(addprefix $(OBJDIR)/,$(notdir $(SOURCES:.c=.o)))
 
-WRAP_FUNC=-Wl,--wrap=amxm_execute_function -Wl,--wrap=amxm_so_open
+WRAP_FUNC=-Wl,--wrap=
+MOCK_WRAP = amxm_execute_function \
+            amxm_so_open \
+            amxb_call \
+            mkdir \
+            stat \
+            remove \
+            open \
+            ftx_request_send \
+            ftx_request_set_target_file \
+            ftx_request_set_http_multipart_form_data
 
-LDFLAGS += -g $(WRAP_FUNC)
+LDFLAGS += -g $(addprefix $(WRAP_FUNC),$(MOCK_WRAP))
 
 include ../test_targets.mk
