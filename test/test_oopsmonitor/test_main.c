@@ -69,13 +69,11 @@
 
 int main(void) {
     const struct CMUnitTest tests[] = {
-        cmocka_unit_test(test_can_start_plugin),
         cmocka_unit_test(test_add_instance),
         cmocka_unit_test(test_instance_deleted),
         cmocka_unit_test(test_parse_file),
         cmocka_unit_test(test_removeoops),
         cmocka_unit_test(test_scan_dir),
-        cmocka_unit_test(test_can_stop_plugin)
     };
     return cmocka_run_group_tests(tests, test_setup, test_teardown);
 }

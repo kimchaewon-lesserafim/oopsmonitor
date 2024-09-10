@@ -20,4 +20,4 @@ CFLAGS += -Werror -Wall -Wextra -Wno-attributes\
 LDFLAGS += -fkeep-inline-functions -fkeep-static-functions \
 		   $(shell pkg-config --libs cmocka) \
 		   -lamxb -lamxc -lamxd  -lamxo -lamxm -lamxp  \
-		   -lsahtrace -ldl -lpthread  -levent
+		   -lsahtrace -ldl -lpthread -lamxut -levent -lfiletransfer

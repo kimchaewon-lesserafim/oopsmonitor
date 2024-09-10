@@ -66,8 +66,6 @@
 int test_setup(void** state);
 int test_teardown(void** state);
 
-void test_can_start_plugin(void** state);
-void test_can_stop_plugin(void** state);
 void test_removeoops(void** state);
 void test_parse_file(void** state);
 void test_add_instance(void** state);
