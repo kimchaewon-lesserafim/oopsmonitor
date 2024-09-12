@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.0.7 - 2024-09-12(14:55:24 +0000)
+
+### Other
+
+- - [oopsmonitor] add upload rpc
+
 ## Release v1.0.6 - 2024-07-29(06:10:59 +0000)
 
 ### Other

@@ -1,3 +1,9 @@
+oopsmonitor (1.0.7) unstable; urgency=medium
+
+  * - [oopsmonitor] add upload rpc
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 12 Sep 2024 14:55:24 +0000
+
 oopsmonitor (1.0.6) unstable; urgency=medium
 
   * - [amx] Failing to restart processes with init scripts
