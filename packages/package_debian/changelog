@@ -1,3 +1,8 @@
+oopsmonitor (1.0.8) unstable; urgency=medium
+
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 30 Sep 2024 10:58:51 +0000
+
 oopsmonitor (1.0.7) unstable; urgency=medium
 
   * - [oopsmonitor] add upload rpc
