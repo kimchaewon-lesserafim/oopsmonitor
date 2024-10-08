@@ -1,5 +1,6 @@
 output/*
 openwrt/*
+yocto/*
 .vscode
 *caps.odl
 **/run_test
