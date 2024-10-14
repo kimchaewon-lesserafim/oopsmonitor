@@ -1,3 +1,9 @@
+oopsmonitor (1.0.9) unstable; urgency=medium
+
+  * - [kernelFault] not present under Device.DeviceInfo.
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 14 Oct 2024 09:17:15 +0000
+
 oopsmonitor (1.0.8) unstable; urgency=medium
 
 
