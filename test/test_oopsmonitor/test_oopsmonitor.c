@@ -84,6 +84,33 @@
 
 static const char* odl_defs = "test.odl";
 
+static void add_instance(char* name) {
+    dmesg_info_t dmesg_info = {0};
+    amxd_object_t* root_object = NULL;
+    amxd_trans_t trans;
+    char* process_name = "Proc A";
+    char* lr_name = "LR B";
+    char* reason = "Reason C";
+
+    dmesg_info.reason = reason;
+    dmesg_info.process = process_name;
+    dmesg_info.lastinstr = lr_name;
+    dmesg_info.time.tm_year = 120;
+    dmesg_info.time.tm_mon = 1;
+    dmesg_info.time.tm_mday = 5;
+
+    root_object = get_object("KernelFaults.");
+    assert_non_null(root_object);
+
+    amxd_trans_init(&trans);
+    amxd_trans_select_object(&trans, root_object);
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
+    assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, name));
+    assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
+    amxd_trans_clean(&trans);
+    amxut_bus_handle_events();
+}
+
 static void mkmockdir(const char* path) {
     struct stat st = {0};
 
@@ -131,6 +158,8 @@ int test_setup(void** state) {
     assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "oops_instance_removed", AMXO_FUNC(_oops_instance_removed)), 0);
     assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "oops_app_start", AMXO_FUNC(_oops_app_start)), 0);
     assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "Upload", AMXO_FUNC(_Upload)), 0);
+    assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "Remove", AMXO_FUNC(_Remove)), 0);
+    assert_int_equal(amxo_resolver_ftab_add(amxut_bus_parser(), "RemoveAllKernelFaults", AMXO_FUNC(_RemoveAllKernelFaults)), 0);
     assert_int_equal(amxo_parser_parse_file(amxut_bus_parser(), odl_defs, root_obj), 0);
     mkmockdir("mock_ext/");
     amxut_bus_handle_events();
@@ -140,13 +169,18 @@ int test_setup(void** state) {
     amxp_sigmngr_emit_signal(&(amxut_bus_dm()->sigmngr), "app:start", NULL);
     amxut_bus_handle_events();
 
-    amxut_bus_handle_events();
     assert_non_null(get_object("KernelFaults."));
 
     return 0;
 }
 
 int test_teardown(void** state) {
+    amxd_object_t* root_obj = get_root_object();
+    assert_non_null(root_obj);
+
+    _RemoveAllKernelFaults(root_obj, NULL, NULL, NULL);
+    amxut_bus_handle_events();
+
     assert_int_equal(_oopsmonitor_main(AMXO_STOP, amxut_bus_dm(), amxut_bus_parser()), 0);
     amxo_resolver_import_close_all();
     amxut_bus_handle_events();
@@ -157,72 +191,39 @@ int test_teardown(void** state) {
 }
 
 void test_instance_deleted(UNUSED void** state) {
-    dmesg_info_t dmesg_info = {0};
     amxd_object_t* root_object = get_root_object();
     amxd_trans_t trans;
-    int nb_before = 0;
-    char* process_name = "Proc A";
-    char* lr_name = "LR B";
-    char* reason = "Reason C";
-
-    dmesg_info.reason = reason;
-    dmesg_info.process = process_name;
-    dmesg_info.lastinstr = lr_name;
-    dmesg_info.time.tm_year = 120;
-    dmesg_info.time.tm_mon = 1;
-    dmesg_info.time.tm_mday = 5;
 
     assert_int_equal(amxd_trans_init(&trans), 0);
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 1);
-    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-42", false);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
 
-    amxd_trans_select_object(&trans, root_object);
-    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
-    assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-42"));
-    assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
-    amxd_trans_clean(&trans);
-    amxut_bus_handle_events();
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-42", false);
+    add_instance("dmesg-ramoops-42");
 
     assert_int_equal(count_files("mock_oopses/"), 1);
-    nb_before = amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL);
-    assert_int_not_equal(nb_before, 0);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 1);
 
+    amxd_trans_init(&trans);
     amxd_trans_select_object(&trans, root_object);
     amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
     amxd_trans_select_pathf(&trans, ".KernelFault");
-    amxd_trans_del_inst(&trans, 2, NULL);
+    amxd_trans_del_inst(&trans, 1, NULL);
     assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
     amxut_bus_handle_events();
 
-    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), nb_before - 1);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
     assert_int_equal(count_files("mock_oopses/"), 0);
     amxd_trans_clean(&trans);
 }
 
-// WARNING: this test depends on test_add_instance to create Oops instance with Filename="dmesg-ramoops-0");
-void test_removeoops(UNUSED void** state) {
-    dmesg_info_t dmesg_info = {0};
+void test_remove_all_oops(UNUSED void** state) {
     amxd_object_t* root_object = get_root_object();
-    amxd_trans_t trans;
-    char* process_name = "Proc A";
-    char* lr_name = "LR B";
-    char* reason = "Reason C";
 
-    dmesg_info.reason = reason;
-    dmesg_info.process = process_name;
-    dmesg_info.lastinstr = lr_name;
-    dmesg_info.time.tm_year = 120;
-    dmesg_info.time.tm_mon = 1;
-    dmesg_info.time.tm_mday = 5;
     copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-0", false);
     copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-1", false);
 
-    amxd_trans_init(&trans);
-    amxd_trans_select_object(&trans, root_object);
-    assert_int_equal(0, oops_add_instance(&trans, &dmesg_info, "dmesg-ramoops-1"));
-    assert_int_equal(amxd_trans_apply(&trans, get_dm()), 0);
-    amxd_trans_clean(&trans);
-    amxut_bus_handle_events();
+    add_instance("dmesg-ramoops-0");
+    add_instance("dmesg-ramoops-1");
 
     assert_int_equal(count_files("mock_oopses/"), 2);
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 2);
@@ -231,6 +232,34 @@ void test_removeoops(UNUSED void** state) {
 
     assert_int_equal(count_files("mock_oopses/"), 0);
     assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 0);
+}
+
+void test_remove_oops(UNUSED void** state) {
+    const amxc_llist_it_t* it = NULL;
+    amxd_object_t* root_object = get_root_object();
+    amxd_object_t* oops_object = NULL;
+    amxd_object_t* root_instance_object = NULL;
+
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-0", false);
+    copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-1", false);
+
+    add_instance("dmesg-ramoops-0");
+    add_instance("dmesg-ramoops-1");
+
+    assert_int_equal(count_files("mock_oopses/"), 2);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 2);
+
+    root_instance_object = get_object("KernelFaults.KernelFault.");
+    assert_non_null(root_instance_object);
+    it = amxd_object_first_instance(root_instance_object);
+    assert_non_null(it);
+    oops_object = amxc_llist_it_get_data(it, amxd_object_t, it);
+    assert_non_null(oops_object);
+    _Remove(oops_object, NULL, NULL, NULL);
+    amxut_bus_handle_events();
+
+    assert_int_equal(count_files("mock_oopses/"), 1);
+    assert_int_equal(amxd_object_get_value(uint32_t, root_object, "KernelFaultNumberOfEntries", NULL), 1);
 }
 
 void test_parse_file(UNUSED void** state) {
@@ -248,9 +277,11 @@ void test_parse_file(UNUSED void** state) {
 void test_add_instance(UNUSED void** state) {
     dmesg_info_t dmesg_info = {0};
     amxd_object_t* root_object = NULL;
+    amxd_object_t* root_instance_object = NULL;
     amxd_object_t* oops_instance = NULL;
     amxd_trans_t trans;
     amxc_ts_t* time_ts = NULL;
+    const amxc_llist_it_t* it = NULL;
     struct tm tm_instance;
     char* process_name = "Proc A";
     char* lr_name = "LR B";
@@ -275,7 +306,10 @@ void test_add_instance(UNUSED void** state) {
     amxd_trans_clean(&trans);
     amxut_bus_handle_events();
 
-    oops_instance = get_object("KernelFaults.KernelFault.1.");
+    root_instance_object = get_object("KernelFaults.KernelFault.");
+    it = amxd_object_first_instance(root_instance_object);
+    assert_non_null(it);
+    oops_instance = amxc_llist_it_get_data(it, amxd_object_t, it);
     assert_non_null(oops_instance);
     assert_int_equal(strcmp(process_name, GET_CHAR(amxd_object_get_param_value(oops_instance, "ProcessName"), NULL)), 0);
     assert_int_equal(strcmp(lr_name, GET_CHAR(amxd_object_get_param_value(oops_instance, "LastInstruction"), NULL)), 0);
@@ -294,7 +328,11 @@ void test_add_instance(UNUSED void** state) {
 void test_upload(UNUSED void** state) {
     amxc_var_t* params = NULL;
     amxc_var_t* ret = NULL;
-    amxd_object_t* oops_instance = get_object("KernelFaults.KernelFault.1.");
+    amxd_object_t* oops_instance = NULL;
+
+    add_instance("dmesg-ramoops-0");
+
+    oops_instance = get_object("KernelFaults.KernelFault.1.");
     assert_non_null(oops_instance);
 
     amxc_var_new(&params);

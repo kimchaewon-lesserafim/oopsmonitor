@@ -69,12 +69,13 @@
 
 int main(void) {
     const struct CMUnitTest tests[] = {
-        cmocka_unit_test(test_add_instance),
-        cmocka_unit_test(test_upload),
-        cmocka_unit_test(test_instance_deleted),
-        cmocka_unit_test(test_parse_file),
-        cmocka_unit_test(test_removeoops),
-        cmocka_unit_test(test_scan_dir),
+        cmocka_unit_test_setup_teardown(test_add_instance, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_upload, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_instance_deleted, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_parse_file, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_remove_all_oops, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_remove_oops, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_scan_dir, test_setup, test_teardown),
     };
-    return cmocka_run_group_tests(tests, test_setup, test_teardown);
+    return cmocka_run_group_tests(tests, NULL, NULL);
 }

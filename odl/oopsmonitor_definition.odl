@@ -108,21 +108,22 @@
             *
             * @version 1.0
             */
-            void Upload(%in %mandatory string URL, %in %mandatory string Username, %in %mandatory string Password);
+            %async void Upload(%in %mandatory string URL, %in %mandatory string Username, %in %mandatory string Password);
             /**
             * [ASYNC] Remove this row from the table,
             * together with the associated Kernel fault data stored on the device.
             *
             * @version 1.0
             */
-            void Remove();
+            %async void Remove();
         }
         /**
-        * Remove all stored oopses from the filesystem.
+        * [ASYNC] This command removes all the KernelFault.{i}. from the device,
+        * together with all the associated Kernel fault data stored on the device.
         *
         * @version 1.0
         */
-        void RemoveAllKernelFaults();
+        %async void RemoveAllKernelFaults();
     }
 }
 
