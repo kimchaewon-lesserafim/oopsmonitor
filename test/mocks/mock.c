@@ -59,6 +59,8 @@
 #include <setjmp.h>
 #include <cmocka.h>
 
+void* userdata = NULL;
+
 int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
                                  UNUSED const char* const module_name,
                                  const char* const func_name,
@@ -146,12 +148,17 @@ int __wrap_open(const char* path, int oflag, va_list ap) {
 }
 
 int __wrap_ftx_request_send(ftx_request_t* req) {
-    upload_cb(req, NULL);
+    upload_cb(req, userdata);
     return 0;
 }
 
 int __wrap_ftx_request_set_target_file(UNUSED ftx_request_t* request, const char* file_path) {
     check_expected_ptr(file_path);
+    return 0;
+}
+
+int __wrap_ftx_request_set_data(UNUSED ftx_request_t* request, void* data) {
+    userdata = data;
     return 0;
 }
 

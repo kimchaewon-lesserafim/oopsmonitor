@@ -95,6 +95,8 @@ int __wrap_ftx_request_send(ftx_request_t* req);
 
 int __wrap_ftx_request_set_target_file(ftx_request_t* request, const char* file_path);
 
+int __wrap_ftx_request_set_data(ftx_request_t* request, void* data);
+
 int __wrap_ftx_request_set_http_multipart_form_data(ftx_request_t* request,
                                                     const char* const part_name,
                                                     const char* const part_filename,

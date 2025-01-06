@@ -13,6 +13,7 @@ MOCK_WRAP = amxm_execute_function \
             remove \
             open \
             ftx_request_send \
+            ftx_request_set_data \
             ftx_request_set_target_file \
             ftx_request_set_http_multipart_form_data
 
