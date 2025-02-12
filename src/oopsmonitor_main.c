@@ -78,6 +78,8 @@
 
 #define ME DEFAULT_TRACE_ZONE_NAME
 
+#define BUFFER_SIZE 8192  // Adjust buffer size for performance
+
 typedef struct {
     amxd_dm_t* dm;
     amxo_parser_t* parser;
@@ -107,10 +109,12 @@ exit:
     return object;
 }
 
-void copy(const char* spath, const char* dpath, bool del_source) {
-    int source_fd = 0;
-    int destination_fd = 0;
-    int nread = 0;
+int copy(const char* spath, const char* dpath, bool del_source) {
+    FILE* src_file = NULL;
+    FILE* dest_file = NULL;
+    int retval = 1;
+    char buffer[BUFFER_SIZE];
+    size_t bytes_read;
     struct stat sb = {0};
     struct timeval times[2];
 
@@ -119,18 +123,17 @@ void copy(const char* spath, const char* dpath, bool del_source) {
 
     when_failed_trace(stat(spath, &sb), exit, ERROR, "Invalid file %s", spath);
 
-    source_fd = open(spath, O_RDONLY);
-    when_false_trace(source_fd > 0, exit, ERROR, "Failed to open file %s", spath);
-    destination_fd = open(dpath, O_CREAT | O_WRONLY | O_TRUNC, sb.st_mode);
-    when_false_trace(destination_fd > 0, exit, ERROR, "Failed to create destination file %s", dpath);
-    nread = sendfile(destination_fd, source_fd, NULL, sb.st_size);
-    when_false_trace(nread != -1, exit, ERROR, "Failed to send the destination file %s with error (%s)", dpath, strerror(errno));
-    if(nread < sb.st_size) {
-        int remaining = sb.st_size - nread;
-        off_t offset = nread;
-        nread = sendfile(destination_fd, source_fd, &offset, remaining);
-        when_false_trace(nread == remaining, exit, ERROR, "Failed to copy remaining bytes (%d / %d) to the destination file %s with error (%s)", nread, remaining, dpath, strerror(errno));
+    src_file = fopen(spath, "rb");
+    when_null_trace(src_file, exit, ERROR, "Error opening source file (%s)", spath);
+
+    dest_file = fopen(dpath, "wb");
+    when_null_trace(dest_file, exit, ERROR, "Error opening destination file (%s)", dpath);
+
+    while((bytes_read = fread(buffer, 1, BUFFER_SIZE, src_file)) > 0) {
+        size_t bytes_written = fwrite(buffer, 1, bytes_read, dest_file);
+        when_false_trace(bytes_written == bytes_read, exit, ERROR, "Error writing to destination file %s", dpath);
     }
+
     times[0].tv_sec = sb.st_atim.tv_sec;
     times[0].tv_usec = sb.st_atim.tv_nsec / 1000;
     times[1].tv_sec = sb.st_mtim.tv_sec;
@@ -140,13 +143,18 @@ void copy(const char* spath, const char* dpath, bool del_source) {
         unlink(spath);
     }
     sync();
+
+    retval = 0;
+
 exit:
-    if(source_fd > 0) {
-        close(source_fd);
+    if(src_file != NULL) {
+        fclose(src_file);
     }
-    if(destination_fd > 0) {
-        close(destination_fd);
+    if(dest_file != NULL) {
+        fclose(dest_file);
     }
+
+    return retval;
 }
 
 static int dmesg_filter_files(const struct dirent* dirent) {

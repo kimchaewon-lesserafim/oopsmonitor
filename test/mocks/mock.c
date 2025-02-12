@@ -138,10 +138,10 @@ int __wrap_remove(const char* pathname) {
     return res;
 }
 
-int __wrap_open(const char* path, int oflag, va_list ap) {
+int __wrap_fopen(const char* path, const char* mode) {
     int res = -1;
     char* mocked_path = get_mocked_path(path);
-    res = __real_open(mocked_path, oflag, ap);
+    res = __real_fopen(mocked_path, mode);
 
     free(mocked_path);
     return res;
