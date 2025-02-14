@@ -327,15 +327,19 @@ int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info) {
     file_d = fopen(file_path, "r");
     when_null_trace(file_d, exit, WARNING, "Failed retrieving file information (%s)", file_path);
 
-    while(getline(&line, &line_size, file_d) > 0) {
-        get_useful_log(line, &line_log);
-        if(line_log != NULL) {
-            get_process_ID(line_log, dmesg_info);
-            get_last_instruction(line_log, dmesg_info);
-            get_reason(line_log, dmesg_info);
-            free(line_log);
-            line_log = NULL;
+    if(amxm_get_so(SHARED_OBJ_NAME) != NULL) {
+        while(getline(&line, &line_size, file_d) > 0) {
+            get_useful_log(line, &line_log);
+            if(line_log != NULL) {
+                get_process_ID(line_log, dmesg_info);
+                get_last_instruction(line_log, dmesg_info);
+                get_reason(line_log, dmesg_info);
+                free(line_log);
+                line_log = NULL;
+            }
         }
+    } else {
+        SAH_TRACEZ_ERROR(ME, "Error in amxm_get_so with module: %s", SHARED_OBJ_NAME);
     }
 
     if(dmesg_info->lastinstr == NULL) {
@@ -551,7 +555,6 @@ int _oopsmonitor_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser) {
         retval = amxm_so_open(&so, SHARED_OBJ_NAME, path_s);
         if(retval != 0) {
             SAH_TRACEZ_ERROR(ME, "Error in amxm_so_open with module: %s (%s)", SHARED_OBJ_NAME, path_s);
-            goto exit;
         }
 
         retval = init(dm, parser);
@@ -563,6 +566,5 @@ int _oopsmonitor_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser) {
         break;
     }
 
-exit:
     return retval;
 }
