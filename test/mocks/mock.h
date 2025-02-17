@@ -77,6 +77,8 @@ int __wrap_amxm_so_open(amxm_shared_object_t** so,
                         const char* shared_object_name,
                         const char* const path_to_so);
 
+amxm_shared_object_t* __wrap_amxm_get_so(const char* const shared_object_name);
+
 int __wrap_amxb_call(amxb_bus_ctx_t* const bus_ctx, const char* object, const char* method, amxc_var_t* args, amxc_var_t* ret, int timeout);
 
 int __real_mkdir(const char* path, mode_t mode);

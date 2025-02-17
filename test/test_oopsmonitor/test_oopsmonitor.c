@@ -266,6 +266,7 @@ void test_parse_file(UNUSED void** state) {
     dmesg_info_t dmesg_info = {0};
     copy("../mocks/mock_dmesg", "mock_oopses/dmesg-ramoops-0", false);
     assert_int_equal(0, dmesg_parse_file("mock_oopses/dmesg-ramoops-0", &dmesg_info));
+    printf("dmesg_info.reason = %s", dmesg_info.reason);
     assert_int_equal(strcmp(dmesg_info.reason, "Reason is kernel NULL pointer dereference\n"), 0);
     assert_int_equal(strcmp(dmesg_info.process, "MOCKPROCESS"), 0);
     assert_int_equal(strcmp(dmesg_info.lastinstr, "mock_LR.part.11+0x42/0x42\n"), 0);

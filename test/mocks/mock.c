@@ -60,6 +60,7 @@
 #include <cmocka.h>
 
 void* userdata = NULL;
+amxm_shared_object_t dummy_pointer;
 
 int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
                                  UNUSED const char* const module_name,
@@ -81,6 +82,11 @@ int __wrap_amxm_execute_function(UNUSED const char* const shared_object_name,
     }
     return 0;
 }
+
+amxm_shared_object_t* __wrap_amxm_get_so(UNUSED const char* const shared_object_name) {
+    return &dummy_pointer;
+}
+
 
 int __wrap_amxm_so_open(UNUSED amxm_shared_object_t** so, UNUSED const char* shared_object_name, UNUSED const char* const path_to_so) {
     return 0;

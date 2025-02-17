@@ -6,6 +6,7 @@ OBJECTS = $(addprefix $(OBJDIR)/,$(notdir $(SOURCES:.c=.o)))
 
 WRAP_FUNC=-Wl,--wrap=
 MOCK_WRAP = amxm_execute_function \
+            amxm_get_so \
             amxm_so_open \
             amxb_call \
             mkdir \

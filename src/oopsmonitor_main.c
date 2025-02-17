@@ -556,9 +556,7 @@ int _oopsmonitor_main(int reason, amxd_dm_t* dm, amxo_parser_t* parser) {
         if(retval != 0) {
             SAH_TRACEZ_ERROR(ME, "Error in amxm_so_open with module: %s (%s)", SHARED_OBJ_NAME, path_s);
         }
-
         retval = init(dm, parser);
-
         break;
     case AMXO_STOP:
         SAH_TRACEZ_NOTICE(ME, "Stopping oopsmonitor plugin");
