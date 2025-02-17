@@ -21,12 +21,10 @@ endef
 # targets
 all:
 	$(MAKE) -C src all
-	$(MAKE) -C mod-parsing-default/src all
 	$(MAKE) -C odl all
 
 clean:
 	$(MAKE) -C src clean
-	$(MAKE) -C mod-parsing-default/src clean
 	$(MAKE) -C test clean
 	$(MAKE) -C odl clean
 
@@ -36,16 +34,9 @@ install: all
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_caps.odl $(DEST)/etc/amx/$(COMPONENT)/$(COMPONENT)_caps.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_mapping.odl $(DEST)/etc/amx/tr181-device/extensions/01_device-oopsmonitor_mapping.odl
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so
-ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
-	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/mod-parsing-default.so $(DEST)/usr/lib/amx/modules/mod-parsing-default.so
-endif
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(DEST)$(INITDIR)/$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(DEST)/usr/bin/reset_hard_$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(DEST)/usr/bin/reset_soft_$(COMPONENT)
-ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
-	$(INSTALL) -d -m 0755 $(DEST)/usr/lib/amx/modules
-	ln -sfr $(DEST)/usr/lib/amx/modules/mod-parsing-default.so $(DEST)/usr/lib/amx/modules/mod-parsing.so
-endif
 	$(INSTALL) -d -m 0755 $(DEST)$(BINDIR)
 	ln -sfr $(DEST)$(BINDIR)/amxrt $(DEST)$(BINDIR)/$(COMPONENT)
 	$(INSTALL) -d -m 0755 $(DEST)/$(INCLUDEDIR)
@@ -57,17 +48,9 @@ package: all
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_caps.odl $(PKGDIR)/etc/amx/$(COMPONENT)/$(COMPONENT)_caps.odl
 	$(INSTALL) -D -p -m 0644 odl/$(COMPONENT)_mapping.odl $(PKGDIR)/etc/amx/tr181-device/extensions/01_device-oopsmonitor_mapping.odl
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(PKGDIR)/usr/lib/amx/$(COMPONENT)/$(COMPONENT).so
-ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
-	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/mod-parsing-default.so $(PKGDIR)/usr/lib/amx/modules/mod-parsing-default.so
-endif
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(PKGDIR)$(INITDIR)/$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(PKGDIR)/usr/bin/reset_hard_$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(PKGDIR)/usr/bin/reset_soft_$(COMPONENT)
-ifeq ($(CONFIG_SAH_AMX_OOPSMONITOR_DEFAULT_PARSING),y)
-	$(INSTALL) -d -m 0755 $(PKGDIR)/usr/lib/amx/modules
-	rm -f $(PKGDIR)/usr/lib/amx/modules/mod-parsing.so
-	ln -sfr $(PKGDIR)/usr/lib/amx/modules/mod-parsing-default.so $(PKGDIR)/usr/lib/amx/modules/mod-parsing.so
-endif
 	$(INSTALL) -d -m 0755 $(PKGDIR)$(BINDIR)
 	rm -f $(PKGDIR)$(BINDIR)/$(COMPONENT)
 	ln -sfr $(PKGDIR)$(BINDIR)/amxrt $(PKGDIR)$(BINDIR)/$(COMPONENT)
@@ -93,8 +76,6 @@ doc:
 
 test:
 	$(MAKE) -C test run
-	$(MAKE) -C mod-parsing-default/test run
 	$(MAKE) -C test coverage
-	$(MAKE) -C mod-parsing-default/test coverage
 
 .PHONY: all clean changelog install package doc test
