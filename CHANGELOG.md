@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.2.0 - 2025-02-17(14:23:05 +0000)
+
+### New
+
+- [oopsmonitor] sendfile() call should be replaced by normal read/write loop
+
 ## Release v1.1.0 - 2025-02-14(10:30:50 +0000)
 
 ### Other

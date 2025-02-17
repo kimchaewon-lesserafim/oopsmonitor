@@ -1,3 +1,9 @@
+oopsmonitor (1.2.0) unstable; urgency=medium
+
+  * [oopsmonitor] sendfile() call should be replaced by normal read/write loop
+
+ -- SAH bot <sahbot@softathome.com>  Mon, 17 Feb 2025 14:23:06 +0000
+
 oopsmonitor (1.1.0) unstable; urgency=medium
 
   * - [oopsmonitor] add remove individual oops
