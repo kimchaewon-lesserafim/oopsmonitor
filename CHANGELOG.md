@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.3.0 - 2025-02-18(10:25:10 +0000)
+
+### Fixes
+
+- [kernelFault] LastInstruction and ProcessName remain Unknow for certain board
+
 ## Release v1.2.0 - 2025-02-17(14:23:05 +0000)
 
 ### New
