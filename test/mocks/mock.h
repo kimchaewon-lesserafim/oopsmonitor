@@ -88,8 +88,8 @@ int __real_stat(const char* path, struct stat* buf);
 int __wrap_remove(const char* pathname);
 int __real_remove(const char* pathname);
 
-int __wrap_open(const char* path, int oflag, va_list ap);
-int __real_open(const char* path, int oflag, va_list ap);
+int __wrap_fopen(const char* path, const char* mode);
+int __real_fopen(const char* path, const char* mode);
 
 int __wrap_ftx_request_send(ftx_request_t* req);
 

@@ -91,7 +91,7 @@ amxd_dm_t* get_dm(void);
 amxo_parser_t* get_parser(void);
 amxd_object_t* get_object(const char* path);
 amxd_object_t* get_root_object(void);
-void copy(const char* spath, const char* dpath, bool del_source);
+int copy(const char* spath, const char* dpath, bool del_source);
 int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char* file_name);
 int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info);
 int scan_oops_dir(const char* path);
