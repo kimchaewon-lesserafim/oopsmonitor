@@ -388,32 +388,42 @@ static char* getSoftwareVersion(void) {
     return swversion;
 }
 
-int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char* file_name) {
+int oops_add_instance(dmesg_info_t* dmesg_info, const char* file_name) {
     int retval = 1;
     amxc_ts_t time_var;
+    amxd_trans_t trans;
+    amxd_status_t trans_rv = amxd_status_unknown_error;
     char* version_s = NULL;
 
     when_null(dmesg_info, exit);
     when_null(file_name, exit);
 
-    amxd_trans_select_pathf(trans, ".KernelFault");
-    amxd_trans_set_attr(trans, amxd_tattr_change_ro, true);
-    amxd_trans_add_inst(trans, 0, NULL);
-    amxd_trans_set_value(cstring_t, trans, "FaultLocation", file_name);
-    amxd_trans_set_value(cstring_t, trans, "LastInstruction", dmesg_info->lastinstr);
+    amxd_trans_init(&trans);
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
+    amxd_trans_select_object(&trans, get_root_object());
+    amxd_trans_select_pathf(&trans, ".KernelFault");
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
+    amxd_trans_add_inst(&trans, 0, NULL);
+    amxd_trans_set_value(cstring_t, &trans, "FaultLocation", file_name);
+    amxd_trans_set_value(cstring_t, &trans, "LastInstruction", dmesg_info->lastinstr);
     if(amxc_ts_from_tm(&time_var, &dmesg_info->time) == 0) {
-        amxd_trans_set_value(amxc_ts_t, trans, "TimeStamp", &time_var);
+        amxd_trans_set_value(amxc_ts_t, &trans, "TimeStamp", &time_var);
     }
     version_s = getSoftwareVersion();
     if(version_s != NULL) {
-        amxd_trans_set_value(cstring_t, trans, "FirmwareVersion", version_s);
+        amxd_trans_set_value(cstring_t, &trans, "FirmwareVersion", version_s);
         free(version_s);
     }
-    amxd_trans_set_value(cstring_t, trans, "ProcessName", dmesg_info->process);
-    amxd_trans_set_value(cstring_t, trans, "Reason", dmesg_info->reason);
-    amxd_trans_select_pathf(trans, ".^.^"); // restore path
+    amxd_trans_set_value(cstring_t, &trans, "ProcessName", dmesg_info->process);
+    amxd_trans_set_value(cstring_t, &trans, "Reason", dmesg_info->reason);
+
+    trans_rv = amxd_trans_apply(&trans, get_dm());
+    when_failed_trace(trans_rv, exit, ERROR, "Transaction failed");
+
     retval = 0;
+
 exit:
+    amxd_trans_clean(&trans);
     return retval;
 }
 
@@ -452,7 +462,6 @@ int scan_oops_dir(const char* path) {
     int retval = 1;
     int nb_oopses = 0;
     uint32_t upgrade_count = 0;
-    uint32_t max_adds = 0;
     char file_path[256];
     struct dirent** namelist = NULL;
     dmesg_info_t dmesg_info;
@@ -476,18 +485,19 @@ int scan_oops_dir(const char* path) {
     upgrade_count = GET_UINT32(&params, "LastUpgradeCount");
     amxd_trans_set_value(uint32_t, &trans, "LastUpgradeCount", upgrade_count + nb_oopses);
 
-    max_adds = GET_UINT32(&params, "MaxKernelFaultEntries") - GET_UINT32(&params, "KernelFaultNumberOfEntries");
+    trans_rv = amxd_trans_apply(&trans, get_dm());
+    when_failed_trace(trans_rv, exit, ERROR, "Transaction failed");
+
     memset(&dmesg_info, 0, sizeof(dmesg_info_t));
 
     for(int i = 0; i < nb_oopses; i++) {
-        if((max_adds > 0) && (snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path))) {
+        if(snprintf(file_path, sizeof(file_path), "%s/%s", path, namelist[i]->d_name) < (int) sizeof(file_path)) {
             char* destination_name = NULL;
             int rv = asprintf(&destination_name, "dmesg-ramoops-%u", upgrade_count + i);
             if(rv != -1) {
                 if((dmesg_parse_file(file_path, &dmesg_info) == 0) &&
-                   (oops_add_instance(&trans, &dmesg_info, destination_name) == 0)) {
+                   (oops_add_instance(&dmesg_info, destination_name) == 0)) {
                     move_dmesg_file(file_path, GET_CHAR(&params, "StoragePath"), destination_name);
-                    max_adds--;
                 }
                 free(destination_name);
                 free_dmesg_info(&dmesg_info);
@@ -497,8 +507,6 @@ int scan_oops_dir(const char* path) {
     }
     free(namelist);
 
-    trans_rv = amxd_trans_apply(&trans, get_dm());
-    when_failed_trace(trans_rv, exit, ERROR, "Transaction failed");
     retval = 0;
 
 exit:

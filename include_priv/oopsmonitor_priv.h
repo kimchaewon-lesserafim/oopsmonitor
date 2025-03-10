@@ -72,6 +72,7 @@ extern "C"
 #include <amxc/amxc.h>
 #include <amxp/amxp.h>
 #include <amxd/amxd_dm.h>
+#include <amxd/amxd_action.h>
 #include <amxo/amxo.h>
 #include <amxd/amxd_transaction.h>
 
@@ -92,7 +93,7 @@ amxo_parser_t* get_parser(void);
 amxd_object_t* get_object(const char* path);
 amxd_object_t* get_root_object(void);
 int copy(const char* spath, const char* dpath, bool del_source);
-int oops_add_instance(amxd_trans_t* trans, dmesg_info_t* dmesg_info, const char* file_name);
+int oops_add_instance(dmesg_info_t* dmesg_info, const char* file_name);
 int dmesg_parse_file(const char* file_path, dmesg_info_t* dmesg_info);
 int scan_oops_dir(const char* path);
 //entry point function
@@ -112,9 +113,19 @@ amxd_status_t _Upload(amxd_object_t* object,
 void _oops_app_start(const char* const sig_name,
                      const amxc_var_t* const data,
                      void* const priv);
-void _oops_instance_removed(const char* const event_name,
-                            const amxc_var_t* const event_data,
-                            void* const priv);
+void _faults_max_inst_changed(const char* const sig_name,
+                              const amxc_var_t* const data,
+                              void* const priv);
+
+amxd_status_t _faults_add_inst(amxd_object_t* const object,
+                               amxd_param_t* const p,
+                               amxd_action_t reason,
+                               const amxc_var_t* const args,
+                               amxc_var_t* const retval,
+                               void* priv);
+void _faults_inst_removed(const char* const event_name,
+                          const amxc_var_t* const event_data,
+                          void* const priv);
 
 bool upload_cb(ftx_request_t* req, void* userdata);
 

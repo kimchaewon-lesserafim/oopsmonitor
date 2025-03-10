@@ -67,6 +67,7 @@
 #include <amxd/amxd_object.h>
 #include <filetransfer/filetransfer.h>
 
+#include <dlfcn.h>
 #include <errno.h>
 #include <libgen.h>
 #include <string.h>
@@ -299,9 +300,105 @@ exit:
     return;
 }
 
-void _oops_instance_removed(UNUSED const char* const event_name,
-                            const amxc_var_t* const event_data,
-                            UNUSED void* const priv) {
+static void remove_oldest_instance(amxd_object_t* fault_obj, uint32_t nb_instance_to_delete) {
+    amxd_trans_t trans;
+
+    SAH_TRACEZ_ERROR(ME, "remove_oldest_instance: %d", nb_instance_to_delete);
+
+    amxd_trans_init(&trans);
+    amxd_trans_select_object(&trans, fault_obj);
+    amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
+
+    amxd_object_iterate(instance, it_fault, fault_obj) {
+        amxd_object_t* fault = NULL;
+
+        fault = amxc_container_of(it_fault, amxd_object_t, it);
+        amxd_trans_del_inst(&trans, amxd_object_get_index(fault), NULL);
+
+        nb_instance_to_delete--;
+
+        if(nb_instance_to_delete == 0) {
+            break;
+        }
+    }
+
+    amxd_trans_apply(&trans, get_dm());
+    amxd_trans_clean(&trans);
+}
+
+void _faults_max_inst_changed(UNUSED const char* const sig_name,
+                              UNUSED const amxc_var_t* const data,
+                              UNUSED void* const priv) {
+    amxd_object_t* root_obj = get_root_object();
+    uint32_t max_kernel_fault_entries = 0;
+    uint32_t kernel_fault_number_of_entries = 0;
+
+    max_kernel_fault_entries = amxd_object_get_value(uint32_t, root_obj, "MaxKernelFaultEntries", NULL);
+    kernel_fault_number_of_entries = amxd_object_get_value(uint32_t, root_obj, "KernelFaultNumberOfEntries", NULL);
+
+    SAH_TRACEZ_ERROR(ME, "max_kernel_fault_entries: %d", max_kernel_fault_entries);
+    SAH_TRACEZ_ERROR(ME, "kernel_fault_number_of_entries: %d", kernel_fault_number_of_entries);
+
+    when_true(kernel_fault_number_of_entries <= max_kernel_fault_entries, exit);
+
+    if(kernel_fault_number_of_entries > max_kernel_fault_entries) {
+        uint32_t del_count = kernel_fault_number_of_entries - max_kernel_fault_entries;
+        amxd_object_t* kernel_fault_instances = amxd_object_get_child(root_obj, "KernelFault");
+        remove_oldest_instance(kernel_fault_instances, del_count);
+    }
+
+exit:
+    return;
+}
+
+amxd_status_t _faults_add_inst(amxd_object_t* const object,
+                               amxd_param_t* const p,
+                               amxd_action_t reason,
+                               const amxc_var_t* const args,
+                               amxc_var_t* const retval,
+                               UNUSED void* priv) {
+
+    amxd_status_t status = amxd_status_unknown_error;
+    amxd_dm_access_t access = (amxd_dm_access_t) amxc_var_dyncast(uint32_t, GET_ARG(args, "access"));
+
+    if(access != amxd_dm_access_private) {
+        amxd_action_fn_t rotate_max_inst_func = (amxd_action_fn_t) AMXO_FUNC(dlsym(RTLD_DEFAULT, "_rotate_max_instances"));
+        amxd_object_t* root_obj = get_root_object();
+        amxc_var_t max;
+        amxc_var_t* params = NULL;
+        amxc_var_t* fault_location_var = NULL;
+        bool rotate_enabled = amxd_object_get_value(bool, root_obj, "RotateKernelFaultEntries", NULL);
+        uint32_t rotate_max_inst = amxd_object_get_value(uint32_t, root_obj, "MaxKernelFaultEntries", NULL);
+        const char* fault_location = NULL;
+
+        params = amxc_var_get_key(args, "parameters", AMXC_VAR_FLAG_DEFAULT);
+        when_null_trace(params, exit, ERROR, "No parameters object found");
+        fault_location_var = amxc_var_get_key(params, "FaultLocation", AMXC_VAR_FLAG_DEFAULT);
+        when_null_trace(fault_location_var, exit, ERROR, "No FaultLocation object found");
+        fault_location = GET_CHAR(fault_location_var, NULL);
+        when_str_empty_status(fault_location, exit, status = amxd_status_invalid_value);
+
+        amxc_var_init(&max);
+        amxc_var_set(uint32_t, &max, rotate_max_inst);
+
+        if((rotate_max_inst_func != NULL) && rotate_enabled) {
+            status = rotate_max_inst_func(object, p, reason, args, retval, &max);
+        } else {
+            status = amxd_action_object_add_inst(object, p, reason, args, retval, &max);
+        }
+
+        amxc_var_clean(&max);
+    } else {
+        status = amxd_action_object_add_inst(object, p, reason, args, retval, NULL);
+    }
+
+exit:
+    return status;
+}
+
+void _faults_inst_removed(UNUSED const char* const event_name,
+                          const amxc_var_t* const event_data,
+                          UNUSED void* const priv) {
     const char* file_name = NULL;
     char* file_path = NULL;
     amxc_var_t* params = GET_ARG(event_data, "parameters");

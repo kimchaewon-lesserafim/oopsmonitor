@@ -1,3 +1,5 @@
+import "mod-dmext.so" RTLD_GLOBAL RTLD_NODELETE;
+
 %define{
     %persistent object KernelFaults {
         /**
@@ -27,6 +29,18 @@
         */
         %persistent uint32 MinFreeSpace = 3000;
         /**
+        * When enabled and once the maximum KernelFault entries as indicated
+        * by MaxKernelFaultEntries are reached, the oldest entry, determined
+        * by KernelFault.{i}.TimeStamp, is removed to make space for a new
+        * one, which is assigned a new instance identifier and a new 
+        * KernelFault.{i}.Alias.
+        *
+        * This setting does not affect the counting of Kernel faults.
+        *
+        * @version 2.19
+        */
+        %persistent bool RotateKernelFaultEntries = false;
+        /**
         * The maximum number of entries available in the KernelFault table.
         * Defines the maximum number of KernelFault instances
         * that can be stored on the device.
@@ -43,6 +57,7 @@
         %persistent uint32 MaxKernelFaultEntries = 5;
 
         %read-only %persistent object KernelFault[]{
+            on action add-inst call faults_add_inst;
             /**
             * [Alias] A non-volatile handle used to reference this instance.
             * Alias provides a mechanism for an ACS to label this instance for future reference.
@@ -128,5 +143,8 @@
 }
 
 %populate {
-    on event "dm:instance-removed" call oops_instance_removed;
+    on event "dm:object-changed" call faults_max_inst_changed
+        filter 'path == "KernelFaults." &&
+                contains("parameters.MaxKernelFaultEntries")';
+    on event "dm:instance-removed" call faults_inst_removed;
 }

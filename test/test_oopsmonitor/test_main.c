@@ -70,6 +70,9 @@
 int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test_setup_teardown(test_add_instance, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_add_instance_max, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_add_instance_rotation, test_setup, test_teardown),
+        cmocka_unit_test_setup_teardown(test_change_MaxKernelFaultEntries, test_setup, test_teardown),
         cmocka_unit_test_setup_teardown(test_upload, test_setup, test_teardown),
         cmocka_unit_test_setup_teardown(test_instance_deleted, test_setup, test_teardown),
         cmocka_unit_test_setup_teardown(test_parse_file, test_setup, test_teardown),
