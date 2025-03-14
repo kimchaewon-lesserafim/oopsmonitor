@@ -330,11 +330,8 @@ void _faults_max_inst_changed(UNUSED const char* const sig_name,
                               UNUSED const amxc_var_t* const data,
                               UNUSED void* const priv) {
     amxd_object_t* root_obj = get_root_object();
-    uint32_t max_kernel_fault_entries = 0;
-    uint32_t kernel_fault_number_of_entries = 0;
-
-    max_kernel_fault_entries = amxd_object_get_value(uint32_t, root_obj, "MaxKernelFaultEntries", NULL);
-    kernel_fault_number_of_entries = amxd_object_get_value(uint32_t, root_obj, "KernelFaultNumberOfEntries", NULL);
+    uint32_t max_kernel_fault_entries = amxd_object_get_value(uint32_t, root_obj, "MaxKernelFaultEntries", NULL);
+    uint32_t kernel_fault_number_of_entries = amxd_object_get_value(uint32_t, root_obj, "KernelFaultNumberOfEntries", NULL);
 
     SAH_TRACEZ_ERROR(ME, "max_kernel_fault_entries: %d", max_kernel_fault_entries);
     SAH_TRACEZ_ERROR(ME, "kernel_fault_number_of_entries: %d", kernel_fault_number_of_entries);
