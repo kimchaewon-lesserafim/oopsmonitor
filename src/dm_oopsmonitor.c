@@ -303,8 +303,6 @@ exit:
 static void remove_oldest_instance(amxd_object_t* fault_obj, uint32_t nb_instance_to_delete) {
     amxd_trans_t trans;
 
-    SAH_TRACEZ_ERROR(ME, "remove_oldest_instance: %d", nb_instance_to_delete);
-
     amxd_trans_init(&trans);
     amxd_trans_select_object(&trans, fault_obj);
     amxd_trans_set_attr(&trans, amxd_tattr_change_ro, true);
@@ -332,9 +330,6 @@ void _faults_max_inst_changed(UNUSED const char* const sig_name,
     amxd_object_t* root_obj = get_root_object();
     uint32_t max_kernel_fault_entries = amxd_object_get_value(uint32_t, root_obj, "MaxKernelFaultEntries", NULL);
     uint32_t kernel_fault_number_of_entries = amxd_object_get_value(uint32_t, root_obj, "KernelFaultNumberOfEntries", NULL);
-
-    SAH_TRACEZ_ERROR(ME, "max_kernel_fault_entries: %d", max_kernel_fault_entries);
-    SAH_TRACEZ_ERROR(ME, "kernel_fault_number_of_entries: %d", kernel_fault_number_of_entries);
 
     when_true(kernel_fault_number_of_entries <= max_kernel_fault_entries, exit);
 
