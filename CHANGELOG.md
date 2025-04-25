@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.5.0 - 2025-04-25(15:42:41 +0000)
+
+### Other
+
+- [AppAmor][Oopsmonitor] AppAmor profile should be created for oopsmonitor
+
 ## Release v1.4.0 - 2025-03-17(17:38:28 +0000)
 
 ### New
