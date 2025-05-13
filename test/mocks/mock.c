@@ -110,7 +110,7 @@ static char* get_mocked_path(const char* path) {
     assert_non_null(path);
     amxc_string_init(&mocked_path, 0);
     amxc_string_setf(&mocked_path, "%s", path);
-    amxc_string_replace(&mocked_path, "/data/oops", "mock_oopses", 1);
+    amxc_string_replace(&mocked_path, "/cfg/oops", "mock_oopses", 1);
     changed_path = amxc_string_take_buffer(&mocked_path);
 
     amxc_string_clean(&mocked_path);

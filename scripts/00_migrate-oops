@@ -1,0 +1,8 @@
+#!/bin/sh
+
+if [ -d /data/oops ]; then
+        rm -rf /cfg/oops
+        mv /data/oops /cfg
+fi
+
+exit 0

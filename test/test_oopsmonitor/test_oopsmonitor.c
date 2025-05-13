@@ -433,7 +433,7 @@ void test_upload(UNUSED void** state) {
     amxc_var_add_key(cstring_t, params, "Username", "user");
     amxc_var_add_key(cstring_t, params, "Password", "secret");
 
-    expect_string(__wrap_ftx_request_set_target_file, file_path, "/data/oops/dmesg-ramoops-0");
+    expect_string(__wrap_ftx_request_set_target_file, file_path, "/cfg/oops/dmesg-ramoops-0");
     expect_string(__wrap_ftx_request_set_http_multipart_form_data, part_filename, "dmesg-ramoops-0");
     expect_string(__wrap_amxb_call, object, "LocalAgent.");
     expect_string(__wrap_amxb_call, method, "SendTransferComplete");

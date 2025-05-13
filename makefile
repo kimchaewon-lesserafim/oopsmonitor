@@ -37,6 +37,7 @@ install: all
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(DEST)$(INITDIR)/$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(DEST)/usr/bin/reset_hard_$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(DEST)/usr/bin/reset_soft_$(COMPONENT)
+	$(INSTALL) -D -p -m 0644 scripts/00_migrate-oops $(DEST)/etc/uci-defaults/00_migrate-oops
 	$(INSTALL) -d -m 0755 $(DEST)$(BINDIR)
 	ln -sfr $(DEST)$(BINDIR)/amxrt $(DEST)$(BINDIR)/$(COMPONENT)
 	$(INSTALL) -d -m 0755 $(DEST)/$(INCLUDEDIR)
@@ -51,6 +52,7 @@ package: all
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT).sh $(PKGDIR)$(INITDIR)/$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(PKGDIR)/usr/bin/reset_hard_$(COMPONENT)
 	$(INSTALL) -D -p -m 0755 scripts/$(COMPONENT)_reset.sh $(PKGDIR)/usr/bin/reset_soft_$(COMPONENT)
+	$(INSTALL) -D -p -m 0644 scripts/00_migrate-oops $(PKGDIR)/etc/uci-defaults/00_migrate-oops
 	$(INSTALL) -d -m 0755 $(PKGDIR)$(BINDIR)
 	rm -f $(PKGDIR)$(BINDIR)/$(COMPONENT)
 	ln -sfr $(PKGDIR)$(BINDIR)/amxrt $(PKGDIR)$(BINDIR)/$(COMPONENT)

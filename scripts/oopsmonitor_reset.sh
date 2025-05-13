@@ -1,6 +1,6 @@
 #!/bin/sh
 
-COREBASEDIR=/data/oops
+COREBASEDIR=/cfg/oops
 
 get_config_dm() {
     params=$(ubus call KernelFaults _get)

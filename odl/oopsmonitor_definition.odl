@@ -7,7 +7,7 @@ import "mod-dmext.so" RTLD_GLOBAL RTLD_NODELETE;
         *
         * @version 1.0
         */
-        %persistent %read-only string StoragePath = "/data/oops";
+        %persistent %read-only string StoragePath = "/cfg/oops";
         /**
         * Total number of Kernel faults which occured since last firmware upgrade.
         *
