@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## Release v1.5.2 - 2025-05-15(07:33:45 +0000)
+
+### Other
+
+- - Disable overlayfs mounting on top of rootfs
+
 ## Release v1.5.1 - 2025-05-12(10:11:13 +0000)
 
 ### Other

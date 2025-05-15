@@ -1,3 +1,9 @@
+oopsmonitor (1.5.2) unstable; urgency=medium
+
+  * - Disable overlayfs mounting on top of rootfs
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 15 May 2025 07:33:46 +0000
+
 oopsmonitor (1.5.1) unstable; urgency=medium
 
   * [Plugin shutdown] Monitoring Plugins Should Stop Last
