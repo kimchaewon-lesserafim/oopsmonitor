@@ -114,11 +114,32 @@ exit:
     return retval;
 }
 
-amxd_status_t _Remove(UNUSED amxd_object_t* root_object,
+amxd_status_t _Remove(amxd_object_t* object,
                       UNUSED amxd_function_t* func,
                       UNUSED amxc_var_t* args,
                       UNUSED amxc_var_t* ret) {
-    return amxd_status_function_not_implemented;
+    amxd_trans_t transaction;
+    amxd_object_t* parent_object = NULL;
+    amxd_status_t retval = amxd_status_unknown_error;
+
+    retval = amxd_trans_init(&transaction);
+    when_failed(retval, exit);
+
+    parent_object = amxd_object_get_parent(object);
+    when_null(parent_object, exit);
+
+    retval = amxd_trans_select_object(&transaction, parent_object);
+    when_failed(retval, exit);
+
+    retval = amxd_trans_set_attr(&transaction, amxd_tattr_change_ro, true);
+    when_failed(retval, exit);
+
+    amxd_trans_del_inst(&transaction, amxd_object_get_index(object), NULL);
+    retval = amxd_trans_apply(&transaction, get_dm());
+
+exit:
+    amxd_trans_clean(&transaction);
+    return retval;
 }
 
 bool upload_cb(ftx_request_t* req, void* userdata) {
@@ -218,11 +239,11 @@ amxd_status_t _Upload(amxd_object_t* object,
 
 exit:
     if(status != amxd_status_ok) {
+        free(transfer_url);
         ftx_request_delete(&request);
     }
 
     free(file_path);
-    free(transfer_url);
     amxc_string_clean(&absolute_path_str);
     return status;
 }

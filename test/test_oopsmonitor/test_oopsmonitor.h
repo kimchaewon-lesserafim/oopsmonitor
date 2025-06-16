@@ -66,7 +66,8 @@
 int test_setup(void** state);
 int test_teardown(void** state);
 
-void test_removeoops(void** state);
+void test_remove_all_oops(void** state);
+void test_remove_oops(void** state);
 void test_parse_file(void** state);
 void test_add_instance(void** state);
 void test_instance_deleted(void** state);
