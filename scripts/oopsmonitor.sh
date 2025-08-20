@@ -1,37 +1,43 @@
-#!/bin/sh
+#!/bin/sh /etc/rc.common
 
-. /usr/lib/amx/scripts/amx_init_functions.sh
+. /usr/lib/amx/scripts/amx_procd_init_functions.sh
+
+START=START_ORDER
+STOP=STOP_ORDER
+USE_PROCD=1
 
 name="oopsmonitor"
+PROG="/usr/bin/oopsmonitor"
 datamodel_root="KernelFaults"
+PROG_OPTIONS=""
 
 mount_pstore(){
         [ ! -z "$(grep pstore /proc/mounts)" ] || mount -t pstore pstore /sys/fs/pstore
 }
 
-case $1 in
-    boot)
-        mount_pstore
-        process_boot ${name} -D
-        ;;
-    start)
-        mount_pstore
-        process_start ${name} -D
-        ;;
-    stop)
-        process_stop ${name}
-        ;;
-    shutdown)
-        process_shutdown ${name}
-        ;;
-    restart)
-        $0 stop
-        $0 start
-        ;;
-    debuginfo)
-        process_debug_info ${datamodel_root}
-        ;;
-    *)
-        echo "Usage : $0 [start|boot|stop|shutdown|debuginfo|restart]"
-        ;;
-esac
+#Guideline- this function has the instructions to execute
+#before starting this service
+#End
+
+preservice_hook() {
+    logger -s "pre-service hook ${name}"
+    mount_pstore
+}
+
+#Guideline- uncomment this function and place the instructions
+#for functionality to execute after stopping this service
+#End
+
+#postservice_hook() {
+#    logger -s "post-service hook ${name}"
+#}
+
+start_service() {
+    preservice_hook
+    register_service ${name} ${PROG} ${PROG_OPTIONS}
+}
+
+stop_service() {
+    deregister_service ${name}
+    #postservice_hook
+}
